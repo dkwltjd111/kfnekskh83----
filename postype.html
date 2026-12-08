@@ -8,10 +8,10 @@
     :root {
       --bg: #f6f7fa;
       --surface: #ffffff;
-      --surface-2: #f0f2f6;
+      --surface-2: #f1f3f8;
       --border: #e2e6ee;
       --text: #15181e;
-      --muted: #647084;
+      --muted: #5a6578;
       --accent: #3b5bdb;
       --accent-soft: rgba(59, 91, 219, 0.1);
       --rose: #e11d48;
@@ -29,15 +29,15 @@
         --surface-2: #1f2633;
         --border: #2a3242;
         --text: #f3f5f8;
-        --muted: #98a2b3;
+        --muted: #a1abbc;
         --accent: #748ffc;
-        --accent-soft: rgba(116, 143, 252, 0.14);
+        --accent-soft: rgba(116, 143, 252, 0.15);
         --rose: #fb7185;
-        --rose-soft: rgba(251, 113, 133, 0.14);
+        --rose-soft: rgba(251, 113, 133, 0.15);
         --teal: #2dd4bf;
-        --teal-soft: rgba(45, 212, 191, 0.14);
+        --teal-soft: rgba(45, 212, 191, 0.15);
         --amber: #fbbf24;
-        --amber-soft: rgba(251, 191, 36, 0.14);
+        --amber-soft: rgba(251, 191, 36, 0.15);
         --shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
       }
     }
@@ -46,18 +46,20 @@
       margin: 0; padding: 0;
       background: var(--bg); color: var(--text);
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 1080px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+      padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
     }
     .header {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 18px;
       box-shadow: var(--shadow);
       margin-bottom: 12px;
     }
@@ -65,25 +67,21 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; flex-wrap: wrap;
     }
-    h1 {
-      margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
-    }
+    h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
     .pill {
-      font-size: 11px; font-weight: 700; padding: 4px 10px;
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px;
       border-radius: 999px; background: var(--accent-soft); color: var(--accent);
     }
-    .meta {
-      margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.45;
-    }
+    .meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px;
     }
     .kpi {
-      background: var(--surface-2); border-radius: 11px; padding: 10px 12px; min-width: 0;
+      background: var(--surface-2); border-radius: 12px; padding: 11px 12px; min-width: 0;
     }
-    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
     .kpi-val {
-      margin-top: 2px; font-family: 'JetBrains Mono', monospace;
+      margin-top: 3px; font-family: 'JetBrains Mono', monospace;
       font-size: 17px; font-weight: 800;
     }
     .nav-scroll {
@@ -95,8 +93,8 @@
     .nav-btn {
       flex: 0 0 auto;
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-      font-family: inherit; font-size: 13px; font-weight: 700;
-      padding: 8px 13px; border-radius: 10px; cursor: pointer;
+      font-family: inherit; font-size: 13.5px; font-weight: 700;
+      padding: 8px 14px; border-radius: 10px; cursor: pointer;
     }
     .nav-btn.active {
       background: var(--text); color: var(--surface); border-color: var(--text);
@@ -105,35 +103,41 @@
     .panel.active { display: block; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 15px; box-shadow: var(--shadow);
+      border-radius: 14px; padding: 18px; box-shadow: var(--shadow);
       margin-bottom: 12px; min-width: 0;
     }
     .card h2 {
-      margin: 0 0 10px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+      margin: 0 0 12px; font-size: 17px; font-weight: 800; letter-spacing: -0.01em;
     }
-    .card p, .card li {
-      font-size: 13.5px; line-height: 1.55; color: var(--text);
+    .callout {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 14px;
     }
-    .card ul, .card ol { margin: 6px 0 0; padding-left: 18px; }
-    .card li { margin-bottom: 5px; }
-    .muted { color: var(--muted); font-size: 12.5px; }
+    .callout.teal { border-left-color: var(--teal); }
+    .callout.rose { border-left-color: var(--rose); }
+    .card ul, .card ol { margin: 6px 0 0; padding-left: 20px; }
+    .card li { margin-bottom: 8px; }
+    .muted { color: var(--muted); font-size: 13px; }
     .tag {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      padding: 2px 7px; border-radius: 6px; margin-right: 4px;
+      display: inline-block; font-size: 11.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px; margin-right: 5px;
     }
     .tag-blue { background: var(--accent-soft); color: var(--accent); }
     .tag-rose { background: var(--rose-soft); color: var(--rose); }
     .tag-teal { background: var(--teal-soft); color: var(--teal); }
-    .tag-amber { background: var(--amber-soft); color: var(--amber); }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 740px) {
       .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .bar-row { margin-bottom: 10px; }
+    .bar-row { margin-bottom: 12px; }
     .bar-head {
-      display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px;
+      display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 5px;
     }
     .bar-track {
       height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden;
@@ -141,63 +145,73 @@
     .bar-fill { height: 100%; border-radius: 999px; background: var(--rose); }
     .bar-fill.blue { background: var(--accent); }
 
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td {
-      padding: 8px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+    .genre-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 6px;
     }
-    th { color: var(--muted); font-weight: 700; white-space: nowrap; }
-    td.num, th.num { text-align: right; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+    .genre-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .genre-name { font-size: 15.5px; font-weight: 800; }
+    .genre-desc { font-size: 13.5px; color: var(--muted); }
+    .genre-meta {
+      background: var(--surface-2); border-radius: 9px; padding: 8px 10px;
+      font-size: 13px; display: flex; flex-direction: column; gap: 3px;
+    }
 
-    .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .fchip {
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-      padding: 6px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .fchip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
     .sample-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 13px; padding: 13px; display: flex; flex-direction: column; gap: 6px;
+      border-radius: 13px; padding: 14px; display: flex; flex-direction: column; gap: 6px;
     }
     .sample-title {
-      font-size: 14.5px; font-weight: 700; color: var(--text); text-decoration: none;
+      font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none;
     }
     .sample-title:hover { text-decoration: underline; }
     .sample-metrics {
-      font-family: 'JetBrains Mono', monospace; font-size: 12px;
-      background: var(--surface-2); padding: 7px 10px; border-radius: 8px;
-      display: flex; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      background: var(--surface-2); padding: 8px 10px; border-radius: 8px;
+      display: flex; gap: 12px; flex-wrap: wrap;
     }
 
-    .calc-box {
-      display: grid; grid-template-columns: 1fr; gap: 10px;
-    }
-    @media (min-width: 740px) {
-      .calc-box { grid-template-columns: 1fr 1fr; }
-    }
+    .calc-box { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 740px) { .calc-box { grid-template-columns: 1fr 1fr; } }
     .field label {
-      display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px;
+      display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px;
     }
     .field input, .field select {
-      width: 100%; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+      width: 100%; height: 42px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--surface-2); color: var(--text); padding: 0 12px;
       font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700;
     }
     .calc-result {
       background: var(--surface-2); border-radius: 12px; padding: 14px;
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px;
     }
     .check-item {
-      display: flex; align-items: flex-start; gap: 10px; padding: 9px 0;
-      border-bottom: 1px solid var(--border); cursor: pointer;
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 0;
+      border-bottom: 1px solid var(--border); cursor: pointer; font-size: 14px;
     }
     .check-item:last-child { border-bottom: none; }
     .check-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--accent); }
     .check-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    .term-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .term-item:last-child { border-bottom: none; }
+    .term-title { font-weight: 800; font-size: 15px; margin-bottom: 3px; }
+    .term-body { font-size: 14px; color: var(--muted); }
+
     .src-link {
-      display: block; font-size: 12.5px; color: var(--accent); text-decoration: none;
-      margin-bottom: 5px; word-break: break-all;
+      display: block; font-size: 13px; color: var(--accent); text-decoration: none;
+      margin-bottom: 6px; word-break: break-all;
     }
     .src-link:hover { text-decoration: underline; }
   </style>
@@ -207,22 +221,22 @@
     <div class="header">
       <div class="title-row">
         <h1>✍️ 포스타입 작가 전략 보드</h1>
-        <span class="pill">2026-12-08 · 로그인+성인인증 실측</span>
+        <span class="pill">2026-12-08 · 성인인증 포함 실측</span>
       </div>
       <div class="meta">
-        1차(비로그인) + 2차(네이버 로그인·성인인증) 직접 탐색 · 공식 수수료·독자 통계 교차 검증
+        어려운 팬덤·업계 용어를 쉬운 말로 풀어서 정리했어요. (상단 탭을 눌러 확인하세요)
       </div>
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-label">핵심 독자층</div>
+          <div class="kpi-label">주요 독자층</div>
           <div class="kpi-val">여성 80%</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">100만 원(500P)</div>
+          <div class="kpi-label">500원 소설로 100만 원</div>
           <div class="kpi-val">2,334건</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">100만 원(19,900P)</div>
+          <div class="kpi-label">19,900원 자료로 100만 원</div>
           <div class="kpi-val">59건</div>
         </div>
       </div>
@@ -232,6 +246,7 @@
       <button class="nav-btn active" onclick="showTab('summary', this)">핵심 요약</button>
       <button class="nav-btn" onclick="showTab('genres', this)">장르 비교</button>
       <button class="nav-btn" onclick="showTab('adult', this)">성인(19금)</button>
+      <button class="nav-btn" onclick="showTab('terms', this)">📖 용어 사전</button>
       <button class="nav-btn" onclick="showTab('samples', this)">실제 표본</button>
       <button class="nav-btn" onclick="showTab('calc', this)">수익 계산기</button>
       <button class="nav-btn" onclick="showTab('plan', this)">전략·출처</button>
@@ -240,167 +255,184 @@
     <!-- 1. 핵심 요약 -->
     <div class="panel active" id="tab-summary">
       <div class="card">
-        <h2>한눈에 보는 핵심 결론</h2>
-        <ol>
-          <li><b>시장은 2차 창작(나페스·드림) + 성인 BL/GL·로맨스 단편이 압도적</b> (나페스 전체 34.4만 건).</li>
-          <li><b>하지만 공급 과잉</b>: 나페스·로판·에세이 신작 조회수는 <b>0~11회</b>. "인기 장르"와 "신규가 팔리는 장르"가 완전히 다릅니다.</li>
-          <li><b>소설은 100~500P 소액 다품, 실용 정보는 2,000~19,900P 고단가</b> 구조입니다.</li>
-          <li><b>수수료(2025-05-01~)</b>: 기본 13% + 발견 유입 17% + 부가세 10% → 발견 경유 시 <b>실질 30%</b>, 외부(X·블로그)·구독자 유입은 <b>13%+VAT</b>.</li>
-          <li><b>성인(19금) 글은 비로그인에 아예 안 보임</b>: 도달 모수가 전체의 <b>24~27%</b>로 줄지만, 그 안에서 100~600P 반복 판매·구독자 전용으로 매출을 만듭니다.</li>
-        </ol>
+        <h2>쉽게 읽는 핵심 결론 5가지</h2>
+        <div class="callout">
+          <b>1. 가장 큰 시장은 '아이돌 팬픽'과 '성인 로맨스'</b><br/>
+          실존 아이돌이 주인공인 팬 소설(나페스)과 성인향 로맨스 단편이 조회수 1~3위로 가장 많아요.
+        </div>
+        <div class="callout rose">
+          <b>2. 하지만 신작은 거의 묻혀요</b><br/>
+          글을 올리는 작가가 너무 많아서, 방금 올린 로맨스 판타지나 에세이 신작은 조회수가 0~11회에 그쳐요.
+        </div>
+        <div class="callout teal">
+          <b>3. 돈이 되는 공식: 소설은 '박리다매', 정보글은 '고단가'</b><br/>
+          소설은 편당 100~500원이라 100만 원 벌려면 2,300번 팔아야 해요. 반면 <b>자격증·AI 공부법·재테크 PDF</b>는 8,900~19,900원이라 <b>59~130번</b>만 팔아도 돼요.
+        </div>
+        <div class="callout">
+          <b>4. 수수료가 생각보다 커요 (2025년 5월 개편)</b><br/>
+          포스타입 메인·검색으로 유입돼 팔리면 부가세 포함 <b>약 33%</b>가 빠져요. 내 블로그나 트위터(X) 링크를 타고 와서 사면 <b>약 14.3%</b>만 빠져서 훨씬 유리해요.
+        </div>
+        <div class="callout">
+          <b>5. 성인(19금) 글은 로그인한 성인에게만 보여요</b><br/>
+          비로그인·미인증 사람에게는 아예 검색조차 안 돼서, 전체 독자 중 24~27% 안에서만 경쟁해요.
+        </div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h2>독자층 & 규모 (공식 통계)</h2>
+          <h2>누가 포스타입에서 돈을 쓰나?</h2>
           <ul>
-            <li><b>성별/연령</b>: 여성 <b>80%</b> · 30세 미만 <b>60%</b> (18~24세 55~60%)</li>
-            <li><b>월간 활성(MAU)</b>: <b>650만 명</b> (DAU 75만 · 월 구매자 49만)</li>
-            <li><b>수익 분포</b>: 월 수익 창작자 4.7만 명 중 연 1,000만 원 이상은 670명(상위 0.9%)</li>
-            <li><b>시사점</b>: 2030 여성 취향/문제 해결(시험·취업·AI·재테크 입문)에 붙을 때 가장 잘 팔림</li>
+            <li><b>성별·나이</b>: <b>여성 80%</b> · <b>30세 미만 60%</b> (한 달 이용자 650만 명)</li>
+            <li><b>특징</b>: 2030 여성이 시험·취업·AI·재테크 입문이나 취향 소설에 돈을 써요.</li>
+            <li><b>현실</b>: 수익을 내는 작가 4.7만 명 중 연 1,000만 원 이상 버는 사람은 상위 0.9%(670명)예요.</li>
           </ul>
         </div>
         <div class="card">
-          <h2>형준 님 추천 트랙</h2>
-          <p><span class="tag tag-teal">1순위</span> <b>실용 정보 고단가 (2,000~19,900P)</b><br/>
-          <span class="muted">자격증·취업·AI 활용·업무 자동화·재테크 입문 (PDF·템플릿 상품화, 59건으로 100만 원)</span></p>
-          <p><span class="tag tag-blue">2순위</span> <b>오리지널 장르 단편 (100~500P)</b><br/>
-          <span class="muted">괴담·수칙물·미스터리·SF (1~3천 조회로 인기 진입, 좋아요율 5~10%)</span></p>
-          <p><span class="tag tag-rose">비추천</span> <b>나페스 · 로판 · 일반 에세이</b><br/>
-          <span class="muted">공급 폭발(신작 0~11회) + 팬덤 자본·실존인물 리스크</span></p>
+          <h2>형준 님께 맞는 추천 순서</h2>
+          <p><span class="tag tag-teal">1순위</span> <b>실용 정보 고단가 (2,000~19,900원)</b><br/>
+          <span class="muted">자격증 요약·AI 활용법·업무 자동화·재테크 입문 (PDF/템플릿 첨부)</span></p>
+          <p><span class="tag tag-blue">2순위</span> <b>창작 단편 소설 (100~500원)</b><br/>
+          <span class="muted">규칙 괴담·미스터리·SF (팬덤 없이도 소재가 재밌으면 좋아요 비율 5~10%로 높음)</span></p>
+          <p><span class="tag tag-rose">비추천</span> <b>아이돌 팬픽 · 로맨스판타지 · 일반 에세이</b><br/>
+          <span class="muted">이미 경쟁이 너무 치열하고 팬덤 문법을 모르면 읽기조차 힘들어요.</span></p>
         </div>
       </div>
     </div>
 
     <!-- 2. 장르 비교 -->
     <div class="panel" id="tab-genres">
-      <div class="card">
-        <h2>장르별 비교표 (작가 관점)</h2>
-        <div class="filter-chips">
-          <button class="fchip active" onclick="filterGenre('ALL', this)">전체</button>
-          <button class="fchip" onclick="filterGenre('HIGH', this)">적합도 높음</button>
-          <button class="fchip" onclick="filterGenre('RED', this)">레드오션 주의</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>장르</th>
-                <th>규모·표본</th>
-                <th>유료 구조</th>
-                <th>경쟁도</th>
-                <th>적합도</th>
-              </tr>
-            </thead>
-            <tbody id="genreBody"></tbody>
-          </table>
-        </div>
+      <div class="filter-chips">
+        <button class="fchip active" onclick="filterGenre('ALL', this)">전체 보기</button>
+        <button class="fchip" onclick="filterGenre('HIGH', this)">진입 추천</button>
+        <button class="fchip" onclick="filterGenre('RED', this)">경쟁 치열/비추천</button>
       </div>
+      <div class="grid-2" id="genreGrid"></div>
     </div>
 
     <!-- 3. 성인(19금) 심층 -->
     <div class="panel" id="tab-adult">
       <div class="grid-2">
         <div class="card">
-          <h2>장르별 성인(19금) 비중</h2>
-          <p class="muted" style="margin-top:0">로그인·성인인증 후 이용 연령 필터 대조 실측 (2026-12-08)</p>
+          <h2>장르별 성인(19금) 비율</h2>
+          <p class="muted" style="margin-top:0">로그인·성인인증 상태로 직접 검색해 본 실제 비율이에요.</p>
           <div class="bar-row">
-            <div class="bar-head"><span>비엘 (BL) · 2,230 / 4,918건</span><span>45.3%</span></div>
+            <div class="bar-head"><span>남성 간 로맨스 (BL) · 2,230 / 4,918건</span><span>45.3%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:45.3%"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-head"><span>백합 (GL) · 7,613 / 28,541건</span><span>26.7%</span></div>
+            <div class="bar-head"><span>여성 간 로맨스 (GL/백합) · 7,613 / 28,541건</span><span>26.7%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:26.7%"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-head"><span>나페스 · 89,766 / 344,717건</span><span>26.0%</span></div>
+            <div class="bar-head"><span>아이돌 팬픽 (나페스) · 89,766 / 344,717건</span><span>26.0%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:26.0%"></div></div>
           </div>
           <div class="bar-row">
-            <div class="bar-head"><span>로맨스 · 25,227 / 106,034건</span><span>23.8%</span></div>
+            <div class="bar-head"><span>일반 로맨스 · 25,227 / 106,034건</span><span>23.8%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:23.8%"></div></div>
-          </div>
-          <div class="bar-row" style="margin-bottom:0">
-            <div class="bar-head"><span>'19금' 키워드 중 성인표시율</span><span>95.8%</span></div>
-            <div class="bar-track"><div class="bar-fill blue" style="width:95.8%"></div></div>
           </div>
         </div>
 
         <div class="card">
-          <h2>인기 랭킹(상위 24개) 내 성인 비율</h2>
-          <div class="bar-row">
-            <div class="bar-head"><span>웹툰·만화·일러스트 (8/24)</span><span>33%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span>웹소설·장르소설 (6/24)</span><span>25%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span>전체 / 팬창작 / 일상·정보 (각 2/24)</span><span>8%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:8%"></div></div>
-          </div>
-          <ul style="margin-top:12px">
-            <li><b>도달 모수 24~27%</b>: 비로그인·미인증에게는 아예 미노출</li>
-            <li><b>단가</b>: 100~1,500P (중위 500P), '구독자만 구매'가 표준</li>
-            <li><b>좋아요율 0.2~2.6%</b>: 반응 숨기는 익명 소비 구조</li>
+          <h2>성인 시장의 특징 3가지</h2>
+          <ul>
+            <li><b>그림·만화가 1위</b>: 성인 인기 랭킹 비중은 웹툰·만화(33%) > 웹소설(25%) 순이에요.</li>
+            <li><b>가격은 100~1,500원</b>: 보통 500원 선이고, "내 채널을 구독한 사람만 구매 가능" 조건을 걸어 구독자를 늘려요.</li>
+            <li><b>조용히 사서 봄</b>: 전연령 소설보다 '좋아요' 누르는 비율이 훨씬 낮아요(0.2~2.6%). 흔적을 안 남기고 결제만 하는 독자가 많아요.</li>
           </ul>
         </div>
       </div>
 
       <div class="card">
-        <h2>성인 영역 리스크 vs 현실적 틈새 3가지</h2>
+        <h2>성인 영역에서 현실적인 틈새 3가지</h2>
         <div class="grid-2">
           <div>
-            <p><span class="tag tag-rose">리스크</span></p>
+            <p><span class="tag tag-rose">주의할 리스크</span></p>
             <ul>
-              <li>본인 인증 필수 · 공지 포스트 설정 불가</li>
-              <li>성인물 미표시·멤버십 우회 시 즉시 제재</li>
-              <li>음란물(강간·근친·수간·적나라한 묘사)은 표시해도 금지·무통보 5단계 차단</li>
-              <li>동일 내용 반복 재판매(백업·소장)는 사기·기만 제재 소지</li>
-              <li>실제 정지 사례: 포스타입=고수위 / 노벨라=오리지널 / 유튜브=클린판 분산</li>
+              <li>성인 표시 없이 19금 글을 올리면 바로 제재받아요.</li>
+              <li>지나친 음란·폭력 묘사는 표시를 해도 계정이 영구 정지될 수 있어요.</li>
+              <li>같은 내용을 '백업본·소장본' 식으로 여러 번 쪼개 팔면 제재 위험이 있어요.</li>
             </ul>
           </div>
           <div>
-            <p><span class="tag tag-teal">논픽션 틈새</span></p>
+            <p><span class="tag tag-teal">오히려 먹히는 비소설 틈새</span></p>
             <ul>
-              <li><b>성인 콘텐츠 큐레이션/리뷰</b>: "진짜 야한 gl 만화 추천" 1.6천 조회로 일상·정보 인기 진입</li>
-              <li><b>성인 창작 실무 가이드</b>: 수위 기준·표시·플랫폼 분산 노하우 (2,000~8,900P)</li>
-              <li><b>성인 관계·취향 논픽션</b>: 경험글·가이드 수요 실재</li>
-              <li class="muted">※ 고수위 픽션은 팬덤·그림 자본 비중이 커 텍스트 신규 진입 비추</li>
+              <li><b>성인 작품 추천·리뷰</b>: "진짜 재미있는 성인 웹툰 추천" 같은 글이 정보 인기 순위에 올라와요.</li>
+              <li><b>성인 창작 실무 가이드</b>: 수위 기준·정지 피하는 법·타 플랫폼 분산 노하우를 정리해 2,000~8,900원에 팔 수 있어요.</li>
+              <li><b>성인 관계·취향 경험담</b>: 소수지만 결제 의향이 높은 분야예요.</li>
             </ul>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 4. 실제 표본 -->
+    <!-- 4. 용어 사전 -->
+    <div class="panel" id="tab-terms">
+      <div class="card">
+        <h2>📖 낯선 포스타입·팬덤 용어 사전</h2>
+        <p class="muted" style="margin-top:0">보고서에 나온 어려운 용어들을 쉽게 풀었어요.</p>
+        <div class="term-item">
+          <div class="term-title">나페스 / RPS (Real Person Slash)</div>
+          <div class="term-body">실존하는 아이돌이나 연예인을 주인공으로 팬들이 쓰는 2차 창작 소설이에요. 포스타입에서 검색량이 가장 압도적으로 많지만, 해당 팬덤의 분위기·별명·관계성을 모르면 쓰기 어려워요.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-title">드림물</div>
+          <div class="term-body">특정 아이돌이나 만화 캐릭터와 '가상의 여주인공(또는 독자 본인)'이 연애하는 설정의 팬 소설이에요.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-title">BL / GL(백합) / HL</div>
+          <div class="term-body"><b>BL</b>은 남자 주인공 둘의 로맨스, <b>GL(백합)</b>은 여자 주인공 둘의 로맨스, <b>HL</b>은 남녀 간의 일반적인 로맨스를 뜻해요.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-title">로판 (로맨스 판타지)</div>
+          <div class="term-body">중세 귀족·마법·회귀·빙의 같은 판타지 배경에서 벌어지는 남녀 로맨스 소설이에요.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-title">피폐물 · 후회공 · 재벌공×애첩수</div>
+          <div class="term-body">BL 장르에서 자주 쓰이는 키워드예요. 주인공들이 정신적·육체적으로 고통받거나(피폐), 나중에 매달리며 후회하는(후회공) 자극적인 관계 설정을 말해요.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-title">나폴리탄 수칙물 (규칙 괴담)</div>
+          <div class="term-body">"밤 12시 이후엔 절대 뒤를 돌아보지 마세요"처럼, 기괴한 안내문이나 금기 규칙을 지키며 살아남는 공포·미스터리 장르예요. 팬덤 없이 아이디어만으로 인기 끌기 좋아요.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-title">알오물 / 오메가버스</div>
+          <div class="term-body">인간을 알파·베타·오메가 계급으로 나누어 본능적 끌림이나 계급 차이를 다루는 가상의 로맨스 세계관이에요.</div>
+        </div>
+        <div class="term-item">
+          <div class="term-title">발견 수수료 (+17%)</div>
+          <div class="term-body">독자가 작가의 링크를 직접 누르지 않고, <b>포스타입 메인 화면이나 검색</b>으로 들어와 72시간 안에 결제하면 추가로 떼가는 17% 수수료예요. 그래서 작가들이 트위터(X)나 블로그에 링크를 뿌려 유입시켜요.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 실제 표본 -->
     <div class="panel" id="tab-samples">
       <div class="filter-chips">
         <button class="fchip active" onclick="filterSample('ALL', this)">전체 표본</button>
         <button class="fchip" onclick="filterSample('INFO', this)">실용·정보</button>
-        <button class="fchip" onclick="filterSample('NOVEL', this)">웹소설·1차</button>
+        <button class="fchip" onclick="filterSample('NOVEL', this)">창작 소설</button>
         <button class="fchip" onclick="filterSample('ADULT', this)">성인(19금)</button>
-        <button class="fchip" onclick="filterSample('FAN', this)">팬창작</button>
+        <button class="fchip" onclick="filterSample('FAN', this)">아이돌 팬픽</button>
       </div>
       <div class="grid-2" id="sampleGrid"></div>
     </div>
 
-    <!-- 5. 수익 계산기 -->
+    <!-- 6. 수익 계산기 -->
     <div class="panel" id="tab-calc">
       <div class="card">
-        <h2>포스타입 실수령 · 목표 건수 계산기</h2>
-        <p class="muted" style="margin-top:0">2025-05-01 시행 수수료 기준 (기본 13% · 발견 유입 +17% · 수수료의 10% 부가세)</p>
+        <h2>얼마 팔아야 목표 수익이 나올까? (수수료 자동 계산)</h2>
+        <p class="muted" style="margin-top:0">2025년 5월 개편 수수료 기준 (수수료의 10% 부가세 포함)</p>
         <div class="calc-box">
           <div class="field">
-            <label>판매 가격 (100 ~ 500,000P)</label>
+            <label>내가 정한 판매 가격 (원 / 포인트)</label>
             <input type="number" id="calcPrice" value="8900" min="100" max="500000" step="100" oninput="runCalc()" />
           </div>
           <div class="field">
-            <label>유입 경로</label>
+            <label>독자가 들어온 경로</label>
             <select id="calcRoute" onchange="runCalc()">
-              <option value="direct">직접 URL(X 공유) · 구독 피드 (13% + VAT = 14.3%)</option>
-              <option value="discover">발견 기능(메인·검색·추천 72h 내) (30% + VAT = 33%)</option>
+              <option value="direct">내 링크(트위터·블로그) / 구독자 (약 14.3% 차감)</option>
+              <option value="discover">포스타입 메인·검색 유입 (약 33.0% 차감)</option>
             </select>
           </div>
           <div class="field">
@@ -410,56 +442,53 @@
         </div>
         <div class="calc-result">
           <div class="kpi">
-            <div class="kpi-label">1건당 실수령</div>
+            <div class="kpi-label">1건 팔릴 때 내 손에 남는 돈</div>
             <div class="kpi-val" id="resNet">-</div>
           </div>
           <div class="kpi">
-            <div class="kpi-label">목표 달성 필요 건수</div>
+            <div class="kpi-label">목표 달성까지 필요한 판매 건수</div>
             <div class="kpi-val" id="resCount">-</div>
           </div>
           <div class="kpi">
-            <div class="kpi-label">실수령률</div>
+            <div class="kpi-label">실수령 비율</div>
             <div class="kpi-val" id="resRate">-</div>
           </div>
           <div class="kpi">
-            <div class="kpi-label">1건당 차감 수수료</div>
+            <div class="kpi-label">1건당 빠지는 수수료</div>
             <div class="kpi-val" id="resFee">-</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 6. 전략·출처 -->
+    <!-- 7. 전략·출처 -->
     <div class="panel" id="tab-plan">
       <div class="grid-2">
         <div class="card">
-          <h2>클릭률 공식 (7,756편 분석)</h2>
+          <h2>클릭률이 올라가는 공식 (포스타입 공식 분석)</h2>
           <ul>
-            <li><b>태그 3~4개</b>: 있음 8.0% vs 없음 5.5% (+45%)</li>
-            <li><b>대표 이미지</b>: 있음 8.2% vs 없음 6.5%</li>
-            <li><b>부제목</b>: 있음 8.2% vs 없음 6.1%</li>
-            <li><b>제목 20자 이내</b>: 픽션은 감정·관계, 정보는 얻을 것+개인 서사</li>
-            <li><b>구작 누적</b>: 공개 발행 1년 수익 = 첫 달의 3.9배</li>
+            <li><b>태그 3~4개 달기</b>: 클릭률 8.0% vs 없을 때 5.5%</li>
+            <li><b>대표 이미지(표지) 넣기</b>: 클릭률 8.2% vs 없을 때 6.5%</li>
+            <li><b>부제목 한 줄 적기</b>: 클릭률 8.2% vs 없을 때 6.1%</li>
+            <li><b>제목은 20자 안팎</b>: "이 글을 읽으면 무엇을 얻는지" 구체적으로</li>
+            <li><b>글을 지우지 말고 계속 두기</b>: 오래 공개할수록 1년 누적 수익이 첫 달의 3.9배로 늘어요.</li>
           </ul>
         </div>
         <div class="card">
-          <h2>30일 실행 체크리스트 (트랙 A)</h2>
+          <h2>첫 달 실행 체크리스트</h2>
           <div id="checklistBox"></div>
         </div>
       </div>
 
       <div class="card">
-        <h2>주요 출처 및 선정 사고과정</h2>
+        <h2>참고한 공식 출처</h2>
         <p class="muted" style="margin-top:0">
-          ① 개인화 배제를 위해 비로그인 스냅샷 후 로그인·성인 필터로 교차 검증(나페스 전연령 254,951건 일치 확인) ·
-          ② 수수료·정산은 구버전 블로그 오류를 배제하고 공식 도움센터 원문만 인용 ·
-          ③ 규모는 공식 보도자료·광고 상품서 기준, 크리에이터 후기는 자기보고 표본으로 분리.
+          비로그인 상태와 성인인증 로그인 상태를 교차로 확인하고, 수수료·통계는 포스타입 공식 안내 페이지 원문만 썼어요.
         </p>
         <a class="src-link" href="https://www.postype.com/explore">• 포스타입 탐색/인기: postype.com/explore</a>
-        <a class="src-link" href="https://help.postype.com/hc/ko/articles/360000145574">• 공식 수수료 정책: help.postype.com/hc/ko/articles/360000145574</a>
-        <a class="src-link" href="https://www.postype.com/@blog/post/19338750">• 클릭률 7,756편 분석: postype.com/@blog/post/19338750</a>
-        <a class="src-link" href="https://about.postype.com/ads">• 공식 독자·광고 통계: about.postype.com/ads</a>
-        <a class="src-link" href="https://about.postype.com/press_2026-09-15">• 2026-09 보도자료: about.postype.com/press_2026-09-15</a>
+        <a class="src-link" href="https://help.postype.com/hc/ko/articles/360000145574">• 공식 수수료 안내: help.postype.com/hc/ko/articles/360000145574</a>
+        <a class="src-link" href="https://www.postype.com/@blog/post/19338750">• 클릭률 7,756편 공식 분석: postype.com/@blog/post/19338750</a>
+        <a class="src-link" href="https://about.postype.com/ads">• 공식 독자 통계: about.postype.com/ads</a>
         <a class="src-link" href="https://help.postype.com/hc/ko/articles/900004698803">• 성인물 표시·콘텐츠 정책: help.postype.com/hc/ko/articles/900004698803</a>
       </div>
     </div>
@@ -467,36 +496,33 @@
 
   <script>
     const GENRES = [
-      { name: "실용 정보 (자격증·취업·AI·재테크)", scale: "조회 3천~3만 · 단가 2,000~19,900P", pay: "고단가 PDF·템플릿", comp: "낮음~중", fit: "최고", group: "HIGH" },
-      { name: "오리지널 장르 단편 (괴담·수칙물·SF)", scale: "1~3천 조회 인기진입 · 좋아요율 5~10%", pay: "100~500P · 완결묶음", comp: "중", fit: "높음", group: "HIGH" },
-      { name: "성인 논픽션 (큐레이션·창작 가이드)", scale: "1.6천 조회로 일상·정보 인기 진입", pay: "2,000~8,900P (자료형)", comp: "낮음", fit: "높음", group: "HIGH" },
-      { name: "에세이·일상", scale: "검색 3.3만 · 신작 조회 3~11회", pay: "100P~ · 멤버십", comp: "높음(과잉)", fit: "중", group: "RED" },
-      { name: "BL / GL", scale: "BL 성인화 45.3% · 상위 1.4~3.4만", pay: "100~600P · 재판매", comp: "높음", fit: "낮음", group: "RED" },
-      { name: "나페스·드림 (RPS)", scale: "전체 34.4만(1위) · 상위 1.3~3.8만", pay: "최상위 무료 → 100~500P", comp: "최상", fit: "낮음", group: "RED" },
-      { name: "로맨스판타지·현대로맨스", scale: "검색 1.26만~8만 · 신작 0~3회", pay: "100~500P", comp: "매우 높음", fit: "낮음", group: "RED" },
-      { name: "디지털 굿즈·리퀘스트", scale: "카톡테마 1.3천 · 커미션 2천~8.9만P", pay: "건당 결제", comp: "중", fit: "낮음", group: "RED" }
+      { name: "실용 정보 (자격증·취업·AI·재테크)", desc: "2030 독자가 당장 필요한 정리본·PDF·프롬프트를 파는 분야", scale: "조회 3천~3만 · 단가 2,000~19,900원", pay: "고단가 파일 상품", comp: "경쟁 적음", fit: "최고 추천", group: "HIGH" },
+      { name: "창작 단편 소설 (규칙 괴담·미스터리·SF)", desc: "팬덤 없이도 아이디어와 반전으로 승부하는 1차 창작 소설", scale: "1~3천 조회로 인기 진입 · 좋아요율 5~10%", pay: "100~500원 · 완결 묶음", comp: "보통", fit: "추천", group: "HIGH" },
+      { name: "성인 논픽션 (작품 추천·창작 가이드)", desc: "성인 웹툰/소설 추천 리스트나 정책·수위 노하우를 파는 비소설", scale: "1.6천 조회로 정보 인기 순위 진입", pay: "2,000~8,900원", comp: "경쟁 적음", fit: "추천", group: "HIGH" },
+      { name: "에세이·일상 글", desc: "일기, 직장 이야기, 생각 정리 등 가벼운 수필", scale: "글 3.3만 건 · 신작 조회 3~11회", pay: "100원~ · 월 구독", comp: "공급 과잉", fit: "보통", group: "RED" },
+      { name: "BL / GL (동성 로맨스)", desc: "남성 간(BL)·여성 간(GL) 로맨스 및 성인향 단편", scale: "BL의 45%가 성인물 · 상위 1~3만 조회", pay: "100~600원", comp: "높음", fit: "비추천", group: "RED" },
+      { name: "나페스·드림 (아이돌 팬픽)", desc: "실존 아이돌이 주인공인 2차 창작 소설", scale: "전체 34.4만 건(1위) · 상위 무료 많음", pay: "무료 후 후원·회차 판매", comp: "최상(포화)", fit: "비추천", group: "RED" },
+      { name: "로맨스판타지·현대로맨스", desc: "회귀·빙의 등 일반 웹소설 플랫폼과 겹치는 로맨스", scale: "신작 조회 0~3회로 묻힘", pay: "100~500원", comp: "매우 높음", fit: "비추천", group: "RED" }
     ];
 
     const SAMPLES = [
-      { cat: "INFO", title: "근거 중심 매매법 기술적 분석 교과서", meta: "주식 · 텍스트 259자 + PDF 1개 · 구독자 전용", views: "2.3만", likes: "801", price: "19,900P", url: "https://www.postype.com/@onwhee/post/23495402" },
-      { cat: "INFO", title: "클로드로 암기 정리본 + 빈칸노트 만드는 방법", meta: "AI 활용 · 프롬프트/템플릿", views: "3만", likes: "454", price: "2,000P", url: "https://www.postype.com/@cozkidi/post/23426364" },
-      { cat: "INFO", title: "토익 2주 독학 940점 공부법", meta: "어학 · 10,493자 + 이미지 25 + 파일 3", views: "3,000", likes: "62", price: "8,900P", url: "https://www.postype.com/@mweng1004/post/23698023" },
-      { cat: "INFO", title: "컴활 필기본 공유", meta: "자격증 · 무료 퍼널용", views: "1.1만", likes: "225", price: "무료", url: "https://www.postype.com/@geargert/post/23786130" },
-      { cat: "NOVEL", title: "승객 여러분 가운데 종교인이 계시다면", meta: "1차/괴담·SF (좋아요율 4.4%)", views: "1,900", likes: "83", price: "100P", url: "https://www.postype.com/@sagebornsmiscellany/post/23436847" },
-      { cat: "NOVEL", title: "관찰 대상 R-042", meta: "1차/괴담·SF (좋아요율 11%)", views: "710", likes: "78", price: "100~200P", url: "https://www.postype.com/@eclair-ajz/post/23786489" },
-      { cat: "NOVEL", title: "재벌공×애첩수 납치 썰", meta: "BL·피폐물", views: "1.4만", likes: "272", price: "100P", url: "https://www.postype.com/@matmijal/post/23312317" },
-      { cat: "ADULT", title: "5살연하 군인이랑 첫날밤 (19)", meta: "성인 · 구독자 전용 · 9,104자", views: "9만", likes: "177", price: "1,000P", url: "https://www.postype.com/@dogssikii/post/23441850" },
-      { cat: "ADULT", title: "안온한 감금 EP.02 The Night", meta: "성인 · BL · 구독자 전용", views: "3.1만", likes: "607", price: "100P", url: "https://www.postype.com/@firstlovesmoke/post/23565811" },
-      { cat: "ADULT", title: "도화선 EP.6 (Adult Extended)", meta: "성인 · 집착", views: "2.1만", likes: "477", price: "유료", url: "https://www.postype.com/@mutut-studio/post/23681188" },
-      { cat: "FAN", title: "9.6.3.1 (콘부라이트)", meta: "팬창작 1위 · RPS", views: "3.8만", likes: "2,200", price: "무료", url: "https://www.postype.com/@dasimaconbu/post/23295162" },
-      { cat: "FAN", title: "여기서 거북이가 뭘 할 수 있는데+++++", meta: "나페스 · 구독자 4.7만", views: "1.9만", likes: "1,300", price: "무료", url: "https://www.postype.com/@mels8n/post/23438793" }
+      { cat: "INFO", title: "근거 중심 매매법 기술적 분석 교과서", meta: "주식 · 본문 259자 + PDF 1개 · 구독자 전용", views: "2.3만", likes: "801", price: "19,900원", url: "https://www.postype.com/@onwhee/post/23495402" },
+      { cat: "INFO", title: "클로드로 암기 정리본 + 빈칸노트 만드는 방법", meta: "AI 공부법 · 프롬프트 템플릿", views: "3만", likes: "454", price: "2,000원", url: "https://www.postype.com/@cozkidi/post/23426364" },
+      { cat: "INFO", title: "토익 2주 독학 940점 공부법", meta: "어학 · 글 1만 자 + 이미지 25장 + 파일 3개", views: "3,000", likes: "62", price: "8,900원", url: "https://www.postype.com/@mweng1004/post/23698023" },
+      { cat: "INFO", title: "컴활 필기본 공유 (무료로 사람 모으는 글)", meta: "자격증 · 무료 검색 유입용", views: "1.1만", likes: "225", price: "무료", url: "https://www.postype.com/@geargert/post/23786130" },
+      { cat: "NOVEL", title: "승객 여러분 가운데 종교인이 계시다면", meta: "창작 괴담·SF (좋아요율 4.4%)", views: "1,900", likes: "83", price: "100원", url: "https://www.postype.com/@sagebornsmiscellany/post/23436847" },
+      { cat: "NOVEL", title: "관찰 대상 R-042", meta: "창작 괴담·SF (좋아요율 11%)", views: "710", likes: "78", price: "100~200원", url: "https://www.postype.com/@eclair-ajz/post/23786489" },
+      { cat: "ADULT", title: "5살연하 군인이랑 첫날밤 (19)", meta: "성인 로맨스 · 구독자 전용", views: "9만", likes: "177", price: "1,000원", url: "https://www.postype.com/@dogssikii/post/23441850" },
+      { cat: "ADULT", title: "안온한 감금 EP.02 The Night", meta: "성인 BL · 구독자 전용", views: "3.1만", likes: "607", price: "100원", url: "https://www.postype.com/@firstlovesmoke/post/23565811" },
+      { cat: "FAN", title: "9.6.3.1 (콘부라이트)", meta: "아이돌 팬픽 1위", views: "3.8만", likes: "2,200", price: "무료", url: "https://www.postype.com/@dasimaconbu/post/23295162" },
+      { cat: "FAN", title: "여기서 거북이가 뭘 할 수 있는데+++++", meta: "아이돌 팬픽 · 구독자 4.7만", views: "1.9만", likes: "1,300", price: "무료", url: "https://www.postype.com/@mels8n/post/23438793" }
     ];
 
     const STEPS = [
-      { id: "s1", text: "1주: 2030 타깃 실용 주제 1개 확정 + 무료 글 3개 발행 (태그 3~4개·표지·20자 제목)" },
-      { id: "s2", text: "2주: 무료 글 조회·좋아요 반응 확인 후 유료 파일(PDF/템플릿) 목차 제작" },
-      { id: "s3", text: "3주: 2,000P 맛보기 상품 발행 + X(트위터) 직접 링크 공유(수수료 17% 절감)" },
-      { id: "s4", text: "4주: 8,900P 본편 발행 + 채널 고정글·시리즈 퍼널 연결" }
+      { id: "s1", text: "1주: 2030 독자가 겪는 문제 1개 정하기 + 무료 글 3개 올리기 (태그 3~4개, 표지, 20자 제목)" },
+      { id: "s2", text: "2주: 무료 글 조회·좋아요 반응 보고, 유료 PDF/정리본 목차 만들기" },
+      { id: "s3", text: "3주: 2,000원 맛보기 자료 올리기 + 트위터(X) 등에 직접 링크 공유하기" },
+      { id: "s4", text: "4주: 8,900원 본편 자료 올리고 무료 글에서 자연스럽게 연결하기" }
     ];
 
     function showTab(name, btn) {
@@ -510,15 +536,19 @@
       btn.parentElement.querySelectorAll('.fchip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
       const rows = GENRES.filter(g => group === 'ALL' || g.group === group);
-      document.getElementById('genreBody').innerHTML = rows.map(g => {
+      document.getElementById('genreGrid').innerHTML = rows.map(g => {
         const cls = g.group === 'HIGH' ? 'tag-teal' : 'tag-rose';
-        return `<tr>
-          <td><b>${g.name}</b></td>
-          <td>${g.scale}</td>
-          <td>${g.pay}</td>
-          <td>${g.comp}</td>
-          <td><span class="tag ${cls}">${g.fit}</span></td>
-        </tr>`;
+        return `<div class="genre-card">
+          <div class="genre-top">
+            <span class="genre-name">${g.name}</span>
+            <span class="tag ${cls}">${g.fit}</span>
+          </div>
+          <div class="genre-desc">${g.desc}</div>
+          <div class="genre-meta">
+            <span><b>규모</b>: ${g.scale}</span>
+            <span><b>판매 방식</b>: ${g.pay} · <b>경쟁</b>: ${g.comp}</span>
+          </div>
+        </div>`;
       }).join('');
     }
 
@@ -547,10 +577,10 @@
       const fee = Math.round(price * feeRate);
       const net = price - fee;
       const count = net > 0 ? Math.ceil(target / net) : 0;
-      document.getElementById('resNet').textContent = net.toLocaleString('ko-KR') + 'P';
+      document.getElementById('resNet').textContent = net.toLocaleString('ko-KR') + '원';
       document.getElementById('resCount').textContent = count.toLocaleString('ko-KR') + '건';
       document.getElementById('resRate').textContent = ((1 - feeRate) * 100).toFixed(1) + '%';
-      document.getElementById('resFee').textContent = fee.toLocaleString('ko-KR') + 'P';
+      document.getElementById('resFee').textContent = fee.toLocaleString('ko-KR') + '원';
     }
 
     function renderChecklist() {
