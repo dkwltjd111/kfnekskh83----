@@ -419,9 +419,11 @@
     </div>
 
     <div class="controls">
-      <div class="tab-row">
-        <button class="tab-btn active" id="tabShorts" onclick="setTab('shorts')">쇼츠 (Shorts)</button>
-        <button class="tab-btn" id="tabVideos" onclick="setTab('videos')">롱폼 (영상)</button>
+      <div class="tab-row" style="flex-wrap:wrap">
+        <button class="tab-btn active" id="tabShorts" onclick="setTab('shorts')">플레이보드 쇼츠</button>
+        <button class="tab-btn" id="tabVideos" onclick="setTab('videos')">플레이보드 롱폼</button>
+        <button class="tab-btn" id="tabYtShorts" onclick="setTab('ytShorts')">유튜브 쇼츠 (KR·US)</button>
+        <button class="tab-btn" id="tabYtVideos" onclick="setTab('ytVideos')">유튜브 롱폼 (KR·US)</button>
       </div>
       <div class="filter-row">
         <input class="search-input" id="searchInput" type="search" placeholder="제목·채널명 검색..." oninput="resetAndRender()" />
@@ -445,8 +447,9 @@
 
   <script src="data.js"></script>
   <script>
-    const D = window.PLAYBOARD_DATA || { updatedAt: "-", period: "-", videos: [], shorts: [] };
+    const D = window.PLAYBOARD_DATA || { updatedAt: "-", period: "-", videos: [], shorts: [], ytShorts: [], ytVideos: [] };
     let currentTab = sessionStorage.getItem("pb_tab") || "shorts";
+    if (!["shorts", "videos", "ytShorts", "ytVideos"].includes(currentTab)) currentTab = "shorts";
     let hideAd = sessionStorage.getItem("pb_hide_ad") !== "false";
     let onlyNew = sessionStorage.getItem("pb_only_new") === "true";
     let onlyRecent = sessionStorage.getItem("pb_only_recent") === "true";
@@ -462,8 +465,15 @@
       return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
     }
 
+    function getTabItems() {
+      if (currentTab === "shorts") return D.shorts || [];
+      if (currentTab === "videos") return D.videos || [];
+      if (currentTab === "ytShorts") return D.ytShorts || [];
+      return D.ytVideos || [];
+    }
+
     function populateCats() {
-      const items = currentTab === "shorts" ? D.shorts : D.videos;
+      const items = getTabItems();
       const set = new Set();
       items.forEach(x => (x.cats || []).forEach(c => set.add(c)));
       const sel = document.getElementById("catSelect");
@@ -517,14 +527,19 @@
     function render() {
       document.getElementById("tabShorts").classList.toggle("active", currentTab === "shorts");
       document.getElementById("tabVideos").classList.toggle("active", currentTab === "videos");
+      document.getElementById("tabYtShorts").classList.toggle("active", currentTab === "ytShorts");
+      document.getElementById("tabYtVideos").classList.toggle("active", currentTab === "ytVideos");
       document.getElementById("btnHideAd").classList.toggle("on", hideAd);
       document.getElementById("btnOnlyNew").classList.toggle("on-new", onlyNew);
       document.getElementById("btnRecent").classList.toggle("on", onlyRecent);
 
-      document.getElementById("metaText").textContent =
-        `기준: ${D.updatedAt} · 대상 기간: ${D.period} · 출처: playboard.co`;
+      const isYtTab = currentTab === "ytShorts" || currentTab === "ytVideos";
+      const isLongForm = currentTab === "videos" || currentTab === "ytVideos";
+      document.getElementById("metaText").textContent = isYtTab
+        ? `기준: ${(D.ytMeta && D.ytMeta.date) || D.updatedAt} · 비로그인 한·미 탐색 · 출처: youtube.com`
+        : `기준: ${D.updatedAt} · 대상 기간: ${D.period} · 출처: playboard.co`;
 
-      const raw = currentTab === "shorts" ? D.shorts : D.videos;
+      const raw = getTabItems();
       const creatorCount = raw.filter(x => !x.isAd).length;
       const newCount = raw.filter(x => x.isNew).length;
 
@@ -566,7 +581,7 @@
         const promptMsg = encodeURIComponent(`플레이보드 레이더에서 본 '${x.title}' (${x.url}) 스타일로 내 채널용 첫 영상 콘셉트 짜줘`);
         const catsHtml = (x.cats || []).slice(0, 3).map(c => `<span class="cat-tag">${escapeHtml(c)}</span>`).join("");
         let insightHtml = "";
-        if ((x.summary && x.summary.length) || (x.comments && x.comments.length)) {
+        if (isLongForm && ((x.summary && x.summary.length) || (x.comments && x.comments.length))) {
           const sumLis = (x.summary || []).map(line => `<li>${escapeHtml(line)}</li>`).join("");
           const cmtDivs = (x.comments || []).map((c, i) => `<div class="cmt-item">💬 ${i + 1}. ${escapeHtml(c)}</div>`).join("");
           insightHtml = `
