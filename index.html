@@ -392,6 +392,7 @@
       color: var(--muted);
       font-size: 14px;
     }
+      .btn-primary { display: none !important; }
   </style>
 </head>
 <body>
@@ -420,12 +421,12 @@
 
     <div class="controls">
       <div class="tab-row" style="flex-wrap:wrap">
-        <button class="tab-btn active" id="tabShorts" onclick="setTab('shorts')">플레이보드 쇼츠</button>
-        <button class="tab-btn" id="tabVideos" onclick="setTab('videos')">플레이보드 롱폼</button>
-        <button class="tab-btn" id="tabUsShorts" onclick="setTab('usShorts')">미국 쇼츠</button>
-        <button class="tab-btn" id="tabUsVideos" onclick="setTab('usVideos')">미국 롱폼</button>
-        <button class="tab-btn" id="tabYtShorts" onclick="setTab('ytShorts')">유튜브 쇼츠</button>
-        <button class="tab-btn" id="tabYtVideos" onclick="setTab('ytVideos')">유튜브 롱폼</button>
+        <button class="tab-btn active" id="tabShorts" onclick="setTab('shorts')">플레이보드 한국 쇼츠</button>
+        <button class="tab-btn" id="tabVideos" onclick="setTab('videos')">플레이보드 한국 롱폼</button>
+        <button class="tab-btn" id="tabUsShorts" onclick="setTab('usShorts')">플레이보드 미국 쇼츠</button>
+        <button class="tab-btn" id="tabUsVideos" onclick="setTab('usVideos')">플레이보드 미국 롱폼</button>
+        <button class="tab-btn" id="tabYtShorts" onclick="setTab('ytShorts')">유튜브 시크릿 쇼츠</button>
+        <button class="tab-btn" id="tabYtVideos" onclick="setTab('ytVideos')">유튜브 시크릿 롱폼</button>
       </div>
       <div class="filter-row">
         <input class="search-input" id="searchInput" type="search" placeholder="제목·채널명 검색..." oninput="resetAndRender()" />
@@ -590,13 +591,15 @@
         const promptMsg = encodeURIComponent(`플레이보드 레이더에서 본 '${x.title}' (${x.url}) 스타일로 내 채널용 첫 영상 콘셉트 짜줘`);
         const catsHtml = (x.cats || []).slice(0, 3).map(c => `<span class="cat-tag">${escapeHtml(c)}</span>`).join("");
         let insightHtml = "";
-        if (isLongForm && ((x.summary && x.summary.length) || (x.comments && x.comments.length))) {
-          const sumLis = (x.summary || []).map(line => `<li>${escapeHtml(line)}</li>`).join("");
-          const cmtDivs = (x.comments || []).map((c, i) => `<div class="cmt-item">💬 ${i + 1}. ${escapeHtml(c)}</div>`).join("");
+        const showSummary = isLongForm && x.summary && x.summary.length;
+        const showComments = x.comments && x.comments.length;
+        if (showSummary || showComments) {
+          const sumLis = showSummary ? x.summary.map(line => `<li>${escapeHtml(line)}</li>`).join("") : "";
+          const cmtDivs = showComments ? x.comments.map((c, i) => `<div class="cmt-item">💬 ${i + 1}. ${escapeHtml(c)}</div>`).join("") : "";
           insightHtml = `
             <div class="insight-box">
               ${sumLis ? `<div class="insight-title">📝 내용 요약 (자막·설명란 기준)</div><ul>${sumLis}</ul>` : ""}
-              ${cmtDivs ? `<div class="cmt-list"><div class="insight-title">🔥 인기 댓글 TOP 3</div>${cmtDivs}</div>` : ""}
+              ${cmtDivs ? `<div class="${sumLis ? 'cmt-list' : ''}"><div class="insight-title">🔥 인기 댓글 TOP 3</div>${cmtDivs}</div>` : ""}
             </div>
           `;
         }
