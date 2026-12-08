@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>플레이보드 일간 레이더</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #f0f2f5;
+      --border: #e3e6ec;
+      --text: #14171c;
+      --muted: #667085;
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.1);
+      --green: #0f766e;
+      --green-soft: rgba(15, 118, 110, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.12);
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1016;
+        --surface: #161b24;
+        --surface-2: #1e2532;
+        --border: #283040;
+        --text: #f3f5f8;
+        --muted: #98a2b3;
+        --accent: #fb7185;
+        --accent-soft: rgba(251, 113, 133, 0.14);
+        --green: #2dd4bf;
+        --green-soft: rgba(45, 212, 191, 0.14);
+        --amber: #fbbf24;
+        --amber-soft: rgba(251, 191, 36, 0.14);
+        --shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+    }
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .meta {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat-val {
+      margin-top: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 6px 0 10px;
+    }
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 8px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--text);
+      color: var(--surface);
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 180px;
+      min-width: 0;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .cat-select {
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 170px;
+    }
+    .chip-toggle {
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip-toggle.on {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .chip-toggle.on-new {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .list-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 2px 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 740px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ratio-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .rank-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .new-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+    }
+    .ad-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .title:hover { text-decoration: underline; }
+    .channel-row {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .metrics {
+      display: flex;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 9px;
+    }
+    .metrics span b {
+      color: var(--muted);
+      font-family: 'Pretendard', sans-serif;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .cats {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .cat-tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .insight-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .insight-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .insight-box ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .insight-box li {
+      margin-bottom: 3px;
+    }
+    .cmt-list {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .cmt-item {
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .load-more {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="title-row">
+        <h1>📊 플레이보드 일간 레이더</h1>
+        <span class="live-pill" id="modeBadge">일간 06:00 자동 갱신</span>
+      </div>
+      <div class="meta" id="metaText">불러오는 중...</div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">현재 탭 통과</div>
+          <div class="stat-val" id="statTotal">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">실질 크리에이터</div>
+          <div class="stat-val" id="statCreator">-</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">신규 진입</div>
+          <div class="stat-val" id="statNew">-</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="tab-row">
+        <button class="tab-btn active" id="tabShorts" onclick="setTab('shorts')">쇼츠 (Shorts)</button>
+        <button class="tab-btn" id="tabVideos" onclick="setTab('videos')">롱폼 (영상)</button>
+      </div>
+      <div class="filter-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="제목·채널명 검색..." oninput="resetAndRender()" />
+        <select class="cat-select" id="catSelect" onchange="resetAndRender()">
+          <option value="ALL">전체 카테고리</option>
+        </select>
+        <button class="chip-toggle on" id="btnHideAd" onclick="toggleHideAd()">광고·브랜드 제외</button>
+        <button class="chip-toggle" id="btnOnlyNew" onclick="toggleOnlyNew()">신규만</button>
+      </div>
+    </div>
+
+    <div class="list-info">
+      <span id="countInfo">0건</span>
+      <span>기준: 구독자 8만 미만 · 조회수 10만 이상 · 배수 내림차순</span>
+    </div>
+
+    <div class="grid" id="listGrid"></div>
+    <button class="load-more" id="loadMoreBtn" onclick="showMore()" style="display:none;">더 보기</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const D = window.PLAYBOARD_DATA || { updatedAt: "-", period: "-", videos: [], shorts: [] };
+    let currentTab = sessionStorage.getItem("pb_tab") || "shorts";
+    let hideAd = sessionStorage.getItem("pb_hide_ad") !== "false";
+    let onlyNew = sessionStorage.getItem("pb_only_new") === "true";
+    let limit = 40;
+
+    function fmtNum(n) {
+      if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
+      if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, "") + "만";
+      return Number(n).toLocaleString("ko-KR");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+    }
+
+    function populateCats() {
+      const items = currentTab === "shorts" ? D.shorts : D.videos;
+      const set = new Set();
+      items.forEach(x => (x.cats || []).forEach(c => set.add(c)));
+      const sel = document.getElementById("catSelect");
+      const prev = sel.value;
+      sel.innerHTML = '<option value="ALL">전체 카테고리</option>';
+      Array.from(set).sort().forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+      });
+      if (Array.from(set).includes(prev)) sel.value = prev;
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      sessionStorage.setItem("pb_tab", tab);
+      limit = 40;
+      populateCats();
+      render();
+    }
+
+    function toggleHideAd() {
+      hideAd = !hideAd;
+      sessionStorage.setItem("pb_hide_ad", String(hideAd));
+      resetAndRender();
+    }
+
+    function toggleOnlyNew() {
+      onlyNew = !onlyNew;
+      sessionStorage.setItem("pb_only_new", String(onlyNew));
+      resetAndRender();
+    }
+
+    function resetAndRender() {
+      limit = 40;
+      render();
+    }
+
+    function showMore() {
+      limit += 40;
+      render();
+    }
+
+    function render() {
+      document.getElementById("tabShorts").classList.toggle("active", currentTab === "shorts");
+      document.getElementById("tabVideos").classList.toggle("active", currentTab === "videos");
+      document.getElementById("btnHideAd").classList.toggle("on", hideAd);
+      document.getElementById("btnOnlyNew").classList.toggle("on-new", onlyNew);
+
+      document.getElementById("metaText").textContent =
+        `기준: ${D.updatedAt} · 대상 기간: ${D.period} · 출처: playboard.co`;
+
+      const raw = currentTab === "shorts" ? D.shorts : D.videos;
+      const creatorCount = raw.filter(x => !x.isAd).length;
+      const newCount = raw.filter(x => x.isNew).length;
+
+      document.getElementById("statTotal").textContent = raw.length.toLocaleString();
+      document.getElementById("statCreator").textContent = creatorCount.toLocaleString();
+      document.getElementById("statNew").textContent = newCount.toLocaleString();
+
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const cat = document.getElementById("catSelect").value;
+
+      const filtered = raw.filter(x => {
+        if (hideAd && x.isAd) return false;
+        if (onlyNew && !x.isNew) return false;
+        if (cat !== "ALL" && !(x.cats || []).includes(cat)) return false;
+        if (q) {
+          const hay = (x.title + " " + x.channel).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("countInfo").textContent = `표시 ${Math.min(limit, filtered.length)} / 총 ${filtered.length}건`;
+
+      const grid = document.getElementById("listGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty">조건에 맞는 영상이 없어요.</div>';
+        document.getElementById("loadMoreBtn").style.display = "none";
+        return;
+      }
+
+      const slice = filtered.slice(0, limit);
+      grid.innerHTML = slice.map((x, idx) => {
+        const promptMsg = encodeURIComponent(`플레이보드 레이더에서 본 '${x.title}' (${x.url}) 스타일로 내 채널용 첫 영상 콘셉트 짜줘`);
+        const catsHtml = (x.cats || []).slice(0, 3).map(c => `<span class="cat-tag">${escapeHtml(c)}</span>`).join("");
+        let insightHtml = "";
+        if ((x.summary && x.summary.length) || (x.comments && x.comments.length)) {
+          const sumLis = (x.summary || []).map(line => `<li>${escapeHtml(line)}</li>`).join("");
+          const cmtDivs = (x.comments || []).map((c, i) => `<div class="cmt-item">💬 ${i + 1}. ${escapeHtml(c)}</div>`).join("");
+          insightHtml = `
+            <div class="insight-box">
+              ${sumLis ? `<div class="insight-title">📝 내용 요약 (자막·설명란 기준)</div><ul>${sumLis}</ul>` : ""}
+              ${cmtDivs ? `<div class="cmt-list"><div class="insight-title">🔥 인기 댓글 TOP 3</div>${cmtDivs}</div>` : ""}
+            </div>
+          `;
+        }
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div class="badges">
+                <span class="rank-num">#${idx + 1}</span>
+                <span class="ratio-badge">${Number(x.ratio).toLocaleString("ko-KR")}배</span>
+                ${x.isNew ? '<span class="new-badge">NEW</span>' : ''}
+                ${x.isAd ? '<span class="ad-badge">브랜드/광고</span>' : ''}
+              </div>
+            </div>
+            <a class="title" href="${escapeHtml(x.url)}">${escapeHtml(x.title || "(제목 없음)")}</a>
+            <div class="channel-row">
+              <span>${escapeHtml(x.channel || "-")}</span>
+            </div>
+            <div class="metrics">
+              <span><b>구독자</b>${fmtNum(x.subs)}</span>
+              <span><b>조회수</b>${fmtNum(x.views)}</span>
+            </div>
+            <div class="cats">${catsHtml}</div>
+            ${insightHtml}
+            <div class="card-actions">
+              <a class="btn" href="${escapeHtml(x.url)}">유튜브 열기</a>
+              <a class="btn btn-primary" href="prompt:${promptMsg}">콘셉트 짜기</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const moreBtn = document.getElementById("loadMoreBtn");
+      if (filtered.length > limit) {
+        moreBtn.style.display = "block";
+        moreBtn.textContent = `더 보기 (${filtered.length - limit}건 남음)`;
+      } else {
+        moreBtn.style.display = "none";
+      }
+    }
+
+    populateCats();
+    render();
+  </script>
+<script>if(location.hostname.endsWith("github.io")){document.head.insertAdjacentHTML("beforeend","<style>.btn-primary{display:none!important}</style>")}</script>
+</body>
+</html>
