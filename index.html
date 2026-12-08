@@ -430,6 +430,7 @@
         </select>
         <button class="chip-toggle on" id="btnHideAd" onclick="toggleHideAd()">광고·브랜드 제외</button>
         <button class="chip-toggle" id="btnOnlyNew" onclick="toggleOnlyNew()">신규만</button>
+        <button class="chip-toggle" id="btnRecent" onclick="toggleRecent()">최근 30일</button>
       </div>
     </div>
 
@@ -448,6 +449,7 @@
     let currentTab = sessionStorage.getItem("pb_tab") || "shorts";
     let hideAd = sessionStorage.getItem("pb_hide_ad") !== "false";
     let onlyNew = sessionStorage.getItem("pb_only_new") === "true";
+    let onlyRecent = sessionStorage.getItem("pb_only_recent") === "true";
     let limit = 40;
 
     function fmtNum(n) {
@@ -496,6 +498,12 @@
       resetAndRender();
     }
 
+    function toggleRecent() {
+      onlyRecent = !onlyRecent;
+      sessionStorage.setItem("pb_only_recent", String(onlyRecent));
+      resetAndRender();
+    }
+
     function resetAndRender() {
       limit = 40;
       render();
@@ -511,6 +519,7 @@
       document.getElementById("tabVideos").classList.toggle("active", currentTab === "videos");
       document.getElementById("btnHideAd").classList.toggle("on", hideAd);
       document.getElementById("btnOnlyNew").classList.toggle("on-new", onlyNew);
+      document.getElementById("btnRecent").classList.toggle("on", onlyRecent);
 
       document.getElementById("metaText").textContent =
         `기준: ${D.updatedAt} · 대상 기간: ${D.period} · 출처: playboard.co`;
@@ -526,9 +535,15 @@
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const cat = document.getElementById("catSelect").value;
 
+      const nowMs = Date.now();
       const filtered = raw.filter(x => {
         if (hideAd && x.isAd) return false;
         if (onlyNew && !x.isNew) return false;
+        if (onlyRecent) {
+          if (!x.publishedAt) return false;
+          const dt = Date.parse(x.publishedAt);
+          if (isNaN(dt) || (nowMs - dt) > 30 * 86400000) return false;
+        }
         if (cat !== "ALL" && !(x.cats || []).includes(cat)) return false;
         if (q) {
           const hay = (x.title + " " + x.channel).toLowerCase();
@@ -574,6 +589,7 @@
             <a class="title" href="${escapeHtml(x.url)}">${escapeHtml(x.title || "(제목 없음)")}</a>
             <div class="channel-row">
               <span>${escapeHtml(x.channel || "-")}</span>
+              ${x.publishedAt ? `<span>· 📅 ${escapeHtml(x.publishedAt)} 업로드</span>` : ""}
             </div>
             <div class="metrics">
               <span><b>구독자</b>${fmtNum(x.subs)}</span>
