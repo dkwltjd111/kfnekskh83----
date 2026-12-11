@@ -350,6 +350,17 @@
       margin-top: 4px;
       line-height: 1.4;
     }
+    .cmt-likes {
+      margin-left: 3px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .cmt-point {
+      font-size: 11.5px;
+      padding-left: 14px;
+      opacity: .85;
+    }
     .card-actions {
       display: flex;
       gap: 8px;
@@ -393,8 +404,8 @@
       font-size: 14px;
     }
   </style>
-<style>.btn-primary{display:none!important}</style>
 </head>
+<style>.btn-primary{display:none!important}</style>
 <body>
   <div class="wrap">
     <div class="header">
@@ -546,7 +557,7 @@
       document.getElementById("metaText").textContent = isYtTab
         ? `기준: ${(D.ytMeta && D.ytMeta.date) || D.updatedAt} · 비로그인 탐색 · 출처: youtube.com`
         : isUsTab
-          ? `기준: 2026-12-08 · 대상: 미국 일간(2026.12.07 · 광고·라이브 제외) · 출처: playboard.co`
+          ? `기준: ${D.updatedAt} · 차트: ${(D.chartMeta && D.chartMeta.chartDate) || D.period} · 광고·라이브 제외 · 출처: playboard.co`
           : `기준: ${D.updatedAt} · 대상 기간: ${D.period} · 출처: playboard.co`;
 
       const raw = getTabItems();
@@ -595,7 +606,13 @@
         const showComments = x.comments && x.comments.length;
         if (showSummary || showComments) {
           const sumLis = showSummary ? x.summary.map(line => `<li>${escapeHtml(line)}</li>`).join("") : "";
-          const cmtDivs = showComments ? x.comments.map((c, i) => `<div class="cmt-item">💬 ${i + 1}. ${escapeHtml(c)}</div>`).join("") : "";
+          const cmtDivs = showComments ? x.comments.map((c, i) => {
+            const isObj = c && typeof c === "object";
+            const text = isObj ? (c.text || "") : c;
+            const likes = (isObj && c.likes != null) ? `<span class="cmt-likes">♥ ${Number(c.likes).toLocaleString("ko-KR")}</span>` : "";
+            const point = (isObj && c.point) ? `<div class="cmt-point">${escapeHtml(c.point)}</div>` : "";
+            return `<div class="cmt-item">💬 ${i + 1}. ${escapeHtml(text)}${likes}${point}</div>`;
+          }).join("") : "";
           insightHtml = `
             <div class="insight-box">
               ${sumLis ? `<div class="insight-title">📝 내용 요약 (자막·설명란 기준)</div><ul>${sumLis}</ul>` : ""}
