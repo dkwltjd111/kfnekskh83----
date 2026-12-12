@@ -605,7 +605,8 @@
         const showSummary = isLongForm && x.summary && x.summary.length;
         const showComments = x.comments && x.comments.length;
         if (showSummary || showComments) {
-          const sumLis = showSummary ? x.summary.map(line => `<li>${escapeHtml(line)}</li>`).join("") : "";
+          const sumLines = showSummary ? (Array.isArray(x.summary) ? x.summary : String(x.summary).split(/\n+|(?<=\.)\s+/).map(s => s.trim()).filter(Boolean)) : [];
+          const sumLis = sumLines.map(line => `<li>${escapeHtml(line)}</li>`).join("");
           const cmtDivs = showComments ? x.comments.map((c, i) => {
             const isObj = c && typeof c === "object";
             const text = isObj ? (c.text || "") : c;
