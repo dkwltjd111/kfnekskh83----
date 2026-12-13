@@ -475,6 +475,23 @@
       return Number(n).toLocaleString("ko-KR");
     }
 
+    function isBranded(x) {
+      if (!x) return false;
+      if (typeof x.isBrand === "boolean") return x.isBrand;
+      return !!x.isAd;
+    }
+
+    // 좋아요 수는 숫자("842") 또는 한국어 단위 문자열("2천", "1.8천", "1.2만")로 들어온다.
+    function fmtLikes(v) {
+      if (v == null) return "";
+      if (typeof v === "number") return v.toLocaleString("ko-KR");
+      const s = String(v).trim();
+      const m = s.match(/^([0-9]+(?:\.[0-9]+)?)\s*(만|천|억)?$/);
+      if (!m) return s;
+      const unit = { "천": 1000, "만": 10000, "억": 100000000 }[m[2]] || 1;
+      return Math.round(parseFloat(m[1]) * unit).toLocaleString("ko-KR");
+    }
+
     function escapeHtml(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
     }
@@ -561,7 +578,7 @@
           : `기준: ${D.updatedAt} · 대상 기간: ${D.period} · 출처: playboard.co`;
 
       const raw = getTabItems();
-      const creatorCount = raw.filter(x => !x.isAd).length;
+      const creatorCount = raw.filter(x => !isBranded(x)).length;
       const newCount = raw.filter(x => x.isNew).length;
 
       document.getElementById("statTotal").textContent = raw.length.toLocaleString();
@@ -573,7 +590,7 @@
 
       const nowMs = Date.now();
       const filtered = raw.filter(x => {
-        if (hideAd && x.isAd) return false;
+        if (hideAd && isBranded(x)) return false;
         if (onlyNew && !x.isNew) return false;
         if (onlyRecent) {
           if (!x.publishedAt) return false;
@@ -610,9 +627,9 @@
           const cmtDivs = showComments ? x.comments.map((c, i) => {
             const isObj = c && typeof c === "object";
             const text = isObj ? (c.text || "") : c;
-            const likes = (isObj && c.likes != null) ? `<span class="cmt-likes">♥ ${Number(c.likes).toLocaleString("ko-KR")}</span>` : "";
+            const likes = (isObj && c.likes != null && c.likes !== "") ? `<span class="cmt-likes">♥ ${fmtLikes(c.likes)}</span>` : "";
             const point = (isObj && c.point) ? `<div class="cmt-point">${escapeHtml(c.point)}</div>` : "";
-            return `<div class="cmt-item">💬 ${i + 1}. ${escapeHtml(text)}${likes}${point}</div>`;
+            return `<div class="cmt-item">💬 ${i + 1}. ${text ? escapeHtml(text) : "(내용 없음)"}${likes}${point}</div>`;
           }).join("") : "";
           insightHtml = `
             <div class="insight-box">
@@ -628,7 +645,7 @@
                 <span class="rank-num">#${idx + 1}</span>
                 <span class="ratio-badge">${Number(x.ratio).toLocaleString("ko-KR")}배</span>
                 ${x.isNew ? '<span class="new-badge">NEW</span>' : ''}
-                ${x.isAd ? '<span class="ad-badge">브랜드/광고</span>' : ''}
+                ${isBranded(x) ? '<span class="ad-badge">브랜드/광고</span>' : ''}
               </div>
             </div>
             <a class="title" href="${escapeHtml(x.url)}">${escapeHtml(x.title || "(제목 없음)")}</a>
