@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>휴버먼 멘탈 프로토콜</title>
+<style>
+  :root{
+    --paper:#f2ece0; --paper2:#eae2d2; --ink:#1b1712; --muted:#6f6455;
+    --line:#d8ccb6; --card:#fbf7ee; --accent:#b9431a; --accent-ink:#fff6ec;
+    --green:#2b5a4a; --stamp:#b9431a;
+    --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#131110; --paper2:#1a1714; --ink:#ece4d5; --muted:#9d9282;
+      --line:#37302a; --card:#1b1815; --accent:#ff7c47; --accent-ink:#1a0f09;
+      --green:#8ed3b4; --stamp:#ff7c47;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size:16px; line-height:1.68;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:28px 28px;
+    background-position:-1px -1px;
+  }
+  body::before{content:""; position:fixed; inset:0; background:var(--paper); opacity:.86; pointer-events:none; z-index:-1}
+  a{color:var(--accent); text-underline-offset:3px}
+  .wrap{max-width:780px; margin:0 auto; padding:0 18px calc(80px + env(safe-area-inset-bottom))}
+  #bar{position:fixed; left:0; top:0; height:3px; width:0; background:var(--accent); z-index:50; transition:width .1s linear}
+
+  nav.chips{position:sticky; top:0; z-index:30; display:flex; gap:8px; overflow-x:auto; padding:10px 18px 8px; margin:0 -18px; background:linear-gradient(var(--paper) 70%, transparent); scrollbar-width:none; min-width:0}
+  nav.chips::-webkit-scrollbar{display:none}
+  nav.chips a{flex:0 0 auto; font-family:var(--mono); font-size:11.5px; letter-spacing:.02em; color:var(--muted); text-decoration:none; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 11px}
+  nav.chips a:active{color:var(--accent); border-color:var(--accent)}
+
+  header.hero{padding:26px 0 6px; position:relative}
+  .eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-right:92px}
+  h1{font-family:"Black Han Sans", Pretendard, sans-serif; font-weight:400; font-size:clamp(34px,9vw,54px); line-height:1.06; margin:10px 0 12px; letter-spacing:-.01em}
+  h1 em{font-style:normal; color:var(--accent)}
+  .gist{font-size:17.5px; line-height:1.65; margin:0 0 14px; max-width:40em}
+  .meta{display:flex; flex-wrap:wrap; gap:6px 12px; margin:0 0 10px}
+  .meta span{font-family:var(--mono); font-size:11px; color:var(--muted); border-bottom:2px solid var(--line); padding:2px 1px}
+  .stamp{position:absolute; right:2px; top:20px; transform:rotate(7deg); border:2.5px solid var(--stamp); color:var(--stamp); font-family:var(--mono); font-weight:700; font-size:10.5px; letter-spacing:.08em; padding:6px 8px; border-radius:4px; opacity:.9; line-height:1.25; text-align:center}
+  .stamp small{display:block; font-weight:400; font-size:8.5px; letter-spacing:.16em}
+
+  section{margin-top:44px}
+  h2{font-family:"Black Han Sans", Pretendard, sans-serif; font-weight:400; font-size:clamp(24px,6.4vw,32px); line-height:1.15; margin:0 0 4px; letter-spacing:-.01em}
+  .lead{color:var(--muted); font-size:14.5px; margin:0 0 20px}
+  .rule{height:2px; background:var(--ink); margin:18px 0 0; opacity:.9}
+
+  .keys{display:grid; gap:12px; grid-template-columns:1fr}
+  @media (min-width:620px){ .keys{grid-template-columns:1fr 1fr} .keys .k:first-child{grid-column:1/-1} }
+  .k{background:var(--card); border:1.5px solid var(--ink); border-radius:14px; padding:16px 16px 14px; position:relative; box-shadow:4px 4px 0 var(--line)}
+  .k .n{font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.1em}
+  .k h3{margin:2px 0 6px; font-size:18px; line-height:1.35}
+  .k p{margin:0; font-size:14px; color:var(--muted); line-height:1.6}
+  .k.big{background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:4px 4px 0 var(--accent)}
+  .k.big p{color:var(--paper); opacity:.78}
+  .k.big .n{color:var(--accent)}
+
+  .curve{background:var(--card); border:1.5px solid var(--ink); border-radius:14px; padding:14px 12px 8px; overflow:hidden}
+  .curve svg{display:block; width:100%; height:auto}
+  .curve .cap{font-size:13px; color:var(--muted); padding:6px 4px 8px; margin:0}
+  .curve .cap b{color:var(--ink)}
+
+  .ch{border-top:1.5px solid var(--ink)}
+  details.ch summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:46px 1fr 18px; gap:10px; align-items:baseline; padding:16px 2px 14px}
+  details.ch summary::-webkit-details-marker{display:none}
+  details.ch .no{font-family:var(--mono); font-size:12px; color:var(--accent); padding-top:5px}
+  details.ch .t{display:flex; flex-direction:column; gap:2px; min-width:0}
+  details.ch .t b{font-size:17px; line-height:1.4; font-weight:700}
+  details.ch .t span{font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.02em}
+  details.ch .plus{font-family:var(--mono); color:var(--muted); font-size:16px; text-align:right}
+  details.ch[open] summary .plus::after{content:"–"}
+  details.ch summary .plus::after{content:"+"}
+  .body{padding:0 2px 22px 56px}
+  @media (max-width:520px){ .body{padding-left:2px} }
+  .body h4{font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:16px 0 6px}
+  .body p.story{margin:0; font-size:15.5px}
+  .body ul{margin:0; padding-left:18px}
+  .body ul li{margin:6px 0; font-size:15px}
+  .body ul li::marker{color:var(--accent)}
+  .proto{margin:0; padding:0; list-style:none; counter-reset:proto}
+  .proto li{counter-increment:proto; position:relative; padding:8px 10px 8px 38px; border:1px dashed var(--line); border-radius:10px; margin:6px 0; font-size:14.5px; background:var(--card)}
+  .proto li::before{content:counter(proto,decimal-leading-zero); position:absolute; left:10px; top:8px; font-family:var(--mono); font-size:11px; color:var(--accent)}
+  blockquote{margin:14px 0 2px; padding:10px 0 10px 14px; border-left:3px solid var(--accent); font-size:14.5px}
+  blockquote .en{display:block; font-style:italic; color:var(--muted); font-size:13px; margin-bottom:2px}
+
+  .gl{display:grid; gap:8px; grid-template-columns:1fr}
+  @media (min-width:620px){ .gl{grid-template-columns:1fr 1fr} }
+  details.term{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px}
+  details.term summary{list-style:none; cursor:pointer; font-weight:700; font-size:14.5px; display:flex; justify-content:space-between; gap:8px}
+  details.term summary::-webkit-details-marker{display:none}
+  details.term summary::after{content:"?"; font-family:var(--mono); color:var(--accent)}
+  details.term[open] summary::after{content:"·"}
+  details.term .d{font-size:13.5px; color:var(--muted); margin-top:6px; line-height:1.6}
+
+  .check{background:var(--card); border:1.5px solid var(--ink); border-radius:14px; overflow:hidden}
+  .check .top{display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border-bottom:1.5px solid var(--ink); font-family:var(--mono); font-size:12px; letter-spacing:.04em}
+  .check .top b{color:var(--accent)}
+  .ci{display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-bottom:1px dashed var(--line); cursor:pointer}
+  .ci:last-child{border-bottom:0}
+  .ci input{appearance:none; -webkit-appearance:none; width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; border:1.8px solid var(--ink); border-radius:6px; background:transparent; position:relative; cursor:pointer}
+  .ci input:checked{background:var(--accent); border-color:var(--accent)}
+  .ci input:checked::after{content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--accent-ink); font-size:14px; font-weight:800}
+  .ci .txt{font-size:14.5px; line-height:1.55}
+  .ci .txt b{display:block; font-size:14.5px}
+  .ci .txt span{color:var(--muted); font-size:12.5px}
+
+  footer{margin-top:52px; padding-top:18px; border-top:2px solid var(--ink); font-size:13px; color:var(--muted)}
+  footer .src{display:grid; gap:6px; margin:10px 0 14px}
+  footer a{font-size:13px}
+  .toggleall{font-family:var(--mono); font-size:11.5px; background:none; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:6px 12px; cursor:pointer}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="wrap">
+
+  <nav class="chips">
+    <a href="#tldr">3분 요약</a>
+    <a href="#cycle">하루 리듬</a>
+    <a href="#chapters">챕터별 정리</a>
+    <a href="#glossary">용어 사전</a>
+    <a href="#todo">오늘부터</a>
+  </nav>
+
+  <header class="hero">
+    <div class="stamp">MENTALLY<small>DANGEROUS</small></div>
+    <div class="eyebrow">Figuring Out · FO556 · Raj Shamani</div>
+    <h1>휴버먼:<br>하루 습관으로<br><em>정신적으로 ‘위험한’</em><br>사람 되기</h1>
+    <p class="gist">2시간 47분 인터뷰의 뼈대는 한 문장이에요. <b>아침엔 코르티솔을 확 올리고, 밤엔 확 내린다.</b> 그가 “5분만 말할 수 있다면 이걸 말하겠다”고 한 한 가지이고, 나머지 이야기는 대부분 여기서 파생돼요.</p>
+    <div class="meta">
+      <span>2:46:56</span><span>2026.09.01</span><span>스탠퍼드 의대 신경과학 교수</span><span>챕터 26개</span>
+    </div>
+  </header>
+
+  <div class="rule"></div>
+
+  <section id="tldr">
+    <h2>3분 요약</h2>
+    <p class="lead">3시간을 다 안 봐도 되는 다섯 가지. 이게 영상의 뼈대예요.</p>
+    <div class="keys">
+      <div class="k big">
+        <div class="n">01 · 하루의 축</div>
+        <h3>아침엔 올리고, 밤엔 내린다</h3>
+        <p>코르티솔은 ‘스트레스 호르몬’이라기보다 <b>에너지를 꺼내 쓰는 호르몬</b>이에요. 아침에 확 올라가고 밤에 낮아야 낮 에너지·집중·학습·수면·면역이 같이 좋아져요. 반대로 저녁까지 높게 깔린 ‘평평한 곡선’이 만성 스트레스의 정체예요.</p>
+      </div>
+      <div class="k">
+        <div class="n">02 · 승부처</div>
+        <h3>끄는 능력이 이긴다</h3>
+        <p>10년 뒤 이기는 사람은 미는 사람이 아니라 <b>끌 줄 아는 사람</b>. 잠들기 전 마지막 한 시간에 머리를 끄고 더 깊게 자는 쪽에 “내 돈을 다 걸겠다”고 해요.</p>
+      </div>
+      <div class="k">
+        <div class="n">03 · 도구</div>
+        <h3>왼쪽 칸은 버린다</h3>
+        <p>걱정은 <b>왼쪽 칸</b>, 내가 할 수 있는 일은 <b>오른쪽 칸</b>. 하루 종일 “이거 어느 칸?”만 물어도 머릿속 절반이 정리돼요.</p>
+      </div>
+      <div class="k">
+        <div class="n">04 · 커리어</div>
+        <h3>1~3년은 전력, 그다음은 조절</h3>
+        <p>첫 3년은 벽을 찾을 때까지 몰아붙이고, 4~6년에 <b>스스로 조절하는 법</b>을 배우고, 7년 뒤엔 여유와 장난기가 붙어요. 계속 풀가속만 하면 어딘가에서 부러져요.</p>
+      </div>
+      <div class="k">
+        <div class="n">05 · 태도</div>
+        <h3>소비자인가, 생산자인가</h3>
+        <p>지금 이 순간 내가 <b>소비 중인지 만드는 중인지</b> 물어보기. 하루에 한 번은 ‘조금 더 어려운 쪽’을 고르기. 이 두 개가 나머지 습관을 붙잡아 줘요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cycle">
+    <h2>하루 리듬</h2>
+    <p class="lead">아침 코르티솔은 “웨이브의 앞머리”예요. 아침에 제대로 솟으면 하루 종일 스스로 내려가요.</p>
+    <div class="curve">
+      <svg viewBox="0 0 640 210" role="img" aria-label="하루 동안의 코르티솔 곡선">
+        <line x1="24" y1="182" x2="616" y2="182" stroke="var(--line)" stroke-width="1.5"/>
+        <path d="M24 170 C70 168 120 160 160 120 C190 90 205 62 235 56 C265 50 285 70 315 92 C345 114 380 112 410 122 C455 137 500 152 560 160 L616 166"
+              fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="235" cy="56" r="6" fill="var(--accent)"/>
+        <circle cx="616" cy="166" r="6" fill="var(--green)"/>
+        <text x="235" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--accent)">아침 빛 5~10분</text>
+        <text x="560" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--green)">밤 어둠</text>
+        <text x="24" y="200" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)">기상</text>
+        <text x="300" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)">낮</text>
+        <text x="616" y="200" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)">잠</text>
+      </svg>
+      <p class="cap">아침에 <b>크게</b> 올라가면 그 반동(음성 피드백)으로 저녁엔 스스로 낮아져요. 곡선이 평평해지면 — 아침엔 낮고 저녁엔 높게 깔리면 — 잠, 혈당, 기분, 면역이 같이 흔들려요.</p>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <h2>챕터별 정리</h2>
+    <p class="lead">영상 순서 그대로예요. 궁금한 챕터만 펼쳐 보세요.</p>
+    <div style="display:flex;justify-content:flex-end;margin:0 0 6px"><button class="toggleall" id="toggleall">모두 펼치기</button></div>
+    <div id="chs">
+
+      <details class="ch"><summary><span class="no">01</span><span class="t"><b>“정신적으로 위험한 사람”이란</b><span>00:00 – 06:16</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">라즈가 묻습니다. “25살 한 명을 10년 뒤 ‘정신적으로 위험한’ 사람으로 만든다면 어디서 시작하시겠어요?” 대부분 월요일엔 불타오르다 목요일엔 포기한다는 말에, 휴버먼은 “좀 기초적으로 들리겠지만”이라며 원칙부터 꺼냅니다.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>중요한 건 프로토콜 목록이 아니라 <b>원칙</b>이에요. 새 방법은 계속 나오지만, 원칙을 알면 “이게 말이 되는 얘기인지” 스스로 판단할 수 있어요.</li>
+            <li>몸과 마음에는 <b>양보할 수 없는 것</b>이 몇 개 있어요. 매일이 아니라 ‘될 수 있는 만큼 자주’ 지키면 돼요.</li>
+            <li>첫 번째는 <b>아침 코르티솔은 높게, 밤 코르티솔은 낮게</b>. 코르티솔의 본업은 스트레스 대응이 아니라 <b>포도당·지방을 꺼내 에너지로 바꾸는 일</b>이에요.</li>
+            <li>이 리듬이 맞으면 낮 에너지, 집중, 학습, 스트레스 회복력, 잠드는 속도, 깊은 잠·REM, 면역까지 한꺼번에 좋아져요.</li>
+            <li>밤까지 코르티솔이 높게 깔린 <b>평평한 곡선</b>이 우리가 ‘만성 스트레스’라 부르는 것의 실체예요.</li>
+          </ul>
+          <blockquote><span class="en">“If I only had 5 minutes to talk to somebody, I would say: high morning cortisol, low nighttime cortisol.”</span>5분만 말할 수 있다면 이걸 말하겠어요 — 아침 코르티솔은 높게, 밤 코르티솔은 낮게.</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">02</span><span class="t"><b>아침: 빛 5~10분이 하루를 정한다</b><span>06:16 – 17:37</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">아침 코르티솔을 올리는 가장 좋은 방법은 <b>깬 뒤 30~60분 안에 눈에 밝은 햇빛을 받는 것</b>. 밖에 나가 챙 넓은 모자나 선글라스를 벗고, 해가 있는 쪽을 바라봐요. 똑바로 응시하지 말고 눈을 가늘게 뜨거나 살짝 비껴서.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>5~10분이면 코르티솔이 크게 솟아요. 그가 말한 수치는 <b>최대 50%</b>까지.</li>
+            <li><b>흐린 날이 더 중요해요.</b> 흐리면 실내에 있기 쉬우니까요.</li>
+            <li>그 시간에 물 마시기, 커피·차는 괜찮아요(수분과 카페인 모두 코르티솔을 살짝 올려요). 첫 1시간에 운동까지 하면 더 좋아요.</li>
+            <li><b>침대에서 폰 보지 않기.</b> 이건 ‘하지 말아야 할 일’을 만들어 주는 장치이기도 해요.</li>
+            <li>‘아침’은 시계 시간이 아니라 <b>깬 뒤 1~2시간</b>이에요. 새벽형이든 올빼미형이든 각자의 아침이 있어요.</li>
+            <li>해가 없으면 <b>10,000럭스 인공광</b>으로 대신할 수 있어요. 여행 가방에 태블릿만 한 조명을 챙긴다고 해요.</li>
+          </ul>
+          <h4>바로 해볼 것</h4>
+          <ol class="proto">
+            <li>일어나서 30~60분 안에 밖으로. 모자·선글라스 벗고 5~10분.</li>
+            <li>그 사이 물 한 잔. 커피는 여기서. 폰은 두고 나가기.</li>
+            <li>가능하면 주 6일, 첫 1~2시간 안에 운동(유산소든 근력이든), 하루는 완전 휴식.</li>
+          </ol>
+          <blockquote><span class="en">“Never look at the sun in any way that makes it too bright to look out.”</span>해는 ‘너무 밝아서 못 볼 정도’로는 절대 보지 마세요. 눈을 보호하는 게 먼저예요.</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">03</span><span class="t"><b>호흡과 HRV: 브레이크를 밟는 법</b><span>17:37 – 24:01</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">숨을 들이쉴 때 심박이 빨라지고, 길게 내쉴 때 느려져요. 이게 <b>호흡성 부정맥</b>이라는 정상 현상이고, HRV(심박변이도)의 바탕이에요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>들이쉬면 횡격막이 내려가 심장이 커지고 피가 천천히 흘러 심박이 올라가요. 내쉬면 반대로 심장이 작아지고 <b>미주신경</b>이 심박을 늦춰요.</li>
+            <li>HRV는 <b>스트레스 시스템에 걸린 브레이크의 성능</b>이에요. 높을수록 좋고, 운동으로도 올라가지만 길게 내쉬기만으로도 올라가요.</li>
+            <li>하루에 <b>길게 내쉬기 5번</b>, 자기 전에 한 번. 몇 분이면 코르티솔이 내려가고 몸이 가라앉아요.</li>
+          </ul>
+          <blockquote><span class="en">“HRV reflects the pumping of the brake on your stress system.”</span>HRV는 스트레스 시스템에 밟히는 브레이크의 세기예요.</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">04</span><span class="t"><b>과잉사고 끊기: 왼쪽 칸, 오른쪽 칸</b><span>24:01 – 31:02</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">전직 네이비씰 앤디 스텀프에게 배운 연습이에요. 한 달에 한 번, 종이에 세로줄을 긋고 <b>왼쪽엔 나를 괴롭히는 것들</b>(남들이 나를 어떻게 볼까, 걱정거리 전부), <b>오른쪽엔 내가 실제로 할 수 있는 것들</b>(운동, 수분, 잠, 머리 끄기 연습, 엄마한테 전화)을 적어요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>해보면 왼쪽 칸은 <b>내가 통제할 수 없고</b>, 오른쪽 칸만 남아요. 그 뒤 한 달 동안 머리에 떠오르는 생각마다 “이거 어느 칸?”을 물어요.</li>
+            <li>걱정을 입 밖으로 꺼내면 커지는 쪽이라고 봐요. “그건 왼쪽 칸 문제야”라고 말하고 오른쪽으로 돌아오기.</li>
+            <li>생각은 <b>공이 파인 홈에 굴러 들어간 것</b>과 같아요(동적 끌개 상태). 친구 전화, 잠, 운동 같은 ‘큰 사건’이 공을 평평한 바닥으로 튕겨내요.</li>
+            <li>홈에서 빠져나오는 방법은 거창하지 않아요. <b>지금 이 순간의 감각</b>으로 돌아오기 — 물 한 모금, 공기 냄새, 방의 조용함.</li>
+            <li>생각을 없앨 수는 없지만 <b>조종할 수는 있다</b>는 게 50세에 깨달은 것이래요.</li>
+          </ul>
+          <h4>바로 해볼 것</h4>
+          <ol class="proto">
+            <li>한 달에 한 번, 종이에 왼쪽 칸(통제 불가) / 오른쪽 칸(할 수 있는 행동) 적기.</li>
+            <li>그 달 동안 하루에도 몇 번씩 “지금 이 생각은 어느 칸?”이라고 묻기.</li>
+          </ol>
+          <blockquote><span class="en">“Every opportunity to stress is an opportunity to practice stress resilience.”</span>스트레스가 올 기회는, 회복력을 연습할 기회예요.</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">05</span><span class="t"><b>요가 니드라와 눈 움직임 트릭</b><span>31:02 – 36:46</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">그가 서양 청중에게 <b>NSDR(논슬립 딥 레스트)</b>로 소개한, 원래 인도에서 온 <b>요가 니드라</b>. 누우면 길게 내쉬면서 ‘생각·계획’에서 ‘감각’으로 넘어가요. 지금 들리는 것, 느껴지는 것만 붙잡는 거예요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>10~20분, 주 1·3·7일 어느 쪽이든. 몇 년 하면 “머리를 끄는 기술”이 근육처럼 늘어요.</li>
+            <li>잠들기 어려울 때는 <b>눈 움직임</b>이 특효약이래요. 눈을 감고, 눈알을 한쪽 → 반대쪽 → 반시계 → 시계 방향 → 코끝 쪽으로 → 길게 내쉬기.</li>
+            <li>원리는 <b>고유감각</b> 차단이에요. 잠들려면 “내 몸이 어디 있는지”를 잊어야 하는데, 눈과 소뇌를 움직여 그 회로를 흔드는 거예요.</li>
+            <li>커피 네 잔 마시고 꼬여 있는 밤엔 안 통하지만, <b>새벽에 깨서 다시 못 잘 때</b>는 놀랍게 통한다고 해요.</li>
+            <li>잠이 부족한 날엔 아침에 일어나자마자, 또는 오후 2~3시 처질 때 10~30분. 뇌 일부가 실제 깊은 잠·REM에 들어간다는 연구도 있다고 해요.</li>
+          </ul>
+          <h4>바로 해볼 것</h4>
+          <ol class="proto">
+            <li>잠이 안 오면 눈 감고: 좌 → 우 → 반시계 → 시계 → 코끝 → 내쉬기.</li>
+            <li>잠이 부족한 날 요가 니드라 10분(아침) 또는 20분(오후 2~3시).</li>
+          </ol>
+          <blockquote><span class="en">“To fall asleep, you need to forget your body position.”</span>잠들려면 몸이 어디 있는지 잊어야 해요. 아무도 말해주지 않는 잠의 첫 단계예요.</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">06</span><span class="t"><b>밤: 카페인·빛·체온, 그리고 보충제의 진실</b><span>36:46 – 44:37</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">밤의 목표는 코르티솔을 낮추고 멜라토닌을 올리는 것. 둘은 서로 반대 주기라서, 아침이 높으면 밤이 잘 내려가요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>잠들기 <b>8시간 전엔 카페인 컷</b>, 마지막 한 시간은 <b>조명을 낮추기</b>, 몸의 <b>중심 체온을 낮추기</b>(그래야 멜라토닌이 올라와요).</li>
+            <li>아슈와간다는 코르티솔을 <b>약 30%</b>까지 떨어뜨릴 수 있어요. 코르티솔을 낮추려는 거라면 <b>하루 후반</b>에 쓰고, 고용량이면 2주 먹고 2주 쉬기.</li>
+            <li>마그네슘·테아닌·아피제닌(캐모마일)은 잠에 도움은 되지만, 기본 행동이 안 되어 있으면 효과는 미미해요.</li>
+            <li>니코틴은 ‘각성+차분’이라는 매력적인 상태를 만들지만 <b>혈압을 올리고 중독성이 매우 강해요</b>. 하나에서 다섯 개로 늘어나는 걸 본다고 해요.</li>
+            <li>“단거리 선수가 아니라 장거리 선수가 돼라”는 아버지의 말. 사람들은 중간에 떨어져 나가요.</li>
+          </ul>
+          <blockquote><span class="en">“Anyone can push hard in the short term… you want to win the long game.”</span>단기간에 미는 건 누구나 해요. 이겨야 하는 건 긴 게임이에요.</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">07</span><span class="t"><b>나를 진지하게 대하기: 페달과 브레이크</b><span>44:37 – 54:12</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">라즈가 “목요일엔 포기하는데 어떻게 꾸준히 하냐”고 묻자, 그는 <b>자기 상태를 아는 것</b>과 <b>자기를 진지하게 대하는 것</b>을 꼽아요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>“지금 내 상태가 좋은가, 취약한가?”를 먼저 확인해요. 엔진 점검, 핸들 정렬 확인처럼요. 잠이 부족하면 핸들이 틀어져 있어요.</li>
+            <li>진지하게 대하기 = <b>가속 페달과 브레이크 둘 다</b> 아는 것. 각도를 세우는 게 아니라, 밟았다가 확실히 놓는 것.</li>
+            <li>자기를 진지하게 안 대하면 <b>주변 문화의 평균으로 돌아가요</b>. ‘일은 세게, 놀 때도 세게’ 하는 문화에선 놀이가 일만큼 커져요.</li>
+            <li>F1 레이싱카도 피트 스탑과 정비가 필요해요. 쉬는 것도 실력의 일부예요.</li>
+            <li>“내 삶에서 독성은 다 제거한다”는 말은 허상이에요. 독성은 폰으로도 들어와요. 대신 <b>누군가의 폭풍 속에서 차분한 사람</b>이 되어 주는 쪽.</li>
+            <li>가장 피곤한 건 <b>마음이 두 곳에 나뉘어 있는 것</b>이에요. 니드라를 해야 하는데 인스타를 보는 식으로요. 뇌는 ‘한 가지 상태’를 좋아하지만, 알고리즘은 분노·불만 상태로 빨리 끌고 가게 설계돼 있어요.</li>
+            <li>정신력에 대한 가장 큰 거짓말: “용량을 계속 키우면 된다.” 실력이 늘수록 같은 일에 <b>더 깊이 파고들어</b> 에너지 소모가 커져요. 그래서 회복도 더 필요해요.</li>
+          </ul>
+          <blockquote><span class="en">“The better you get at something, the more of an inroad into your energy it creates.”</span>잘할수록 그 일은 당신 에너지를 더 깊이 파고들어요.</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">08</span><span class="t"><b>3단계 커리어: 질주 → 조절 → 프로</b><span>54:12 – 1:24:26</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">그가 말하는 장기전의 청사진이에요. “유명해지면 망가지는 사람들” 이야기까지 이어져요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li><b>1~3년: 풀액셀.</b> 벽을 찾을 때까지. 단, ‘죽지 않을 벽’이어야 해요. “목표는 그냥 죽지 않는 것.”</li>
+            <li><b>4~6년: 동적 조절.</b> 몸이 먼저 신호를 보내요 — 머리카락, 피부, 자가면역, 만성 피로. 밤 코르티솔이 높게 깔린 결과예요.</li>
+            <li><b>7년 이후: 프로.</b> 언제 밀고 언제 빠질지 알아요. 여기에 <b>장난기</b>가 더해져요.</li>
+            <li>분석 단위는 <b>‘오늘’</b>이에요. 내일 일은 내일 오니까, 오늘 할 수 있는 만큼만.</li>
+            <li>그의 실제 작업량은 <b>하루 5~10시간의 ‘진짜 일’</b>. 5시간은 무리 없고, 6~7은 좀 힘들고, 10은 다음 날을 빌려 쓰는 것.</li>
+            <li>근력 운동처럼, 잘할수록 <b>세트 수는 줄고 집중도는 올라가요</b>. 더 적은 세트에 더 많이 붓는 것.</li>
+            <li>주간 루틴 예: 월요일 하체 2~3세트 실패 지점까지(1시간), 화 휴식, 수 30분 가벼운 유산소, 목 밀기·당기기, 금 VO2max 인터벌 20~30초 × 6회, 주말 45~60분 아주 느린 조깅.</li>
+            <li><b>유명세와 비판:</b> 관심은 잘못 쓰면 약이에요. 어릴 때 유명해진 사람은 내면의 구조가 없으면 무너져요. 좋은 친구는 면전에서 가장 심하게 놀리지만, 뒤에서는 험담하지 않아요(조코 윌린크의 규칙).</li>
+          </ul>
+          <blockquote><span class="en">“Learn to be a long-distance runner. This is a long game.”</span>장거리 선수가 되어라. 이건 긴 게임이야. — 아버지가 해준 말</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">09</span><span class="t"><b>얼어붙는 뇌, 용기, 콜드 샤워</b><span>1:24:26 – 1:38:00</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">위험이 보이는데 뛰어드는 사람과, 계획하다 얼어붙는 사람. 뇌에서는 무슨 일이 일어날까요?</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>‘초크’ 연구: 보상이 커질수록 <b>얻을 것</b>을 생각하게 되고, 운동 피질이 과하게 동원되면서 숙련된 사람이 오히려 놓쳐요.</li>
+            <li>얼어붙는 사람은 실패가 아니라 <b>‘잘될 모습’</b>을 상상해요. 판이 너무 커져서 “이걸 못하면 난 아무것도 못 해”가 돼요.</li>
+            <li>처방은 <b>판을 낮추기</b>. 3년이 아니라 3일. 3일 버티면 3일 더. “장작을 패고 물을 길어라(chop wood, carry water).”</li>
+            <li>용기는 <b>점진적으로</b> 만들어져요. 사람을 불편함의 가장자리까지 데려가 거기서 살게 하는 것.</li>
+            <li>콜드 샤워가 효과적인 이유: 아드레날린이 확 나오고, 그 첫 <b>20~30초</b> 동안 전전두엽 활동이 떨어져요. 그 30초를 견디는 연습이 회복력이에요.</li>
+            <li>방법은 ‘벽’ 세기: 들어가기 → 나가고 싶어질 때 1개 더 → 또 나가고 싶을 때 1개 더. 파도처럼 오는 아드레날린을 넘기는 거예요. <b>3분 넘기지 말고</b>, 얼음물까지는 필요 없어요.</li>
+            <li>일상에서 <b>살짝 더 어려운 쪽</b> 고르기 — 바닥에 떨어진 것 줍기, 운동 세트를 더 힘들게, 어려운 대화에서 말하고 싶은 걸 참기.</li>
+          </ul>
+          <blockquote><span class="en">“You get people to their edge of agitation and you let them just live there.”</span>불편함의 가장자리까지 데려가서, 거기서 그냥 살게 하세요. 용기는 그렇게 자라요.</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">10</span><span class="t"><b>배우는 법: 플로우가 아니라 ‘클러치’</b><span>1:38:00 – 1:50:08</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">그가 하루 전에 처음 들었다는 개념, <b>클러치 상태(clutch state)</b>. 고성능 선수·투자자·창업자가 깨어 있는 90%의 시간을 사는 상태래요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>플로우는 <b>이미 잘하는 것</b>을 할 때 나와요. 배움은 그 반대 — 마찰과 오차의 끝에서 일어나요.</li>
+            <li>신경가소성은 <b>오차</b>가 있어야 작동해요. 원하는 성과와 현재 실력의 간격이 아드레날린·노르에피네프린을 만들고, 그게 회로를 다시 써요.</li>
+            <li>배운 것을 굳히는 가장 좋은 방법은 <b>자기 테스트</b>. 팟캐스트·책을 덮고 산책하며 “내가 뭘 배웠지?” 묻고, 기억 안 나는 건 찾아보기.</li>
+            <li>배움은 <b>아는 것과 모르는 것을 구분하는 과정</b>이에요.</li>
+          </ul>
+          <h4>바로 해볼 것</h4>
+          <ol class="proto">
+            <li>이 영상을 덮기 전에, 3가지만 기억으로 말해보기. 안 나오면 다시 확인.</li>
+            <li>다음 산책 때 오늘 배운 것 하나를 소리 내어 설명해보기.</li>
+          </ol>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">11</span><span class="t"><b>회복력을 키우는 멘탈 게임</b><span>1:50:08 – 2:03:35</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">“당장 따라 할 수 있는 걸 세 개만 주세요”라는 요청에 그가 꺼낸 것들. 실제로는 네 개예요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li><b>① 일어나기 전 10호흡 명상.</b> “10번 숨에 집중도 못 하면, 어떻게 하루를 살겠어?” 길게 내쉬면 다시 잠들 수 있으니 알람을 맞춰 두래요.</li>
+            <li><b>② 운동은 워크 세트를 더 힘들게.</b> 편하게 하는 게 아니라, 같은 무게로 더 세게 수축하기.</li>
+            <li><b>③ 압도될 때 시야 넓히기.</b> 터널 시야가 압도의 정체예요. 천장·바닥·방 전체를 보며 시야를 확장하면 자율신경이 조정돼요. 그러면 하나씩.</li>
+            <li><b>④ 잘된 기억 꺼내기.</b> “내가 만들었고, 내가 버텨서 여기 있다.” 과거의 성공을 내 것으로 인정하면 다음 것도 지을 수 있어요.</li>
+            <li>의식적으로 <b>조금 더 어려운 일</b>을 고르기. “내가 이걸 한다고 세상이 바뀌진 않지만, 나는 바뀌어요.”</li>
+            <li>인간은 생존만 하도록 만들어지지 않았어요. 기본 욕구가 채워지면 남는 에너지가 생기고, 그걸 <b>행동으로 돌리는지</b>, 불안으로 삭히는지가 갈림길이에요.</li>
+          </ul>
+          <blockquote><span class="en">“If I can't concentrate for 10 breaths, how am I going to go about my day?”</span>10번 숨에 집중 못 하면, 어떻게 하루를 살겠어요?</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">12</span><span class="t"><b>상실, 바닥, 그리고 회복</b><span>2:03:35 – 2:23:53</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">가장 힘들었던 때를 묻자 세 번을 꼽아요. 부모님의 이혼과 스케이트보드 진로의 좌절, 세 명의 스승과의 이별, 그리고 온 마음을 쏟았지만 틀어졌던 관계.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>학부 지도교수는 스스로 세상을 떠났고, 대학원 지도교수와 세 번째 멘토는 암으로 떠났어요. “학문적 고아”가 된 뒤 오히려 <b>완전히 자유로워졌다</b>고 느껴 팟캐스트를 시작했어요.</li>
+            <li>슬픔은 “그 사람에 대해 할 행동이 남아 있는데 완료할 수 없는 상태”래요. 배고픈데 음식이 입 앞에서 사라지는 것과 같아서, 회로가 ‘과거’로 옮겨가도록 시간이 필요해요.</li>
+            <li>바닥일 때: “<b>다음 한 시간만</b> 버티게 해달라”고 소리 내어 말해보기. 통제하려는 걸 잠시 내려놓기.</li>
+            <li>패자와 승자 모두 절망을 느껴요. 차이는 <b>그다음 행동</b>이에요. 패자는 곱씹어 자신이나 남을 해치고, 승자는 그걸 <b>쓸모 있는 행동으로 바꿔요</b>.</li>
+            <li>아무것도 못 하겠으면 <b>아무것도 하지 않기</b>. 자해·타해 대신 가만히 있다가, 결국 의자에서 일어나 뭔가 하기.</li>
+            <li>힘든 일은 뇌에 ‘알고리즘’을 남겨요. 작은 성공으로 “이렇게 하면 빠져나오는구나”를 다시 가르쳐야 해요. 그래서 <b>지평선을 짧게</b>.</li>
+            <li>그가 본 규칙: <b>구덩이의 깊이와 오를 봉우리의 높이가 닮아 있어요</b>. (과학은 아니고 그의 관찰이래요.)</li>
+          </ul>
+          <blockquote><span class="en">“Losers ruminate… winners transmute.”</span>지는 쪽은 곱씹고, 이기는 쪽은 바꿔서 씁니다.</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">13</span><span class="t"><b>AI·폰·SNS: 소비자에서 생산자로</b><span>2:23:53 – 2:30:00</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">기술은 편의를 주고 기술을 가져가요. 지도 앱이 길찾기 능력을, 폰이 기억력을 가져갔듯이, AI는 생각을 가져갈 수 있어요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>AI는 <b>자기 테스트</b>에 쓰면 좋아요. “이 내용으로 문제 내줘”처럼요. 다만 매일 배달음식만 먹지 않듯, 생각도 직접 해야 해요.</li>
+            <li>폰은 서랍이나 <b>잠금 상자</b>에 몇 시간 넣어두기. 그게 안 되면 “문제가 있는 것”이래요.</li>
+            <li>SNS 3시간을 썼다면 <b>마찰 지점</b>이에요. 규칙을 세우기(한 시간, 20분). 그는 SNS를 옛 폰에만 넣어 두고, 운동할 때는 잠금 상자에 넣어요.</li>
+            <li>사람은 통제당하는 걸 싫어해요. <b>통제당하고 있다는 걸 알아차리면</b> 싸울 수 있어요.</li>
+            <li>지금은 <b>안 하는 것만으로도 앞서요</b>. 책 한 권 읽고, 팟캐스트를 끝까지 듣고, 폰과 건강한 관계를 유지하는 것.</li>
+            <li>스스로 묻기: “지금 이 순간 나는 <b>소비자인가, 창작자인가</b>?” 매일 조금은 창작자로.</li>
+            <li>가장 많이 소비하는 것의 <b>생산자</b>가 되기 — 그가 논문을 좋아해 연구자가 됐고, 팟캐스트를 좋아해 자기 팟캐스트를 만들었듯이.</li>
+          </ul>
+          <blockquote><span class="en">“Am I a consumer or a creator in this moment?”</span>지금 이 순간, 나는 소비자인가 창작자인가?</blockquote>
+        </div></details>
+
+      <details class="ch"><summary><span class="no">14</span><span class="t"><b>사랑, 그리고 ‘휴버먼의 값’</b><span>2:30:00 – 2:46:17</span></span><span class="plus"></span></summary>
+        <div class="body">
+          <p class="story">뇌를 연구하는 사람도 사랑은 잘 모르겠대요. 다만 “사랑은 약 같다”고 말해요.</p>
+          <h4>핵심 포인트</h4>
+          <ul>
+            <li>그가 어려워한 건 사랑 자체가 아니라 <b>상대를 고르는 일</b>. 감정에 휩쓸렸다가 실망하는 패턴이었대요.</li>
+            <li>해법은 <b>속도를 늦추고 우정부터</b> 쌓는 것. “그 사람에게 내 삶을 맡기는 일”이니까요.</li>
+            <li>마지막 질문 “휴버먼의 값은?” — 감정을 아주 강하게 느끼고, 동시에 야망이 커서 <b>모든 사람을 만날 수 없다는 것</b>이 값이래요. “운동화 끈 묶은 채로 빨리 달리는 기분.”</li>
+            <li>그걸 붙잡는 건 감사, 신과의 관계, 기도. 그리고 “요즘은 전부 좋은 쪽(all upside)”이라고.</li>
+          </ul>
+          <blockquote><span class="en">“It's hard to be human sometimes. It's beautiful, it's great, but it can be really hard.”</span>사람으로 산다는 건 가끔 정말 힘들어요. 아름답고 좋은 일이지만, 때로는 무척 버겁죠.</blockquote>
+        </div></details>
+
+    </div>
+  </section>
+
+  <section id="glossary">
+    <h2>용어 사전</h2>
+    <p class="lead">영상에 나온 말들, 눌러서 확인하세요.</p>
+    <div class="gl">
+      <details class="term"><summary>코르티솔</summary><div class="d">부신에서 나오는 호르몬. 스트레스 호르몬으로 알려졌지만 본업은 <b>포도당·지방을 꺼내 에너지로 바꾸는 일</b>. 아침엔 높아야 하고 밤엔 낮아야 해요.</div></details>
+      <details class="term"><summary>코르티솔 각성 반응</summary><div class="d">잠에서 깰 때 코르티솔이 급격히 오르는 정상 현상. 우리를 깨우는 ‘기상 신호’예요.</div></details>
+      <details class="term"><summary>멜라토닌</summary><div class="d">어두울 때 나오는 수면 호르몬. 빛이 억제하고, 몸의 중심 체온이 내려갈 때 올라가요. 코르티솔과 반대 주기.</div></details>
+      <details class="term"><summary>HRV (심박변이도)</summary><div class="d">심장 박동 사이 간격이 얼마나 들쭉날쭉한지. 높을수록 <b>부교감신경(브레이크)이 잘 작동</b>한다는 뜻이에요.</div></details>
+      <details class="term"><summary>부교감신경</summary><div class="d">자율신경의 ‘식히는 쪽’. 심박을 늦추고 소화·회복을 담당해요. 반대는 긴장·가속의 교감신경.</div></details>
+      <details class="term"><summary>호흡성 부정맥</summary><div class="d">이름은 무섭지만 정상 현상. 들이쉴 때 심박이 빨라지고 길게 내쉴 때 느려지는 것을 말해요.</div></details>
+      <details class="term"><summary>미주신경</summary><div class="d">뇌와 몸을 잇는 긴 신경. 내쉴 때 심장에 ‘느려져라’ 신호를 보내요. 길게 내쉬는 호흡이 코르티솔을 낮추는 통로.</div></details>
+      <details class="term"><summary>요가 니드라 / NSDR</summary><div class="d">누워서 ‘생각·계획’에서 ‘감각’으로 넘어가는 이완법. 그가 서양에 소개하며 논슬립 딥 레스트(NSDR)라고도 불러요.</div></details>
+      <details class="term"><summary>고유감각 (proprioception)</summary><div class="d">내 팔·다리가 공간 어디에 있는지 아는 감각. 잠들려면 이 감각을 잊어야 해서, 눈을 움직여 회로를 흔드는 트릭이 통해요.</div></details>
+      <details class="term"><summary>동적 끌개 상태</summary><div class="d">생각이 파인 골에 공이 굴러 들어가듯 고정되는 것. 한번 박히면 친구 전화·운동·잠 같은 큰 자극으로 꺼내야 해요.</div></details>
+      <details class="term"><summary>아슈와간다</summary><div class="d">코르티솔을 크게 낮추는 허브 보충제. 코르티솔을 낮추려는 거라면 하루 후반에 쓰고, 고용량은 2주 먹고 2주 쉬기.</div></details>
+      <details class="term"><summary>테아닌 · 아피제닌</summary><div class="d">각각 녹차, 캐모마일에 든 성분으로 이완·수면을 돕는 보조제. 기본 습관이 없으면 효과는 미미해요.</div></details>
+      <details class="term"><summary>니코틴</summary><div class="d">‘각성+차분’ 상태를 만들지만 혈압을 올리고 중독성이 매우 강해요. 그는 일부러 안 쓴다고 했어요.</div></details>
+      <details class="term"><summary>신경가소성</summary><div class="d">뇌가 경험에 따라 회로를 바꾸는 능력. 중요한 건 <b>오차</b> — 원하는 것과 현재의 간격이 있을 때 일어나요.</div></details>
+      <details class="term"><summary>클러치 상태</summary><div class="d">마찰과 노력의 끝에서 힘을 짜내는 상태. 플로우가 ‘이미 잘하는 것’이라면, 클러치는 ‘배우고 밀어붙이는’ 상태예요.</div></details>
+      <details class="term"><summary>전전두엽</summary><div class="d">계획·전략·충동 조절을 담당하는 뇌의 앞부분. 아드레날린이 확 나오면 첫 20~30초 활동이 떨어져요.</div></details>
+      <details class="term"><summary>콜드 샤워의 ‘벽’</summary><div class="d">시간을 세는 대신, 나가고 싶은 순간을 벽으로 정해 한 번 더 넘기는 방식. 아드레날린 파도를 견디는 연습이에요. 3분을 넘기지 않기.</div></details>
+      <details class="term"><summary>도파민</summary><div class="d">보상·동기 시스템. 그는 ‘더 갖고 싶다’는 갈증과 ‘지금을 음미하기’ 사이의 균형이 중요하다고 말해요.</div></details>
+    </div>
+  </section>
+
+  <section id="todo">
+    <h2>오늘부터</h2>
+    <p class="lead">영상에서 그가 직접 말한 실행 항목만 골랐어요. 체크하면 이 기기에 저장돼요.</p>
+    <div class="check">
+      <div class="top"><span>DAILY PROTOCOL</span><span><b id="cnt">0</b> / <span id="tot">0</span></span></div>
+      <div id="list">
+        <label class="ci"><input type="checkbox" data-key="light"><span class="txt"><b>깨고 30~60분 안에 햇빛 5~10분</b><span>모자·선글라스 벗고, 해를 똑바로 보지 않기</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="breath10"><span class="txt"><b>일어나기 전 10호흡</b><span>길게 내쉬며 1~10 세기. 다시 잠들 수 있으니 알람 필수</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="move"><span class="txt"><b>첫 1~2시간 안에 몸 움직이기</b><span>유산소든 근력이든. 주 6일, 하루 완전 휴식</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="column"><span class="txt"><b>생각이 꼬이면 “어느 칸?”</b><span>왼쪽(통제 불가)인지 오른쪽(할 수 있는 일)인지</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="exhale"><span class="txt"><b>길게 내쉬기 5번</b><span>하루 중 아무 때나, 자기 전 한 번이면 더 좋음</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="nsdr"><span class="txt"><b>잠이 부족한 날 요가 니드라 10분</b><span>아침 또는 오후 2~3시. 20분이면 더 좋음</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="caffeine"><span class="txt"><b>잠들기 8시간 전 카페인 컷</b><span>마지막 한 시간은 조명 낮추기</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="eyes"><span class="txt"><b>새벽에 깨면 눈 움직임 트릭</b><span>좌 → 우 → 반시계 → 시계 → 코끝 → 내쉬기</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="harder"><span class="txt"><b>하루에 한 번, 살짝 더 어려운 쪽</b><span>운동 세트를 더 힘들게, 바닥의 것 줍기</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="gaze"><span class="txt"><b>압도될 때 시야 넓히기</b><span>천장·바닥·방 전체를 보고, 그다음 하나씩</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="phone"><span class="txt"><b>폰을 서랍·잠금 상자에 2시간</b><span>SNS는 따로 시간 정하기</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="create"><span class="txt"><b>오늘 만든 것 하나</b><span>“소비자인가, 창작자인가” 물어보기</span></span></label>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>영상의 주장을 이해하기 쉽게 정리한 요약이고, 의학적 조언이 아니에요. 보충제·호르몬·약 관련 내용은 개인 상태에 따라 다르니 결정 전에 전문가와 상의하세요.</div>
+    <div class="src">
+      <a href="https://www.youtube.com/watch?v=Y566_T-YlNQ">원본 영상 — Andrew Huberman: Become Mentally Dangerous With These Daily Habits | FO556 Raj Shamani (2:46:56)</a>
+    </div>
+    <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)">정리: 피클로 · 2026-12-14</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('bar');
+  function onScroll(){
+    var h=document.documentElement;
+    var s=window.scrollY||h.scrollTop||document.body.scrollTop;
+    var m=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(s/m*100)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var t=document.getElementById('toggleall');
+  t.addEventListener('click',function(){
+    var all=[].slice.call(document.querySelectorAll('details.ch'));
+    var open=all.some(function(d){return !d.open});
+    all.forEach(function(d){d.open=open});
+    t.textContent=open?'모두 접기':'모두 펼치기';
+  });
+
+  var KEY='huber.';
+  var inputs=[].slice.call(document.querySelectorAll('#list input[type=checkbox]'));
+  var cnt=document.getElementById('cnt');
+  document.getElementById('tot').textContent=inputs.length;
+  function render(){
+    var n=0;
+    inputs.forEach(function(i){if(i.checked)n++});
+    cnt.textContent=n;
+  }
+  inputs.forEach(function(i){
+    var k=KEY+i.dataset.key;
+    try{ if(localStorage.getItem(k)==='1') i.checked=true; }catch(e){}
+    i.addEventListener('change',function(){
+      try{ if(i.checked) localStorage.setItem(k,'1'); else localStorage.removeItem(k); }catch(e){}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
