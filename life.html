@@ -108,6 +108,28 @@
   }
   .lead { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
 
+  /* GitHub 동기화 바 */
+  .sync-box {
+    background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 16px; box-shadow: 3px 3px 0 var(--line);
+  }
+  .sync-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .sync-status { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--muted); }
+  .sync-status.ok { color: var(--accent); }
+  .sync-btns { display: flex; gap: 8px; }
+  .sync-panel {
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line);
+    display: none; flex-direction: column; gap: 8px;
+  }
+  .sync-panel.open { display: flex; }
+  .sync-row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; }
+  .sync-row label { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .sync-row input {
+    padding: 8px 12px; font-family: var(--mono); font-size: 12.5px;
+    border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink);
+  }
+  .sync-note { font-size: 12.5px; color: var(--muted); margin: 0; }
+
   .keys { display: grid; gap: 16px; grid-template-columns: 1fr; }
   @media (min-width: 620px) {
     .keys { grid-template-columns: 1fr 1fr; }
@@ -131,7 +153,7 @@
     font-weight: 700; color: var(--accent); font-size: 15px; opacity: 1;
   }
 
-  /* 게임판 (CRUD + 날짜별 누적) */
+  /* 게임판 */
   .board {
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px;
     overflow: hidden; box-shadow: 4px 4px 0 var(--line);
@@ -164,11 +186,12 @@
   .b-item-txt { font-size: 14.5px; font-weight: 600; line-height: 1.5; flex: 1; word-break: break-word; }
   .b-actions { display: flex; gap: 4px; flex-shrink: 0; }
   .mini-btn {
-    font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 4px;
+    font-family: var(--mono); font-size: 11px; padding: 4px 8px; border-radius: 4px;
     border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer;
   }
   .mini-btn:hover { border-color: var(--ink); color: var(--ink); }
   .mini-btn.del:hover { border-color: var(--accent); color: var(--accent); }
+  .mini-btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
   .inline-form { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
   .inline-form input[type="text"] {
@@ -181,7 +204,6 @@
   }
   .inline-form button.cancel { background: var(--card); color: var(--muted); border-color: var(--line); }
 
-  /* 퀘스트 날짜 네비게이터 */
   .q-bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
     background: var(--paper2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
@@ -219,15 +241,10 @@
   .q-row.done .q-txt { color: var(--muted); text-decoration: line-through; }
   .q-txt { flex: 1; font-size: 14.5px; font-weight: 600; line-height: 1.5; word-break: break-word; }
 
-  /* 누적 기록 히스토리 */
-  .history-box {
-    margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--line);
-  }
+  .history-box { margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--line); }
   .history-title { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
   .history-list { display: flex; flex-direction: column; gap: 8px; }
-  .h-day {
-    background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
-  }
+  .h-day { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
   .h-day-top { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
   .h-date { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); }
   .h-stat { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 700; }
@@ -235,7 +252,6 @@
   .h-items li.ok { color: var(--ink); }
   .empty-hint { font-size: 13px; color: var(--muted); margin: 4px 0; }
 
-  /* 도식 박스 */
   .curve {
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px;
     padding: 16px 12px 12px; box-shadow: 4px 4px 0 var(--line); overflow: hidden;
@@ -244,7 +260,6 @@
   .curve .cap { font-size: 13.5px; color: var(--muted); padding: 8px 4px 4px; margin: 0; line-height: 1.55; }
   .curve .cap b { color: var(--ink); }
 
-  /* 화요일 타임라인 표 */
   .tue-box {
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px;
     overflow: hidden; box-shadow: 4px 4px 0 var(--line);
@@ -262,7 +277,6 @@
   .tue-table td.bad { color: var(--muted); }
   .tue-table td.good { color: var(--ink); font-weight: 600; }
 
-  /* 정체성 체크리스트 */
   .check {
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px;
     overflow: hidden; box-shadow: 4px 4px 0 var(--line);
@@ -293,7 +307,6 @@
   .ci .txt { font-size: 15px; line-height: 1.55; font-weight: 600; }
   .ci.done .txt { color: var(--muted); }
 
-  /* 낮 질문 */
   .ping-list { display: flex; flex-direction: column; gap: 8px; }
   .ping {
     background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px;
@@ -309,7 +322,6 @@
   .move-box ul { margin: 0; padding-left: 20px; }
   .move-box li { font-size: 14.5px; margin: 6px 0; font-weight: 500; }
 
-  /* 전체 문답 */
   .part-head { display: flex; justify-content: space-between; align-items: baseline; margin: 32px 0 12px; }
   .part-head h2 { margin: 0; }
   .toggleall {
@@ -357,6 +369,7 @@
   @media (max-width: 560px) {
     .board-grid { grid-template-columns: 1fr; }
     .b-cell { border-right: none; }
+    .sync-row { grid-template-columns: 1fr; }
     .ch-body { padding-left: 4px; }
     .ping { grid-template-columns: 1fr; gap: 4px; }
     .tue-table th, .tue-table td { padding: 8px; font-size: 13px; }
@@ -365,7 +378,7 @@
   }
   @media print {
     body { background: #fff; color: #000; }
-    body::before, #bar, nav.top-nav, .toggleall, .b-add-btn, .b-actions, .q-tools, .inline-form { display: none; }
+    body::before, #bar, nav.top-nav, .sync-box, .toggleall, .b-add-btn, .b-actions, .q-tools, .inline-form { display: none; }
     .view { display: block !important; }
     .k, .board, .curve, .tue-box, .check, .ping { box-shadow: none; break-inside: avoid; }
   }
@@ -417,14 +430,44 @@
 
     <section>
       <h2>라이프 게임보드</h2>
-      <p class="lead">모든 항목을 직접 추가·수정·삭제할 수 있고, 일일 퀘스트는 날짜별로 매일 누적됩니다</p>
+      <p class="lead">추가·수정·삭제할 때마다 연결된 GitHub 비공개 저장소에도 자동 누적됩니다</p>
+
+      <!-- GitHub 동기화 설정 패널 -->
+      <div class="sync-box">
+        <div class="sync-top">
+          <span class="sync-status" id="sync-status">GitHub 미연결 · 로컬 저장 중</span>
+          <div class="sync-btns">
+            <button type="button" class="mini-btn" id="btn-sync-now" style="display:none;">지금 동기화</button>
+            <button type="button" class="mini-btn" id="btn-toggle-sync">GitHub 연결</button>
+          </div>
+        </div>
+        <div class="sync-panel" id="sync-panel">
+          <div class="sync-row">
+            <label for="gh-repo">저장소 (owner/repo)</label>
+            <input type="text" id="gh-repo" placeholder="dkwltjd111/life-data">
+          </div>
+          <div class="sync-row">
+            <label for="gh-path">데이터 파일 경로</label>
+            <input type="text" id="gh-path" placeholder="life-data.json">
+          </div>
+          <div class="sync-row">
+            <label for="gh-token">GitHub 토큰 (PAT)</label>
+            <input type="password" id="gh-token" placeholder="github_pat_... (이 브라우저에만 저장됨)">
+          </div>
+          <div class="sync-btns">
+            <button type="button" class="mini-btn primary" id="btn-gh-connect">연결 및 불러오기</button>
+            <button type="button" class="mini-btn del" id="btn-gh-disconnect">연결 해제</button>
+          </div>
+          <p class="sync-note">토큰은 코드에 저장되지 않고 현재 브라우저에만 남습니다. 비공개 저장소를 쓰면 남에게 보이지 않고, 피클도 같은 파일을 읽을 수 있습니다.</p>
+        </div>
+      </div>
+
       <div class="board">
         <div class="board-head">
           <span>LIFE GAME BOARD</span>
           <span class="xp" id="quest-xp">퀘스트 0 / 0</span>
         </div>
         <div class="board-grid">
-          <!-- 판돈 -->
           <div class="b-cell" data-cat="stake">
             <div class="b-top">
               <span class="b-label">판돈 · 안티비전 (17번)</span>
@@ -434,7 +477,6 @@
             <div id="add-form-stake"></div>
           </div>
 
-          <!-- 승리 조건 -->
           <div class="b-cell" data-cat="win">
             <div class="b-top">
               <span class="b-label">승리 조건 · 비전 MVP (18번)</span>
@@ -444,7 +486,6 @@
             <div id="add-form-win"></div>
           </div>
 
-          <!-- 미션 (1년) -->
           <div class="b-cell" data-cat="mission">
             <div class="b-top">
               <span class="b-label">미션 · 1년 목표 (19번)</span>
@@ -454,7 +495,6 @@
             <div id="add-form-mission"></div>
           </div>
 
-          <!-- 보스전 (1개월) -->
           <div class="b-cell" data-cat="boss">
             <div class="b-top">
               <span class="b-label">보스전 · 1개월 프로젝트 (20번)</span>
@@ -464,7 +504,6 @@
             <div id="add-form-boss"></div>
           </div>
 
-          <!-- 오늘의 퀘스트 (날짜별 누적) -->
           <div class="b-cell full">
             <div class="b-top">
               <span class="b-label">오늘의 퀘스트 · 일일 레버 (14 · 21번)</span>
@@ -490,7 +529,6 @@
             </div>
           </div>
 
-          <!-- 규칙 (제약) -->
           <div class="b-cell full" data-cat="rule">
             <div class="b-top">
               <span class="b-label">규칙 · 제약 (희생하지 않을 것)</span>
@@ -862,34 +900,27 @@
   </div>
 
   <footer>
-    출처: 손글씨 노트 7장 + Dan Koe「하루 만에 인생 바로잡기」프레임 (2026-12-15) · 게임보드와 날짜별 퀘스트는 로컬에 자동 누적 저장됩니다.
+    출처: 손글씨 노트 7장 + Dan Koe「하루 만에 인생 바로잡기」프레임 (2026-12-15) · GitHub 연결 시 비공개 저장소에 자동 저장됩니다.
   </footer>
 </div>
 
 <script>
-  // 날짜 유틸 (로컬 기준 YYYY-MM-DD)
   function fmtDate(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   }
   function shiftDate(iso, delta) {
     const [y, m, d] = iso.split('-').map(Number);
-    const dt = new Date(y, m - 1, d + delta);
-    return fmtDate(dt);
+    return fmtDate(new Date(y, m - 1, d + delta));
   }
   const TODAY = fmtDate(new Date());
   document.getElementById('today-badge').textContent = TODAY;
 
-  // 스크롤 바
   window.addEventListener('scroll', () => {
     const h = document.documentElement;
     const max = h.scrollHeight - h.clientHeight;
     document.getElementById('bar').style.width = max > 0 ? (h.scrollTop / max * 100) + '%' : '0%';
   }, { passive: true });
 
-  // 탭 전환
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -900,7 +931,6 @@
     });
   });
 
-  // 아코디언 전체 펼치기/접기
   document.querySelectorAll('.toggleall').forEach(btn => {
     btn.addEventListener('click', () => {
       const box = document.getElementById(btn.dataset.group);
@@ -911,27 +941,6 @@
     });
   });
 
-  // 정체성 체크리스트
-  const idCbs = document.querySelectorAll('.id-cb');
-  const cbCount = document.getElementById('cb-count');
-  function updateIdCount() {
-    cbCount.textContent = Array.from(idCbs).filter(c => c.checked).length + ' / ' + idCbs.length;
-  }
-  idCbs.forEach(cb => {
-    const key = 'vision_cb_' + cb.dataset.k;
-    if (localStorage.getItem(key) === '1') {
-      cb.checked = true;
-      cb.closest('.ci').classList.add('done');
-    }
-    cb.addEventListener('change', () => {
-      localStorage.setItem(key, cb.checked ? '1' : '0');
-      cb.closest('.ci').classList.toggle('done', cb.checked);
-      updateIdCount();
-    });
-  });
-  updateIdCount();
-
-  // 라이프 게임보드 정적/가변 카테고리 CRUD (stake, win, mission, boss, rule)
   const DEFAULTS = {
     stake: ['쫄보처럼 살다가 죽지 말자. 아이에게 쫄보의 삶을 물려주지 말자.'],
     win: ['나만의 일이 있고, 내 하루를 스스로 설계하는 삶. (회사를 그만두고 내 일에 집중)'],
@@ -939,6 +948,15 @@
     boss: [],
     rule: ['가족과의 저녁도 주 3회는 챙긴다.']
   };
+  const DEFAULT_QUESTS = [
+    { text: '아침 운동 실행하기 (21번: 아침 운동은 지금도 할 수 있지)', done: false },
+    { text: '평소 생각했던 일 하나 바로 실행하기 (14번)', done: false }
+  ];
+
+  let currentDate = TODAY;
+  const qDateInput = document.getElementById('q-date');
+  qDateInput.value = currentDate;
+
   function loadCat(cat) {
     const raw = localStorage.getItem('lgb_cat_' + cat);
     if (raw === null) return [...DEFAULTS[cat]];
@@ -946,7 +964,97 @@
   }
   function saveCat(cat, arr) {
     localStorage.setItem('lgb_cat_' + cat, JSON.stringify(arr));
+    scheduleSync();
   }
+
+  function loadQuests(dateStr) {
+    const raw = localStorage.getItem('lgb_quests_' + dateStr);
+    if (raw === null) {
+      if (dateStr === TODAY && !localStorage.getItem('lgb_quests_inited_' + TODAY)) {
+        const seed = DEFAULT_QUESTS.map(q => ({ ...q }));
+        localStorage.setItem('lgb_quests_inited_' + TODAY, '1');
+        localStorage.setItem('lgb_quests_' + dateStr, JSON.stringify(seed));
+        return seed;
+      }
+      return [];
+    }
+    try { return JSON.parse(raw); } catch { return []; }
+  }
+  function saveQuests(dateStr, arr) {
+    localStorage.setItem('lgb_quests_' + dateStr, JSON.stringify(arr));
+    scheduleSync();
+  }
+
+  function exportAllData() {
+    const board = {};
+    ['stake', 'win', 'mission', 'boss', 'rule'].forEach(c => { board[c] = loadCat(c); });
+    const identity = {};
+    document.querySelectorAll('.id-cb').forEach(cb => {
+      identity[cb.dataset.k] = localStorage.getItem('vision_cb_' + cb.dataset.k) === '1';
+    });
+    const quests = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('lgb_quests_')) {
+        const d = k.slice('lgb_quests_'.length);
+        try {
+          const arr = JSON.parse(localStorage.getItem(k));
+          if (Array.isArray(arr) && arr.length > 0) quests[d] = arr;
+        } catch {}
+      }
+    }
+    return { updatedAt: new Date().toISOString(), board, identity, quests };
+  }
+
+  function importAllData(data) {
+    if (!data || typeof data !== 'object') return;
+    if (data.board) {
+      ['stake', 'win', 'mission', 'boss', 'rule'].forEach(c => {
+        if (Array.isArray(data.board[c])) localStorage.setItem('lgb_cat_' + c, JSON.stringify(data.board[c]));
+      });
+    }
+    if (data.identity) {
+      Object.entries(data.identity).forEach(([k, v]) => {
+        localStorage.setItem('vision_cb_' + k, v ? '1' : '0');
+      });
+    }
+    if (data.quests) {
+      Object.entries(data.quests).forEach(([d, arr]) => {
+        if (Array.isArray(arr)) {
+          localStorage.setItem('lgb_quests_' + d, JSON.stringify(arr));
+          if (d === TODAY) localStorage.setItem('lgb_quests_inited_' + TODAY, '1');
+        }
+      });
+    }
+    ['stake', 'win', 'mission', 'boss', 'rule'].forEach(renderCat);
+    renderIdentity();
+    renderQuests();
+  }
+
+  // 정체성 체크리스트
+  const idCbs = document.querySelectorAll('.id-cb');
+  const cbCount = document.getElementById('cb-count');
+  function updateIdCount() {
+    cbCount.textContent = Array.from(idCbs).filter(c => c.checked).length + ' / ' + idCbs.length;
+  }
+  function renderIdentity() {
+    idCbs.forEach(cb => {
+      const on = localStorage.getItem('vision_cb_' + cb.dataset.k) === '1';
+      cb.checked = on;
+      cb.closest('.ci').classList.toggle('done', on);
+    });
+    updateIdCount();
+  }
+  idCbs.forEach(cb => {
+    cb.addEventListener('change', () => {
+      localStorage.setItem('vision_cb_' + cb.dataset.k, cb.checked ? '1' : '0');
+      cb.closest('.ci').classList.toggle('done', cb.checked);
+      updateIdCount();
+      scheduleSync();
+    });
+  });
+  renderIdentity();
+
   function renderCat(cat) {
     const list = loadCat(cat);
     const wrap = document.getElementById('list-' + cat);
@@ -993,7 +1101,6 @@
         item.appendChild(form);
         inp.focus();
       };
-
       delBtn.onclick = () => {
         const arr = loadCat(cat); arr.splice(idx, 1); saveCat(cat, arr); renderCat(cat);
       };
@@ -1032,33 +1139,6 @@
   });
 
   ['stake', 'win', 'mission', 'boss', 'rule'].forEach(renderCat);
-
-  // 날짜별 누적 퀘스트 CRUD
-  const QUEST_KEY_PREFIX = 'lgb_quests_';
-  const DEFAULT_TODAY_QUESTS = [
-    { text: '아침 운동 실행하기 (21번: 아침 운동은 지금도 할 수 있지)', done: false },
-    { text: '평소 생각했던 일 하나 바로 실행하기 (14번)', done: false }
-  ];
-  let currentDate = TODAY;
-  const qDateInput = document.getElementById('q-date');
-  qDateInput.value = currentDate;
-
-  function loadQuests(dateStr) {
-    const raw = localStorage.getItem(QUEST_KEY_PREFIX + dateStr);
-    if (raw === null) {
-      if (dateStr === TODAY && !localStorage.getItem('lgb_quests_inited_' + TODAY)) {
-        const seed = DEFAULT_TODAY_QUESTS.map(q => ({ ...q }));
-        localStorage.setItem('lgb_quests_inited_' + TODAY, '1');
-        saveQuests(dateStr, seed);
-        return seed;
-      }
-      return [];
-    }
-    try { return JSON.parse(raw); } catch { return []; }
-  }
-  function saveQuests(dateStr, arr) {
-    localStorage.setItem(QUEST_KEY_PREFIX + dateStr, JSON.stringify(arr));
-  }
 
   function renderQuests() {
     qDateInput.value = currentDate;
@@ -1134,8 +1214,8 @@
     const dates = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith(QUEST_KEY_PREFIX)) {
-        const d = k.slice(QUEST_KEY_PREFIX.length);
+      if (k && k.startsWith('lgb_quests_')) {
+        const d = k.slice('lgb_quests_'.length);
         const arr = loadQuests(d);
         if (arr.length > 0) dates.push({ date: d, items: arr });
       }
@@ -1171,7 +1251,6 @@
         li.textContent = (it.done ? '[완료] ' : '[미완] ') + it.text;
         ul.appendChild(li);
       });
-
       card.append(top, ul);
       box.appendChild(card);
     });
@@ -1211,14 +1290,145 @@
     if (prevItems.length === 0) return;
     const cur = loadQuests(currentDate);
     const existing = new Set(cur.map(x => x.text));
-    prevItems.forEach(p => {
-      if (!existing.has(p.text)) cur.push({ text: p.text, done: false });
-    });
+    prevItems.forEach(p => { if (!existing.has(p.text)) cur.push({ text: p.text, done: false }); });
     saveQuests(currentDate, cur);
     renderQuests();
   };
 
   renderQuests();
+
+  // GitHub 동기화 로직
+  const GH_CFG_KEY = 'lgb_gh_config';
+  const statusEl = document.getElementById('sync-status');
+  const syncPanel = document.getElementById('sync-panel');
+  const btnSyncNow = document.getElementById('btn-sync-now');
+  const inpRepo = document.getElementById('gh-repo');
+  const inpPath = document.getElementById('gh-path');
+  const inpToken = document.getElementById('gh-token');
+
+  function getGhCfg() {
+    try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || 'null'); } catch { return null; }
+  }
+  function b64EncodeUtf8(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+  function b64DecodeUtf8(b64) {
+    return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+  }
+  function setStatus(msg, ok) {
+    statusEl.textContent = msg;
+    statusEl.className = 'sync-status' + (ok ? ' ok' : '');
+  }
+
+  async function ghPull() {
+    const cfg = getGhCfg();
+    if (!cfg || !cfg.repo || !cfg.token) return false;
+    setStatus('GitHub에서 불러오는 중...', false);
+    const api = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+    try {
+      const res = await fetch(api, {
+        headers: { 'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json' }
+      });
+      if (res.status === 404) {
+        await ghPush();
+        return true;
+      }
+      if (!res.ok) {
+        setStatus(`연결 오류 (HTTP ${res.status}) · 로컬 저장 중`, false);
+        return false;
+      }
+      const json = await res.json();
+      const parsed = JSON.parse(b64DecodeUtf8(json.content));
+      importAllData(parsed);
+      setStatus(`연결됨 · ${cfg.repo} · 불러옴`, true);
+      btnSyncNow.style.display = 'inline-block';
+      return true;
+    } catch {
+      setStatus('오프라인 또는 네트워크 차단 · 로컬 저장 중', false);
+      return false;
+    }
+  }
+
+  async function ghPush() {
+    const cfg = getGhCfg();
+    if (!cfg || !cfg.repo || !cfg.token) return;
+    setStatus('GitHub에 저장 중...', false);
+    const api = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+    try {
+      let sha = null;
+      const getRes = await fetch(api, {
+        headers: { 'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json' }
+      });
+      if (getRes.ok) {
+        const j = await getRes.json();
+        sha = j.sha;
+      }
+      const payload = exportAllData();
+      const body = {
+        message: `Update life board (${TODAY})`,
+        content: b64EncodeUtf8(JSON.stringify(payload, null, 2))
+      };
+      if (sha) body.sha = sha;
+      const putRes = await fetch(api, {
+        method: 'PUT',
+        headers: {
+          'Authorization': 'Bearer ' + cfg.token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      if (putRes.ok) {
+        const t = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+        setStatus(`연결됨 · ${cfg.repo} · ${t} 저장`, true);
+        btnSyncNow.style.display = 'inline-block';
+      } else {
+        setStatus(`저장 실패 (HTTP ${putRes.status}) · 로컬 저장됨`, false);
+      }
+    } catch {
+      setStatus('네트워크 오류 · 로컬에만 저장됨', false);
+    }
+  }
+
+  let syncTimer = null;
+  function scheduleSync() {
+    const cfg = getGhCfg();
+    if (!cfg || !cfg.repo || !cfg.token) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(ghPush, 800);
+  }
+
+  document.getElementById('btn-toggle-sync').onclick = () => {
+    syncPanel.classList.toggle('open');
+  };
+  document.getElementById('btn-gh-connect').onclick = async () => {
+    const repo = inpRepo.value.trim();
+    const path = (inpPath.value.trim() || 'life-data.json');
+    const token = inpToken.value.trim();
+    if (!repo || !token) return;
+    localStorage.setItem(GH_CFG_KEY, JSON.stringify({ repo, path, token }));
+    const ok = await ghPull();
+    if (ok) syncPanel.classList.remove('open');
+  };
+  document.getElementById('btn-gh-disconnect').onclick = () => {
+    localStorage.removeItem(GH_CFG_KEY);
+    inpToken.value = '';
+    btnSyncNow.style.display = 'none';
+    setStatus('GitHub 미연결 · 로컬 저장 중', false);
+    syncPanel.classList.remove('open');
+  };
+  btnSyncNow.onclick = ghPush;
+
+  const initCfg = getGhCfg();
+  if (initCfg) {
+    inpRepo.value = initCfg.repo || 'dkwltjd111/life-data';
+    inpPath.value = initCfg.path || 'life-data.json';
+    inpToken.value = initCfg.token || '';
+    ghPull();
+  } else {
+    inpRepo.value = 'dkwltjd111/life-data';
+    inpPath.value = 'life-data.json';
+  }
 </script>
 </body>
 </html>
