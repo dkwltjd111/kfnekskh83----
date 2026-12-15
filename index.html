@@ -89,6 +89,44 @@
       color: var(--muted);
       line-height: 1.45;
     }
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--border);
+    }
+    .date-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+    .date-select {
+      height: 34px;
+      max-width: 100%;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .date-hint {
+      display: none;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .date-hint.show { display: inline-block; }
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -413,6 +451,11 @@
         <h1>📊 플레이보드 일간 레이더</h1>
         <span class="live-pill" id="modeBadge">일간 06:00 자동 갱신</span>
       </div>
+      <div class="date-row" id="dateRow">
+        <label class="date-label" for="date-select">기준일</label>
+        <select class="date-select" id="date-select" onchange="selectDate(this.value)"></select>
+        <span class="date-hint" id="dateHint"></span>
+      </div>
       <div class="meta" id="metaText">불러오는 중...</div>
       <div class="stats">
         <div class="stat">
@@ -459,9 +502,94 @@
     <button class="load-more" id="loadMoreBtn" onclick="showMore()" style="display:none;">더 보기</button>
   </div>
 
+  <script src="history/dates.js"></script>
   <script src="data.js"></script>
   <script>
-    const D = window.PLAYBOARD_DATA || { updatedAt: "-", period: "-", videos: [], shorts: [], usVideos: [], usShorts: [], ytShorts: [], ytVideos: [] };
+    const BASE = window.PLAYBOARD_DATA || { updatedAt: "-", period: "-", videos: [], shorts: [], usVideos: [], usShorts: [], ytShorts: [], ytVideos: [] };
+    const DATES = Array.isArray(window.PLAYBOARD_DATES) ? window.PLAYBOARD_DATES.slice() : [];
+    window.PLAYBOARD_BY_DATE = window.PLAYBOARD_BY_DATE || {};
+    const BY_DATE = window.PLAYBOARD_BY_DATE;
+    let D = BASE;
+    let currentDate = "";
+
+    function baseDate() {
+      const m = String(BASE.updatedAt || "").match(/(\d{4}-\d{2}-\d{2})/);
+      return m ? m[1] : (DATES[0] || "");
+    }
+
+    function isLatestDate(d) {
+      return DATES.length ? d === DATES[0] : d === baseDate();
+    }
+
+    function dateLabel(d) {
+      const p = String(d).split("-").map(Number);
+      if (p.length !== 3 || p.some(isNaN)) return String(d);
+      const wd = ["일", "월", "화", "수", "목", "금", "토"][new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()];
+      return `${p[0]}.${String(p[1]).padStart(2, "0")}.${String(p[2]).padStart(2, "0")} (${wd})`;
+    }
+
+    function buildDateOptions() {
+      const list = DATES.length ? DATES : (baseDate() ? [baseDate()] : []);
+      const sel = document.getElementById("date-select");
+      const row = document.getElementById("dateRow");
+      if (row) row.style.display = list.length ? "" : "none";
+      if (!list.length) return;
+      sel.innerHTML = list.map(d => `<option value="${d}">${dateLabel(d)}${isLatestDate(d) ? " · 최신" : ""}</option>`).join("");
+      sel.value = currentDate && list.includes(currentDate) ? currentDate : list[0];
+    }
+
+    function applyDateData(data, date) {
+      if (!data) return;
+      D = data;
+      currentDate = date;
+      const sel = document.getElementById("date-select");
+      if (sel && sel.value !== date) sel.value = date;
+      const hint = document.getElementById("dateHint");
+      if (hint) {
+        const past = !isLatestDate(date);
+        hint.textContent = past ? "지난 기록" : "";
+        hint.classList.toggle("show", past);
+      }
+      limit = 40;
+      populateCats();
+      render();
+    }
+
+    function selectDate(date) {
+      if (!date) return;
+      sessionStorage.setItem("pb_date", date);
+      if (date === currentDate) return;
+      if (BY_DATE[date]) { applyDateData(BY_DATE[date], date); return; }
+      if (date === baseDate()) { applyDateData(BASE, date); return; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      const hint = document.getElementById("dateHint");
+      if (hint) { hint.textContent = "불러오는 중…"; hint.classList.add("show"); }
+      const s = document.createElement("script");
+      s.src = "history/" + date + ".js";
+      s.onload = () => {
+        if (BY_DATE[date]) applyDateData(BY_DATE[date], date);
+        else dateLoadFailed(date);
+      };
+      s.onerror = () => dateLoadFailed(date);
+      document.head.appendChild(s);
+    }
+
+    function dateLoadFailed(date) {
+      const hint = document.getElementById("dateHint");
+      if (hint) { hint.textContent = "이 날짜를 불러오지 못했어요"; hint.classList.add("show"); }
+      const sel = document.getElementById("date-select");
+      if (sel) sel.value = currentDate || baseDate();
+    }
+
+    function restoreDate() {
+      const list = DATES.length ? DATES : (baseDate() ? [baseDate()] : []);
+      const saved = sessionStorage.getItem("pb_date");
+      const target = (saved && list.includes(saved)) ? saved : list[0];
+      if (!target) return;
+      if (target === baseDate() && !BY_DATE[target]) applyDateData(BASE, target);
+      else selectDate(target);
+    }
+
     let currentTab = sessionStorage.getItem("pb_tab") || "shorts";
     if (!["shorts", "videos", "usShorts", "usVideos", "ytShorts", "ytVideos"].includes(currentTab)) currentTab = "shorts";
     let hideAd = sessionStorage.getItem("pb_hide_ad") !== "false";
@@ -571,6 +699,11 @@
       const isYtTab = currentTab === "ytShorts" || currentTab === "ytVideos";
       const isUsTab = currentTab === "usShorts" || currentTab === "usVideos";
       const isLongForm = currentTab === "videos" || currentTab === "usVideos" || currentTab === "ytVideos";
+      const viewingPast = !!currentDate && !isLatestDate(currentDate);
+      const badge = document.getElementById("modeBadge");
+      badge.textContent = viewingPast ? "지난 기록 보기" : "일간 06:00 자동 갱신";
+      badge.style.background = viewingPast ? "var(--amber-soft)" : "";
+      badge.style.color = viewingPast ? "var(--amber)" : "";
       document.getElementById("metaText").textContent = isYtTab
         ? `기준: ${(D.ytMeta && D.ytMeta.date) || D.updatedAt} · 비로그인 탐색 · 출처: youtube.com`
         : isUsTab
@@ -609,7 +742,10 @@
 
       const grid = document.getElementById("listGrid");
       if (filtered.length === 0) {
-        grid.innerHTML = '<div class="empty">조건에 맞는 영상이 없어요.</div>';
+        const msg = raw.length === 0
+          ? `${currentDate ? dateLabel(currentDate) + " " : ""}기록에는 이 탭 데이터가 없어요.`
+          : "조건에 맞는 영상이 없어요.";
+        grid.innerHTML = `<div class="empty">${escapeHtml(msg)}</div>`;
         document.getElementById("loadMoreBtn").style.display = "none";
         return;
       }
@@ -676,8 +812,10 @@
       }
     }
 
+    buildDateOptions();
     populateCats();
     render();
+    restoreDate();
   </script>
 </body>
 </html>
