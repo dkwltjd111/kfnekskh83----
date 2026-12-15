@@ -502,7 +502,7 @@
     <button class="load-more" id="loadMoreBtn" onclick="showMore()" style="display:none;">더 보기</button>
   </div>
 
-  <script src="history/dates.js"></script>
+  <script src="dates.js"></script>
   <script src="data.js"></script>
   <script>
     const BASE = window.PLAYBOARD_DATA || { updatedAt: "-", period: "-", videos: [], shorts: [], usVideos: [], usShorts: [], ytShorts: [], ytVideos: [] };
@@ -565,7 +565,7 @@
       const hint = document.getElementById("dateHint");
       if (hint) { hint.textContent = "불러오는 중…"; hint.classList.add("show"); }
       const s = document.createElement("script");
-      s.src = "history/" + date + ".js";
+      s.src = "archive-" + date + ".js";
       s.onload = () => {
         if (BY_DATE[date]) applyDateData(BY_DATE[date], date);
         else dateLoadFailed(date);
