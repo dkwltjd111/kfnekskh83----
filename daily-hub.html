@@ -317,7 +317,7 @@
   <header>
     <div class="title-box">
       <h1>🎯 AI 데일리 허브</h1>
-      <div class="meta">기준일: 2026-12-16 (경진대회 12/16 최신 · 할인·채용 12/15 기준)</div>
+      <div class="meta">기준일: 2026-12-16 (경진대회·할인 12/16 최신 · 채용 12/15 기준)</div>
     </div>
 </header>
 
@@ -359,7 +359,7 @@
 
 <script>
 const ITEMS = [
-  // ===== 🏷️ 할인 (2026-12-15 기준 33건) =====
+  // ===== 🏷️ 할인 (2026-12-16 기준 34건) =====
   { id: "d-replicate-minimax", cat: "deal", isNew: true, urgent: false, cond: false,
     title: "Replicate MiniMax H3 영상 생성 50% 할인",
     sub: "영상 API · ~12/31",
@@ -377,9 +377,14 @@ const ITEMS = [
     url: "https://aitrendtool.com/deals" },
   { id: "d-qoder-credits", cat: "deal", isNew: false, urgent: true, cond: false,
     title: "Qoder 봇 크레딧 1,000개 무료",
-    sub: "코딩 AI · 12/2~12/17 (D-2)",
-    desc: "개인·비즈니스 구독자 전원에게 Qoder Bot Credits 1,000개를 지급해요(12/13 벤더 페이지 확인). 무료 쿼터와는 별개예요.",
+    sub: "코딩 AI · 12/2~12/17 (내일 마감)",
+    desc: "개인·비즈니스 구독자 전원에게 Qoder Bot Credits 1,000개를 지급해요(12/15 벤더 페이지 확인). 무료 쿼터와는 별개예요.",
     url: "https://aitrendtool.com/deals" },
+  { id: "d-qoder-first", cat: "deal", isNew: true, urgent: false, cond: true,
+    title: "Qoder 12월 첫 결제 $4.9 (Lite)",
+    sub: "코딩 AI · 결제 이력 없는 계정 한정",
+    desc: "한 번도 결제한 적 없는 계정에 Lite 첫 달 $4.9(정가 $10·1,000크레딧), Pro $9.9(정가 $20·2,000크레딧).",
+    url: "https://docs.qoder.com/events/december-first-purchase" },
   { id: "d-replicate-kling", cat: "deal", isNew: false, urgent: false, cond: false,
     title: "Replicate Kling Image 4.0 70% 할인",
     sub: "이미지 API · ~12/31",
@@ -392,7 +397,7 @@ const ITEMS = [
     url: "https://aitrendtool.com/deals" },
   { id: "d-flux", cat: "deal", isNew: false, urgent: true, cond: false,
     title: "FLUX 3.1 Image·Video 50% 할인",
-    sub: "이미지·영상 API · Image ~12/17 (D-2) · Video ~12/23",
+    sub: "이미지·영상 API · Image ~12/17 (내일 마감) · Video ~12/23",
     desc: "FLUX 3.1 Image Fast(1K) 장당 $0.0075(~12/17), FLUX 3.1 Video Fast(HD) 초당 $0.05(~12/23)로 50% 인하.",
     url: "https://aitrendtool.com/deals" },
   { id: "d-adcreative", cat: "deal", isNew: false, urgent: false, cond: false,
@@ -420,10 +425,15 @@ const ITEMS = [
     sub: "3D 생성 AI · ~12/31",
     desc: "블프 70% 코드(~12/12) 종료 후 크리스마스 코드 XMASGIFT70으로 Pro·Premium·Ultra 첫 달 70%가 12/31까지 연장. 60% 코드(RESOURIFY60·MAXIMUM60) 무기한·연간 첫해 20%(MESHYYEAR20) 유지.",
     url: "https://aicredits.tech/coupons/meshy-ai-promo-code" },
+  { id: "d-deepseek-speech", cat: "deal", isNew: true, urgent: false, cond: false,
+    title: "DeepSeek 음성 API 50% 할인 (TTS·STT)",
+    sub: "음성 API · 종료일 미표기",
+    desc: "텍스트→음성 1만 자당 $0.225, 음성→텍스트 시간당 $0.058로 50% 인하. 나레이션 붙일 때 ElevenLabs보다 훨씬 싸요.",
+    url: "https://api-docs.deepseek.com/quick_start/pricing/" },
   { id: "d-pika", cat: "deal", isNew: false, urgent: false, cond: false,
-    title: "Pika HappyWan 영상 무료 · Fish Audio 음성 무료",
+    title: "Pika HappyWan·Kling Image 무료 · Fish Audio 무료",
     sub: "영상·음성 AI · ~12/20 / ~12/31",
-    desc: "HappyWan 영상 무료(Starter 1편·Creator 5편·Fancy 하루 10편, ~12/20), Fish Audio 음성 모델 무료(~12/31).",
+    desc: "HappyWan 영상 무료(Starter 1편·Creator 5편·Fancy 하루 10편), Kling Image 4.0 무료(~12/20), Fish Audio 음성 모델 무료(~12/31).",
     url: "https://pika.art/pricing" },
   { id: "d-openart", cat: "deal", isNew: false, urgent: false, cond: false,
     title: "OpenArt HappyWan 50% · ALL15 15%",
@@ -455,11 +465,11 @@ const ITEMS = [
     sub: "이미지·영상 AI · 12월 내내",
     desc: "Kling Image 4.0 생성 40% 할인이 12월 내내 유지돼요. 8K 무제한 무료(~12/13)는 종료됐어요.",
     url: "https://www.threads.com/@pixverse_official/video/Dgh-lrGASXD/video-kling-image-is-now-on-pix-verse-native-k-lifelike-textures-complex-layouts-with/" },
-  { id: "d-higgsfield", cat: "deal", isNew: false, urgent: false, cond: false,
-    title: "Higgsfield 연간 최대 60% · Ultra 월간 첫 달 할인",
-    sub: "광고·영상 AI · 연말 세일은 12/14 09:00 KST 마감",
-    desc: "연간 Plus $35(정가 $59)·Ultra 3K $59(정가 $129) 세일은 12/14 01:00 CET까지. 이후에도 Ultra 월간 첫 달(3K $89·6K $160·9K $229)은 유지.",
-    url: "https://aiperkwatch.com/tools/higgsfield/" },
+  { id: "d-higgsfield", cat: "deal", isNew: false, urgent: true, cond: false,
+    title: "Higgsfield Kling 4.5·Happy Wan 최대 70% 할인",
+    sub: "광고·영상 AI · ~12/21 (연간 최대 70%·Ultra 첫 달은 상시)",
+    desc: "Kling 4.5 생성 최대 68%, Happy Wan 생성 최대 70% 할인(~12/21). 연간은 Plus $30·Ultra 3K $45(12/9 수준 복귀), Ultra 월간 첫 달 3K $79·6K $150·9K $225.",
+    url: "https://higgsfield.ai/pricing" },
   { id: "d-kling-cw", cat: "deal", isNew: false, urgent: false, cond: false,
     title: "Kling AI 연간 34% · 월 첫 달 30% 할인",
     sub: "영상 AI · 첫 달 30% 종료일 미표기 · 구독자 이미지 할인 ~12/31 (UTC-8)",
@@ -470,16 +480,11 @@ const ITEMS = [
     sub: "영상·이미지 AI · 상시",
     desc: "정가 월 $15인 Dreamina Basic을 첫 달 $0.29에 체험(종료일 미표기).",
     url: "https://dreamina.capcut.com/pricing/dreamina-price" },
-  { id: "d-pplx-api", cat: "deal", isNew: false, urgent: true, cond: true,
-    title: "Perplexity API DeepSeek V4.1 · GLM 5.3 Flash 무료",
-    sub: "API 개발자용 · 오늘(12/15) 마감",
-    desc: "유료 API 크레딧 보유 계정 한정 Orchestrator API 토큰 비용 $0.00.",
-    url: "https://www.aipromonow.com/en/promos/perplexity-api-deepseek-v4-1-flash-glm-5-3-flash-free" },
-  { id: "d-eleven-starter", cat: "deal", isNew: false, urgent: true, cond: false,
+  { id: "d-eleven-starter", cat: "deal", isNew: false, urgent: false, cond: false,
     title: "ElevenLabs Starter 첫 달 $1 · Creator $11",
-    sub: "음성 AI · Starter 오늘(12/15) 마감",
-    desc: "Starter 첫 달 $1(이후 월 $6, ~12/15) / Creator 첫 달 $11(이후 월 $22, 종료일 미표기).",
-    url: "https://smarterthanus.ai/ai-deals/" },
+    sub: "음성 AI · Starter ~12/29로 연장",
+    desc: "Starter 첫 달 $1(이후 월 $6, ~12/29로 연장) / Creator 첫 달 $11(이후 월 $22, 종료일 미표기). 각 1회 한정.",
+    url: "https://elevenlabs.io/pricing" },
   { id: "d-google-student", cat: "deal", isNew: false, urgent: false, cond: true,
     title: "Google AI Plus 대학생 1년 무료",
     sub: "Google · ~12/31 신청 마감",
@@ -518,7 +523,7 @@ const ITEMS = [
   { id: "d-copilot", cat: "deal", isNew: false, urgent: false, cond: false,
     title: "GitHub Copilot Fusion 30% · MS 365 30%",
     sub: "개발·생산성 · ~12/31",
-    desc: "Copilot 유료 플랜 Fusion 모델 비용 30% 할인 및 Microsoft 365 첫 결제 30% 할인.",
+    desc: "Copilot 유료 플랜 Fusion 모델 비용 30% / Microsoft 365 첫 결제 30%(Personal 연 $69.99, Premium 연 $139.99). Copilot Business 연 결제는 사용자당 $18(정가 $21).",
     url: "https://smarterthanus.ai/ai-deals/" },
   { id: "d-perplexity", cat: "deal", isNew: false, urgent: false, cond: false,
     title: "Perplexity Pro/Max Computer 크레딧 보너스",
