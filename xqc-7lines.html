@@ -354,6 +354,8 @@ document.querySelectorAll('.check input').forEach(function(b){
 b.checked=!!saved[b.id];
 b.addEventListener('change',function(){saved[b.id]=b.checked;
 try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});});
+window.addEventListener('beforeprint',function(){
+document.querySelectorAll('details').forEach(function(d){d.open=true});});
 </script>
 </body>
 </html>
