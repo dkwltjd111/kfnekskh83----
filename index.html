@@ -2279,6 +2279,12 @@
     setupFbUI();
     updateFbCount();
     if (fbToken()) ghSyncFb(true);
+    // 공유용: ?criteria=1 로 열면 수집 기준 모달을 바로 보여 준다.
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get("criteria") === "1") openModal("crit");
+      else if (q.get("feedback") === "1") openModal("fb");
+    } catch (e) {}
   </script>
 <style>.btn-primary{display:none!important}</style>
 </body>
