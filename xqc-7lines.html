@@ -2,360 +2,1145 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>일곱 줄로 AI에게 일 시키는 법 — xQc 메모장 요약</title>
-<meta name="description" content="xQc가 오픈AI·Grok Bot 엔지니어와 통화한 뒤 메모장에 적은 일곱 줄 요약.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>xQc의 메모장 일곱 줄 — AI에게 일 시키는 법 · AgentOS 심층 정리</title>
+<meta name="description" content="xQc가 오픈AI의 Thariq Shihipar, Grok Bot 팀의 Lauren Tan과 한 시간 넘게 통화한 뒤 메모장에 적은 일곱 줄과 맨 아래 'IS IT FUN?' 한 줄을 전문 자막으로 풀어낸 심층 정리.">
 <style>
-/* ============================================================
-   html-spec v1.0 — base.css (페이지 팔레트만 교체해 사용)
-   원본: html-kit/base.css · 컴포넌트 15종 규칙 그대로
-   팔레트: 영상의 검은 에디터 화면 + 민트 프롬프트에서 가져옴
-   ============================================================ */
-
-:root{
-  /* D-01 팔레트 */
-  --paper:#f4f5f3; --ink:#15181b; --muted:#5c6468;
-  --line:#dcded9;  --card:#ffffff; --accent:#0d7a5f;
-
-  /* 메모장 블록(영상 화면) 전용 */
-  --pad:#15181b; --pad-fg:#dfe6e3; --pad-hi:#8be9bf;
-
-  /* D-02 폰트 */
-  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-
-  /* D-03 간격 스케일 (이 값만 쓴다) */
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:48px; --s9:64px;
-
-  /* D-04 모서리 */
-  --radius:14px;
-}
-
-/* D-06 다크 모드: 변수만 바꾼다 */
-@media (prefers-color-scheme: dark){
   :root{
-    --paper:#101312; --ink:#e9ece9; --muted:#9aa4a0;
-    --line:#2b322f;  --card:#171b19; --accent:#4ec9a2;
-    --pad:#0b0d0c; --pad-fg:#dfe6e3; --pad-hi:#8be9bf;
+    --paper:#f1ebde; --paper2:#e8dfcd; --ink:#1a1611; --muted:#6d6253;
+    --line:#d7cab2; --card:#fbf7ed; --accent:#0b6e5a; --accent-ink:#f4f1e6;
+    --hot:#c0491d; --night:#15171a; --night-fg:#e6e3d9; --night-mut:#98a29b; --night-hi:#7fe3b8;
+    --mono:ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:"Pretendard","Apple SD Gothic Neo",system-ui,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;
   }
-}
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#121110; --paper2:#191715; --ink:#ebe4d5; --muted:#9d9282;
+      --line:#373029; --card:#1b1815; --accent:#6ee0b9; --accent-ink:#0e1a16;
+      --hot:#ff8a5c; --night:#0a0b0d; --night-fg:#e6e3d9; --night-mut:#98a29b; --night-hi:#7fe3b8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.72;
+    letter-spacing:-.003em;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:28px 28px; background-position:-1px -1px;
+  }
+  body::before{content:""; position:fixed; inset:0; background:var(--paper); opacity:.87; pointer-events:none; z-index:-1}
+  a{color:var(--accent); text-underline-offset:3px}
+  b{font-weight:700}
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px calc(84px + env(safe-area-inset-bottom))}
+  #bar{position:fixed; left:0; top:0; height:3px; width:0; background:var(--accent); z-index:60; transition:width .08s linear}
+  section[id], article[id], footer[id]{scroll-margin-top:60px}
 
-/* T-01 기본 */
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--paper); color:var(--ink);
-  font-family:var(--sans); font-size:16px; line-height:1.65;
-  letter-spacing:-.005em; -webkit-font-smoothing:antialiased;
-}
+  nav.chips{position:sticky; top:0; z-index:40; display:flex; gap:8px; overflow-x:auto; padding:12px 20px 9px; margin:0 -20px; background:linear-gradient(var(--paper) 72%, transparent); scrollbar-width:none; min-width:0}
+  nav.chips::-webkit-scrollbar{display:none}
+  nav.chips a{flex:0 0 auto; font-family:var(--mono); font-size:11.5px; letter-spacing:.02em; color:var(--muted); text-decoration:none; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 12px; white-space:nowrap}
+  nav.chips a:hover, nav.chips a:active{color:var(--accent); border-color:var(--accent)}
 
-/* L-01 레이아웃 */
-.wrap{max-width:780px; margin:0 auto; padding:28px 20px 80px}
+  header.hero{padding:26px 0 6px; position:relative}
+  .eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-right:98px}
+  h1{font-weight:900; font-size:clamp(32px,8.8vw,56px); line-height:1.07; margin:12px 0 14px; letter-spacing:-.035em}
+  h1 em{font-style:normal; color:var(--accent)}
+  .gist{font-size:17.5px; line-height:1.68; margin:0 0 16px; max-width:42em}
+  .meta{display:flex; flex-wrap:wrap; gap:6px 12px; margin:0 0 10px}
+  .meta span{font-family:var(--mono); font-size:11px; color:var(--muted); border-bottom:2px solid var(--line); padding:2px 1px}
+  .stamp{position:absolute; right:2px; top:22px; transform:rotate(7deg); border:2.5px solid var(--hot); color:var(--hot); font-family:var(--mono); font-weight:700; font-size:10.5px; letter-spacing:.08em; padding:6px 8px; border-radius:4px; opacity:.9; line-height:1.25; text-align:center}
+  .stamp small{display:block; font-weight:400; font-size:8px; letter-spacing:.12em}
+  .howto{font-size:12.5px; color:var(--muted); margin:2px 0 0; line-height:1.6}
 
-/* T-02 타입 스케일 */
-h1{font-size:clamp(26px,5vw,38px); line-height:1.2; letter-spacing:-.02em; margin:0 0 6px; font-weight:700}
-h2{font-size:19px; line-height:1.35; letter-spacing:-.01em; margin:0 0 var(--s3); font-weight:700}
-h3{font-size:14px; line-height:1.4; margin:0 0 var(--s2); font-weight:600}
-p{margin:var(--s2) 0 0}
-section{margin-top:var(--s7)}
-a{color:var(--accent); text-underline-offset:3px}
-.lead{font-size:16px; color:var(--ink); margin:var(--s4) 0 0}
-.meta{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.02em}
-.eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 var(--s2)}
-.small{font-size:13px}
-.muted{color:var(--muted)}
+  section{margin-top:48px}
+  h2{font-weight:900; font-size:clamp(24px,6.4vw,33px); line-height:1.15; margin:0 0 6px; letter-spacing:-.03em}
+  .lead{color:var(--muted); font-size:14.5px; margin:0 0 20px; line-height:1.65}
+  .rule{height:2px; background:var(--ink); margin:22px 0 0; opacity:.9}
+  h3.sub{font-weight:800; font-size:19px; letter-spacing:-.02em; margin:34px 0 6px}
+  h3.sub + .lead{margin-bottom:14px}
+  .mark{background:linear-gradient(transparent 58%, rgba(11,110,90,.22) 58%); padding:0 1px}
+  @media (prefers-color-scheme:dark){ .mark{background:linear-gradient(transparent 58%, rgba(110,224,185,.24) 58%)} }
 
-/* C-01 카드 (그림자 금지) */
-.card{
-  background:var(--card); border:1px solid var(--line);
-  border-radius:var(--radius); padding:20px; margin:var(--s3) 0;
-}
+  /* ── key cards ── */
+  .keys{display:grid; gap:12px; grid-template-columns:1fr}
+  @media (min-width:640px){ .keys{grid-template-columns:1fr 1fr} .keys .k:first-child{grid-column:1/-1} }
+  .k{background:var(--card); border:1.5px solid var(--ink); border-radius:16px; padding:16px 16px 17px; position:relative; box-shadow:4px 4px 0 var(--line)}
+  .k .n{font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:.1em}
+  .k h3{margin:2px 0 6px; font-size:18px; line-height:1.4; letter-spacing:-.02em}
+  .k p{margin:0; font-size:14px; color:var(--muted); line-height:1.65}
+  .k.big{background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:4px 4px 0 var(--accent)}
+  .k.big p{color:var(--paper); opacity:.82}
+  .k.big .n{color:var(--accent)}
+  .k.big h3{font-size:clamp(20px,4.6vw,25px)}
 
-/* C-02 숫자 카드 */
-.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:var(--s3); margin:var(--s5) 0}
-.stat{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:var(--s3)}
-.stat .num{font-size:26px; font-weight:700; letter-spacing:-.02em; line-height:1.1; font-variant-numeric:tabular-nums}
-.stat .lbl{font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:var(--s1)}
+  /* ── cast ── */
+  .cast{display:grid; gap:12px; grid-template-columns:1fr}
+  @media (min-width:700px){ .cast{grid-template-columns:repeat(3,1fr)} }
+  .who{background:var(--card); border:1.5px solid var(--ink); border-radius:16px; padding:16px; box-shadow:4px 4px 0 var(--line); display:flex; flex-direction:column; gap:8px}
+  .who .top{display:flex; align-items:center; gap:10px}
+  .who .mono{width:42px; height:42px; border-radius:50%; background:var(--ink); color:var(--paper); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:700; font-size:13px; flex:0 0 42px}
+  .who.qc .mono{background:var(--accent); color:var(--accent-ink)}
+  .who .nm{font-weight:800; font-size:16.5px; line-height:1.25}
+  .who .role{font-family:var(--mono); font-size:10.5px; color:var(--muted); line-height:1.45; margin-top:2px}
+  .who ul{margin:0; padding-left:17px}
+  .who ul li{margin:5px 0; font-size:13.5px; line-height:1.6}
+  .who ul li::marker{color:var(--accent)}
+  .who .tag{font-family:var(--mono); font-size:10.5px; color:var(--accent); letter-spacing:.04em}
 
-/* C-03 표 */
-table{width:100%; border-collapse:collapse; margin:var(--s3) 0 0; font-size:14px}
-th,td{padding:8px var(--s2); border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
-th{font-family:var(--mono); font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.04em}
-td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
-tr.total td{font-weight:700; border-bottom:none}
+  .callout{background:var(--paper2); border:1px dashed var(--line); border-radius:12px; padding:12px 14px; font-size:13.5px; color:var(--muted); line-height:1.65; margin:12px 0 0}
+  .callout b{color:var(--ink)}
+  .callout a{word-break:break-all}
 
-/* C-04 접이식 */
-details{border-top:1px solid var(--line); padding:var(--s3) 0}
-details:first-of-type{border-top:none}
-summary{cursor:pointer; list-style:none; display:flex; gap:var(--s2); align-items:baseline; font-weight:600}
-summary::-webkit-details-marker{display:none}
-summary::before{content:"＋"; font-family:var(--mono); font-size:13px; color:var(--accent)}
-details[open] summary::before{content:"－"}
-details .body{padding:var(--s3) 0 var(--s1) var(--s6)}
+  .probs{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  @media (min-width:680px){ .probs{grid-template-columns:1fr 1fr} }
+  .probs li{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--hot); border-radius:10px; padding:10px 12px; font-size:14px; line-height:1.6}
+  .probs li b{display:block; font-size:14px}
+  .probs li .ts{font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.02em}
 
-/* C-05 용어 사전 */
-.term summary{font-weight:500}
-.term .body{font-size:14px; color:var(--muted)}
+  /* ── compare table ── */
+  .cmpwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1.5px solid var(--ink); border-radius:14px; background:var(--card); box-shadow:4px 4px 0 var(--line)}
+  table.cmp{width:100%; border-collapse:collapse; font-size:13.5px; min-width:520px}
+  table.cmp th, table.cmp td{padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.6}
+  table.cmp thead th{background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:11px; letter-spacing:.06em; font-weight:500}
+  table.cmp tbody tr:last-child td{border-bottom:0}
+  table.cmp td:first-child{font-weight:700; width:20%}
+  table.cmp .pre{color:var(--muted)}
+  table.cmp .post{color:var(--ink)}
+  table.cmp .t{font-family:var(--mono); font-size:10.5px; color:var(--muted); display:block; margin-top:2px}
 
-/* C-06 체크리스트 */
-.check{display:flex; gap:var(--s3); align-items:flex-start; padding:8px 0; border-bottom:1px dashed var(--line)}
-.check:last-child{border-bottom:none}
-.check input{width:18px; height:18px; margin:3px 0 0; flex:none; accent-color:var(--accent)}
-.check label{flex:1; cursor:pointer}
-.check input:checked+label{color:var(--muted); text-decoration:line-through}
+  /* ── notepad ── */
+  .padwrap{background:var(--card); border:1.5px solid var(--ink); border-radius:16px; box-shadow:6px 6px 0 var(--line); overflow:hidden; margin:16px 0 10px}
+  .padbar{display:flex; align-items:center; gap:8px; background:#202327; color:#aab2ad; padding:8px 12px; font-family:var(--mono); font-size:11px}
+  .padbar .dots{display:flex; gap:5px; margin-right:2px}
+  .padbar .dots i{width:9px; height:9px; border-radius:50%; background:#4a5057; display:block}
+  .padbar .tab{padding:4px 10px; border-radius:6px; color:#b9c1bc}
+  .padbar .tab.on{background:#2f343a; color:#f1efe7}
+  .padbar .sp{flex:1}
+  .padbody{background:var(--night); color:var(--night-fg); padding:20px 18px 24px; font-family:var(--mono); font-size:clamp(15px,4.3vw,20px); line-height:1.8; letter-spacing:.01em}
+  .padbody a{color:inherit; text-decoration:none; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:1px 8px; margin:0 -8px; border-radius:7px}
+  .padbody a:hover, .padbody a:focus-visible{background:rgba(127,227,184,.13); color:var(--night-hi); outline:none}
+  .padbody a .ix{font-size:10.5px; color:rgba(127,227,184,.5); letter-spacing:.06em; flex:0 0 auto}
+  .padbody .gap{height:1.35em}
+  .padbody .last{color:#fff}
+  .padbody .last .q{color:var(--night-hi)}
+  .caret{display:inline-block; width:2px; height:1em; background:var(--night-hi); vertical-align:-2px; margin-left:4px; animation:blink 1.15s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){ .caret{animation:none} html{scroll-behavior:auto} }
+  .padmeta{font-size:12.5px; color:var(--muted); line-height:1.65; margin:8px 0 0}
 
-/* C-07 인용 */
-blockquote{margin:var(--s3) 0; padding:var(--s1) 0 var(--s1) var(--s4); border-left:3px solid var(--accent); font-style:normal}
-blockquote p{margin:0}
+  .map{display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin:14px 0 0}
+  .map a{flex:1 1 150px; min-width:132px; text-decoration:none; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:block; transition:border-color .15s, transform .15s}
+  .map a:hover{border-color:var(--accent); transform:translateY(-1px)}
+  .map a .mn{font-family:var(--mono); font-size:10px; color:var(--accent); letter-spacing:.08em; display:block}
+  .map a b{display:block; font-family:var(--mono); font-size:12.5px; margin:1px 0 1px; letter-spacing:.01em}
+  .map a span{font-size:12px; color:var(--muted); line-height:1.45; display:block}
+  .map a.fun{border:1.5px solid var(--ink); box-shadow:3px 3px 0 var(--accent)}
 
-/* C-08 배지 */
-.badge{
-  display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.04em;
-  border:1px solid var(--line); border-radius:999px; padding:2px var(--s2);
-  color:var(--muted); vertical-align:middle;
-}
-.badge.new{color:var(--accent); border-color:var(--accent)}
+  /* ── line articles ── */
+  .line{background:var(--card); border:1.5px solid var(--ink); border-radius:18px; box-shadow:5px 5px 0 var(--line); margin:24px 0 0; overflow:hidden}
+  .line .hd{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; padding:15px 18px 13px; border-bottom:1.5px solid var(--ink); background:linear-gradient(90deg, var(--paper2), transparent)}
+  .line .no{font-family:var(--mono); font-size:11.5px; color:var(--accent); letter-spacing:.1em; padding-top:2px}
+  .line .en{font-family:var(--mono); font-weight:800; font-size:clamp(18px,4.8vw,24px); letter-spacing:-.01em; line-height:1.2}
+  .line .ko{font-size:14px; color:var(--muted)}
+  .line .by{margin-left:auto; font-family:var(--mono); font-size:10.5px; color:var(--muted); letter-spacing:.02em; white-space:nowrap}
+  .line .in{padding:16px 18px 20px}
+  .line h4{font-family:var(--mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--accent); margin:18px 0 6px; display:flex; align-items:center; gap:7px}
+  .line h4::before{content:""; width:7px; height:7px; background:var(--accent); border-radius:2px; flex:0 0 7px}
+  .line .in > h4:first-of-type{margin-top:2px}
+  .line p{margin:0 0 10px; font-size:15.5px; line-height:1.74}
+  .line ul{margin:0 0 10px; padding-left:19px}
+  .line ul li{margin:6px 0; font-size:15px; line-height:1.68}
+  .line ul li::marker{color:var(--accent)}
+  .line .ts{font-family:var(--mono); font-size:11px; color:var(--muted); white-space:nowrap}
+  .why{background:var(--paper2); border-left:4px solid var(--hot); border-radius:0 10px 10px 0; padding:10px 13px; margin:0 0 10px; font-size:14.5px; line-height:1.68}
+  .why b{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--hot); margin-bottom:2px; font-weight:600}
 
-/* C-09 칩 내비 */
-.chips{display:flex; gap:var(--s2); overflow-x:auto; padding-bottom:var(--s2); margin:var(--s5) 0 0; scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips a{
-  flex:none; font-family:var(--mono); font-size:11px; letter-spacing:.02em;
-  color:var(--muted); text-decoration:none; border:1px solid var(--line);
-  border-radius:999px; padding:var(--s1) var(--s3);
-}
+  .dg{display:block; width:100%; height:auto; background:var(--paper); border:1px dashed var(--line); border-radius:12px; margin:2px 0 4px}
+  .dg text{font-family:var(--mono); font-size:11px; fill:var(--ink)}
+  .dg .sm{font-size:9.5px; fill:var(--muted)}
+  .dg .lbl{font-size:12px; font-weight:700}
+  .dg .box{fill:var(--card); stroke:var(--ink); stroke-width:1.4}
+  .dg .soft{fill:none; stroke:var(--line); stroke-width:1.3; stroke-dasharray:4 4}
+  .dg .acc{fill:var(--accent); stroke:var(--accent)}
+  .dg .ln{stroke:var(--ink); stroke-width:1.3; fill:none}
+  .dg .ar{stroke:var(--accent); stroke-width:1.6; fill:none; marker-end:url(#arw)}
+  .dg .dot{fill:var(--accent)}
+  .dgcap{font-size:12.5px; color:var(--muted); margin:0 0 10px !important; line-height:1.55}
 
-/* C-10 빈 상태 */
-.empty{font-size:14px; color:var(--muted); padding:var(--s4) 0; text-align:center}
+  blockquote{margin:12px 0 12px; padding:10px 0 10px 14px; border-left:3px solid var(--accent); font-size:14.5px; line-height:1.68}
+  blockquote .en{display:block; font-style:italic; color:var(--muted); font-size:13.5px; margin-bottom:3px; line-height:1.55}
+  blockquote .who{display:block; font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:4px}
 
-/* C-12 푸터 */
-footer{margin-top:var(--s8); padding-top:var(--s4); border-top:1px solid var(--line); font-size:12px; color:var(--muted)}
-footer a{color:var(--muted)}
-footer p{margin:var(--s2) 0 0}
+  /* prompt blocks */
+  .prompt{position:relative; background:var(--night); color:var(--night-fg); border-radius:12px; padding:12px 14px 12px; margin:8px 0 4px; font-family:var(--mono); font-size:12.8px; line-height:1.66}
+  .prompt .plabel{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:10px; letter-spacing:.12em; color:var(--night-hi); margin-bottom:7px; font-family:var(--mono)}
+  .prompt .ptxt{white-space:pre-wrap; word-break:break-word}
+  .copybtn{font-family:var(--mono); font-size:10px; background:transparent; color:var(--night-hi); border:1px solid rgba(127,227,184,.45); border-radius:999px; padding:3px 10px; cursor:pointer; letter-spacing:.02em; flex:0 0 auto}
+  .copybtn:hover{background:rgba(127,227,184,.14)}
+  .copybtn.done{background:var(--night-hi); color:var(--night); border-color:var(--night-hi)}
 
-/* ---------- 이 페이지 전용 ---------- */
+  /* ── timeline ── */
+  .tl{list-style:none; margin:6px 0 0; padding:0 0 0 2px; position:relative}
+  .tl::before{content:""; position:absolute; left:5px; top:6px; bottom:8px; width:2px; background:var(--line)}
+  .tl li{position:relative; padding:0 0 15px 24px}
+  .tl li::before{content:""; position:absolute; left:0; top:7px; width:12px; height:12px; border-radius:50%; background:var(--card); border:2px solid var(--ink)}
+  .tl li.hot::before{background:var(--accent); border-color:var(--accent)}
+  .tl .tt{font-family:var(--mono); font-size:11.5px; color:var(--accent); margin-right:8px; font-variant-numeric:tabular-nums}
+  .tl b{font-size:14.5px}
+  .tl p{margin:1px 0 0; font-size:13.5px; color:var(--muted); line-height:1.6}
 
-/* 메모장: 영상 21:17 화면 재현 */
-.notepad{
-  background:var(--pad); color:var(--pad-fg); border-radius:var(--radius);
-  padding:var(--s6); margin:var(--s3) 0 0; font-family:var(--mono);
-  font-size:14px; line-height:2; letter-spacing:.05em; overflow-x:auto;
-}
-.notepad div{white-space:pre}
-.notepad .gap{height:var(--s5)}
-.notepad .last{color:var(--pad-hi)}
+  /* ── ending ── */
+  .fb{display:grid; gap:8px; grid-template-columns:1fr}
+  @media (min-width:640px){ .fb{grid-template-columns:1fr 1fr} }
+  .fbi{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13.5px; line-height:1.6}
+  .fbi .q{font-style:italic; display:block; color:var(--ink)}
+  .fbi .k{display:block; font-size:12.5px; color:var(--muted); margin-top:3px}
+  .fbi .ts{font-family:var(--mono); font-size:10.5px; color:var(--accent); display:block; margin-top:4px}
+  .styles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0 0}
+  .stile{border:1.5px solid var(--ink); border-radius:12px; overflow:hidden; background:var(--card); box-shadow:3px 3px 0 var(--line)}
+  .stile .art{height:74px; position:relative; border-bottom:1.5px solid var(--ink); overflow:hidden}
+  .stile .art svg{display:block; width:100%; height:100%}
+  .stile .nm{padding:8px 10px 9px; font-family:var(--mono); font-size:11.5px; font-weight:700; letter-spacing:.01em}
+  .stile .nm span{display:block; font-weight:400; color:var(--muted); font-size:11px; font-family:var(--sans); margin-top:1px}
 
-/* 일곱 줄 목록 */
-.lines{list-style:none; margin:0; padding:0}
-.lp{border-top:1px solid var(--line); padding:var(--s5) 0 var(--s1)}
-.lp:first-child{border-top:none; padding-top:var(--s1)}
-.lp .h{display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--s2) var(--s3)}
-.lp .no{font-family:var(--mono); font-size:12px; color:var(--accent); font-variant-numeric:tabular-nums}
-.lp .en{font-family:var(--mono); font-size:15px; font-weight:700; letter-spacing:.06em}
-.lp .by{font-family:var(--mono); font-size:11px; color:var(--muted)}
-.lp p{margin:var(--s2) 0 0}
-.lp .do{font-size:14px}
-.lp .do b{font-family:var(--mono); font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.04em; margin-right:var(--s3)}
-.lp.punch{border-top:2px solid var(--accent); margin-top:var(--s5)}
+  /* ── glossary ── */
+  .gl{display:grid; gap:8px; grid-template-columns:1fr}
+  @media (min-width:640px){ .gl{grid-template-columns:1fr 1fr} }
+  details.term{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 13px}
+  details.term summary{list-style:none; cursor:pointer; font-weight:700; font-size:14px; display:flex; justify-content:space-between; gap:8px; line-height:1.45}
+  details.term summary::-webkit-details-marker{display:none}
+  details.term summary::after{content:"?"; font-family:var(--mono); color:var(--accent); flex:0 0 auto}
+  details.term[open] summary::after{content:"–"}
+  details.term .d{font-size:13.5px; color:var(--muted); margin-top:6px; line-height:1.65}
+  details.term .d b{color:var(--ink)}
+  .vtag{display:inline-block; font-family:var(--mono); font-size:9.5px; letter-spacing:.04em; border:1px solid var(--line); border-radius:999px; padding:1px 7px; margin-left:5px; vertical-align:1px; color:var(--muted); font-weight:400}
+  .vtag.out{color:var(--hot); border-color:var(--hot)}
 
-/* L-02 좁은 화면 */
-@media (max-width:560px){
-  .wrap{padding:24px 16px 64px}
-  table{font-size:13px}
-  details .body{padding-left:0}
-  .notepad{font-size:13px; padding:var(--s4)}
-}
+  /* ── steps + checklist ── */
+  ol.steps{margin:8px 0 22px; padding:0; list-style:none; counter-reset:st}
+  ol.steps li{counter-increment:st; position:relative; padding:10px 12px 10px 52px; margin:8px 0; background:var(--card); border:1px solid var(--line); border-radius:12px; font-size:14.5px; line-height:1.65}
+  ol.steps li::before{content:counter(st,decimal-leading-zero); position:absolute; left:12px; top:9px; font-family:var(--mono); font-size:12px; color:var(--accent); font-weight:700}
+  ol.steps li b{display:block}
+  ol.steps li span{color:var(--muted); font-size:13.5px}
 
-/* L-03 인쇄 */
-@media print{
-  :root{--paper:#fff; --card:#fff; --ink:#000; --line:#bbb; --muted:#555}
-  .wrap{padding:0}
-  .chips{display:none}
-  details{page-break-inside:avoid}
-  details .body{display:block !important}
-  .notepad{background:#fff; color:#000; border:1px solid #000}
-  .notepad .last{color:#000; font-weight:700}
-}
+  .check{background:var(--card); border:1.5px solid var(--ink); border-radius:16px; overflow:hidden; box-shadow:4px 4px 0 var(--line)}
+  .check .top{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 15px; border-bottom:1.5px solid var(--ink); font-family:var(--mono); font-size:11.5px; letter-spacing:.04em}
+  .check .top b{color:var(--accent)}
+  .check .top .tools{display:flex; gap:6px}
+  .toggleall{font-family:var(--mono); font-size:10.5px; background:none; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:4px 10px; cursor:pointer}
+  .toggleall:hover{color:var(--accent); border-color:var(--accent)}
+  .ci{display:flex; gap:12px; align-items:flex-start; padding:11px 15px; border-bottom:1px dashed var(--line); cursor:pointer}
+  .ci:last-child{border-bottom:0}
+  .ci input{appearance:none; -webkit-appearance:none; width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; border:1.8px solid var(--ink); border-radius:6px; background:transparent; position:relative; cursor:pointer}
+  .ci input:checked{background:var(--accent); border-color:var(--accent)}
+  .ci input:checked::after{content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--accent-ink); font-size:14px; font-weight:800}
+  .ci .txt{font-size:14.5px; line-height:1.55}
+  .ci .txt b{display:block; font-size:14.5px}
+  .ci .txt span{color:var(--muted); font-size:12.5px}
+  .ci input:checked ~ .txt b{text-decoration:line-through; color:var(--muted)}
+
+  /* ── quotes ── */
+  .quotes{display:grid; gap:10px; grid-template-columns:1fr}
+  @media (min-width:660px){ .quotes{grid-template-columns:1fr 1fr} }
+  .quotes blockquote{margin:0; background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:0 12px 12px 0; padding:11px 13px}
+  .quotes blockquote .en{font-size:13.5px}
+  .quotes blockquote .ko{font-size:13.5px; line-height:1.6}
+
+  footer{margin-top:54px; padding-top:20px; border-top:2px solid var(--ink); font-size:13px; color:var(--muted); line-height:1.7}
+  footer .src{display:grid; gap:5px; margin:12px 0 14px}
+  footer a{font-size:13px; word-break:break-all}
+  footer .fnote{margin:0 0 10px}
+
+  @media print{
+    body{background:#fff} body::before,nav.chips,#bar,.copybtn,.check .tools{display:none}
+    .wrap{max-width:none; padding:0}
+    .line,.k,.who,.check{box-shadow:none}
+    .line{break-inside:avoid}
+    details{open:true}
+    a{color:inherit; text-decoration:none}
+  }
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+</svg>
+
+<div id="bar"></div>
 <div class="wrap">
-<header>
-  <p class="eyebrow">AI 코딩 · 영상 요약</p>
-  <h1>일곱 줄로 AI에게 일 시키는 법</h1>
-  <p class="meta">「용어를 몰라도 AI에게 정확히 일 시키는 법」 AgentOS · 2026-12-15 · 24분 47초</p>
-  <p class="lead">AI에게 일을 못 시키는 건 말솜씨 때문이 아니었다. AI가 매번 읽을 것도, 내가 직접 만질 것도 남겨 두지 않았기 때문이다. 영상은 게임을 만들던 스트리머가 엔지니어들과 통화한 뒤 메모장에 남긴 일곱 줄로 그걸 보여준다.</p>
-</header>
 
-<div class="stats">
-  <div class="stat"><div class="num">7</div><div class="lbl">메모장 줄</div></div>
-  <div class="stat"><div class="num">24:47</div><div class="lbl">영상 길이</div></div>
-  <div class="stat"><div class="num">2</div><div class="lbl">통화한 엔지니어</div></div>
-  <div class="stat"><div class="num">1</div><div class="lbl">맨 아래 물음표 줄</div></div>
+  <nav class="chips" aria-label="목차">
+    <a href="#tldr">3분 요약</a>
+    <a href="#cast">등장인물</a>
+    <a href="#turn">전과 후</a>
+    <a href="#pad">메모장</a>
+    <a href="#lines">일곱 줄 해부</a>
+    <a href="#timeline">타임라인</a>
+    <a href="#ending">통화 직후</a>
+    <a href="#glossary">용어 사전</a>
+    <a href="#todo">실전 체크리스트</a>
+    <a href="#quotes">원문 인용</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="stamp">PROMPT<small>GODHOOD · 2026.12.15</small></div>
+    <div class="eyebrow">AgentOS · 유튜브 심층 정리 · 24:47</div>
+    <h1>AI에게 일 시키는 법,<br><em>메모장 일곱 줄</em></h1>
+    <p class="gist">오버워치 프로 선수 출신 스트리머 <b>xQc</b>가 오픈AI의 <b>Thariq Shihipar</b>, Grok Bot 팀의 <b>Lauren Tan</b>과 한 시간 넘게 통화한 뒤 메모장에 적은 일곱 줄. 이 영상은 그 일곱 줄과, 한 줄 띄운 맨 아래 <b>“IS IT FUN ??????????????????????”</b>를 따라가요. 핵심은 좋은 프롬프트 문장 하나가 아니라, <b>AI가 일할 환경</b>을 만들어 주는 것이었어요.</p>
+    <div class="meta">
+      <span>게시 2026.12.15</span><span>길이 24:47</span><span>AgentOS 구독 3.04만</span><span>조회 18,531 · 좋아요 300 · 댓글 23</span><span>한국어 자동 자막 + 화면 프레임</span>
+    </div>
+    <p class="howto">타임코드는 AgentOS 편집본(24:47) 기준이에요. 원래 통화는 한 시간이 넘었고, 영상은 원본 순서대로 약 21분을 골라 자막을 붙인 편집본이에요. <b>‘정리’</b>라고 표시한 문단은 영상에 직접 나온 말이 아니라 정리자의 해석·확장이에요.</p>
+  </header>
+
+  <div class="rule"></div>
+
+  <!-- ════════ 3분 요약 ════════ -->
+  <section id="tldr">
+    <h2>3분 요약</h2>
+    <p class="lead">24분을 다 보지 않아도 되는 다섯 가지. 이게 영상의 뼈대예요.</p>
+    <div class="keys">
+      <div class="k big">
+        <div class="n">01 · 한 문장</div>
+        <h3>프롬프트 문장이 아니라, '일할 환경'을 짠다</h3>
+        <p>메모장 일곱 줄은 모두 “AI에게 무엇을 말할까”가 아니라 “AI가 <b>매번 읽을 것</b>(WORKSPACE·REFFENCE·STORY BOARD), 내가 <b>직접 만질 것</b>(ADMIN PANNEL), <b>다시 쓸 규칙</b>(SPELLS)”을 남기는 일이에요. 그래서 게임이 아닌 일에도 그대로 옮겨집니다.</p>
+      </div>
+      <div class="k">
+        <div class="n">02 · 출발점</div>
+        <h3>xQc의 원래 방식은 ‘레이지 프롬프트’</h3>
+        <p>원하는 걸 생각나는 대로 길게 쏟아내고, 깃이 뭔지도 모른 채 “그냥 해”라고 시켰어요(1:30). 통화 참가자들은 이걸 레이지 프롬프트(lazy prompt)라 불렀고, 타릭은 rage prompting이라 했죠. 타릭은 “길게 쏟아내는 것도 사실은 <b>엔트로피</b>를 준다”고 말해요.</p>
+      </div>
+      <div class="k">
+        <div class="n">03 · 두 조언자</div>
+        <h3>타릭은 구조를, 로렌은 재미를</h3>
+        <p>타릭(OpenAI)은 바이블·레퍼런스·스킬 저장·병렬화를, 로렌(Grok Bot)은 참고 이미지·F5 조절판·시험판 5개·“재미있는 부분부터”를 말했어요. 마지막 한마디도 로렌의 “Is it fun?”이었죠.</p>
+      </div>
+      <div class="k">
+        <div class="n">04 · 반전</div>
+        <h3>“나, 게임 만드는 걸 잊고 있었네”</h3>
+        <p>비주얼부터 다듬던 xQc는 “그래픽은 나중에 고칠 수 있지만 재미는 찾는 데 가장 오래 걸린다”는 말에 “게임은 게임이니까 좋아야 한다”고 깨달아요(18:49). “I forgot I'm making a game.”</p>
+      </div>
+      <div class="k">
+        <div class="n">05 · 실천</div>
+        <h3>통화 직후, 들은 것이 그대로 다음 지시가 되다</h3>
+        <p>레이싱 게임을 몰며 실시간으로 피드백하고 영상도 녹화(22:00~22:23), 게임 안에 조절판을 달고(23:19), 셀 셰이딩·포토리얼·사이버펑크·클레이 4종 스타일 시험판을 한꺼번에 시켰어요(23:54~24:10).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 등장인물 ════════ -->
+  <section id="cast">
+    <h2>등장인물 &amp; 통화 전의 xQc</h2>
+    <p class="lead">한 명은 AI로 게임을 만들던 스트리머, 두 명은 그 자리에서 조언을 준 엔지니어예요.</p>
+
+    <div class="cast">
+      <div class="who qc">
+        <div class="top"><div class="mono">xQ</div><div><div class="nm">xQc</div><div class="role">스트리머 · AI로 게임 만드는 중</div></div></div>
+        <ul>
+          <li>오버워치 프로 선수 출신, 북미에서 손꼽히는 방송인 (0:02).</li>
+          <li>오픈AI 코딩 에이전트 ‘코덱스’로 공포 게임을 만들다가, 자신의 작업 환경을 ‘아스트라’라고 부르며 통화에 불러요 (1:50, 2:20).</li>
+          <li>통화 뒤 “프롬프트의 신(prompt godhood)”을 선언하고 “남들보다 새 주문(spells)을 먼저 찾겠다”고 해요 (20:37~20:58).</li>
+          <li>“깃? 뭔지 모르겠지만 그냥 해”(1:30) → “나 게임 만드는 걸 잊고 있었네”(18:49). 이 변화가 영상의 축이에요.</li>
+        </ul>
+      </div>
+
+      <div class="who">
+        <div class="top"><div class="mono">TS</div><div><div class="nm">타릭 시히파르</div><div class="role">Thariq Shihipar · OpenAI</div></div></div>
+        <ul>
+          <li>영상 자막 표기 ‘타릭 시히파르’. xQc는 방송에서 “Tarik from OpenAI”라고 소개해요 (20:20).</li>
+          <li>공개 프로필: OpenAI Member of Technical Staff(2026.11 합류), 전 Anthropic Claude Code 팀. X @trq212 <span class="ts">(영상 밖 확인)</span></li>
+          <li><span class="tag">관점</span> 엔트로피(길게 쏟아내는 지시도 새 정보), 게임 플레이 녹화 레퍼런스, ‘바이블’ 워크스페이스, “단어를 배워라”, “고칠 때마다 스킬로 저장”, “your own spells”, 병렬화.</li>
+        </ul>
+      </div>
+
+      <div class="who">
+        <div class="top"><div class="mono">LT</div><div><div class="nm">로렌 탄</div><div class="role">Lauren Tan · Grok Bot 팀</div></div></div>
+        <ul>
+          <li>영상 설명에는 “Grok Bot 팀의 로렌 탄”으로 적혀 있어요. 방송에서 “Lauren from Grok”(20:29).</li>
+          <li>공개 프로필: SpaceXSI/xAI Principal Engineer, Grok Bot·Cursor 개발. 전 Meta React Compiler 팀·Netflix. 에이전트 스킬 플러그인 pstack 작성자. X @poteto <span class="ts">(영상 밖 확인)</span></li>
+          <li><span class="tag">관점</span> 참고 이미지 더 주기, 모르는 용어는 AI에게 묻기, F5 조절판, 스토리보드/대시보드, 시험판 5개, “재미있는 부분 먼저”, “Is it fun?”, “learn more words”.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>이름·소속 확인:</b> 한국어 자동 자막과 영상 설명은 음차로 ‘타릭 시히파르’, ‘로렌 탄’, ‘Grok Bot 팀’이라고 적혀 있어요. 영상이 영문 철자를 화면에 띄우지는 않아서 공개 프로필로 확인했어요(2026-12-16): <b>Thariq Shihipar</b> — OpenAI Member of Technical Staff, 전 Anthropic Claude Code 팀 (<a href="https://www.linkedin.com/in/thariqshihipar" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://officechai.com/ai/anthropics-thariq-shihipar-who-was-the-face-of-claude-code-on-x-has-reportedly-joined-openai/" target="_blank" rel="noopener">OfficeChai</a>) · <b>Lauren Tan</b>(@poteto) — Grok Bot·Cursor 엔지니어, SpaceXSI/xAI (<a href="https://whobuilt.net/person/lauren-tan" target="_blank" rel="noopener">WhoBuilt</a>, <a href="https://cosign.co/poteto" target="_blank" rel="noopener">Cosign</a>, <a href="https://www.linkedin.com/in/laurenelizabethtan" target="_blank" rel="noopener">LinkedIn</a>). 자동 자막이 고유명사를 음차한 점은 감안해서 읽어 주세요.
+    </div>
+
+    <h3 class="sub">통화 전: 무엇이 문제였나</h3>
+    <p class="lead">영상이 xQc의 “before”로 그리는 장면들. 대부분 영상 클립·본인 말에서 나온 거예요.</p>
+    <ul class="probs">
+      <li><b>길고 즉흥적인 지시</b><span class="ts">3:42 · 레이지 프롬프트</span><br>원하는 걸 생각나는 대로 길게 쏟아내며 시켜요. 통화 참가자들은 이걸 ‘레이지 프롬프트(lazy prompt)’라 불러요. 타릭은 “rage prompting”이라고 말해요.</li>
+      <li><b>이름을 모른 채 시킴</b><span class="ts">1:30 · “Do the git thing.”</span><br>“I don't know what it is, but just do that.” 영상 프롤로그는 이 장면을 “모두가 최신 버전을 받고 다시 일하자”는 게임 클립의 체크포인트와 겹쳐 깃(Git)을 설명해요.</li>
+      <li><b>새 대화마다 맥락이 초기화됨</b><span class="ts">7:49~8:57 · WORKSPACE</span><br>영상은 “새 대화마다 바이블을 읽게 하라”는 조언으로 이 문제를 다뤄요. ‘컨텍스트’란 단어가 직접 나오진 않지만, 매번 처음부터 다시 설명해야 하는 상황이 배경이에요. <b>(정리)</b></li>
+      <li><b>참고 자료를 안 줘서 AI가 혼자 추측</b><span class="ts">11:31 · xQc 본인 고백</span><br>“내 최대 약점은 레퍼런스야. AI가 황야로 나가서 혼자 너무 많은 점을 잇게 둔 것 같아.” 통화 첫 조언도 “레퍼런스를 더 줘”였어요.</li>
+      <li><b>바로 완성본을 원함</b><span class="ts">12:34 · PROTOTYPING</span><br>“완성본을 먼저 만들 필요 없어요. 그건 아주 느려요.” 거친 시험판이 방향을 빨리 보여줘요.</li>
+      <li><b>그래픽·분위기부터</b><span class="ts">17:27 · IS IT FUN</span><br>“스토리 게임이니까 비주얼이 먼저”라며 방 하나라도 마음에 드는 분위기부터 만들려 했어요. 정작 “재미있는 부분”은 생각해 본 적이 없다고 답해요.</li>
+      <li><b>같은 실수를 매번 다시 고침</b><span class="ts">15:34 · SPELLS</span><br>“내가 고칠 때마다 스킬로 저장해”라고 해 두면 같은 걸 두 번 고칠 일이 줄어든다는 타릭의 조언이 나와요.</li>
+      <li><b>기준은 ‘멋있어 보이나’</b><span class="ts">19:54 · “Is it fun?”</span><br>로렌의 마지막 한마디로 기준이 “이게 재미있나?”로 바뀌어요. 게임이 아니면 “이게 정말 쓸모 있나?”로 바꿔 물으면 돼요.</li>
+    </ul>
+  </section>
+
+  <!-- ════════ 전과 후 ════════ -->
+  <section id="turn">
+    <h2>통화 전 → 통화 후</h2>
+    <p class="lead">같은 사람이 같은 게임을 만들면서 무엇을 다르게 했는지. 괄호 안은 편집본 타임코드예요.</p>
+    <div class="cmpwrap">
+      <table class="cmp">
+        <thead><tr><th>항목</th><th>통화 전</th><th>통화 후</th></tr></thead>
+        <tbody>
+          <tr><td>지시</td><td class="pre">“깃? 뭔지 모르겠지만 그냥 해”<span class="t">1:30</span></td><td class="post">“내가 모르는 용어를 네가 알려 줘”, “그림 기법마다 이름 붙인 판을 만들어 줘”<span class="t">2:39~3:18</span></td></tr>
+          <tr><td>참고 자료</td><td class="pre">안 줌. AI가 혼자 점을 잇게 둠<span class="t">11:31</span></td><td class="post">참고 이미지 여러 장 + 게임을 직접 플레이한 영상까지 녹화해서 전달<span class="t">2:20, 7:21, 22:23</span></td></tr>
+          <tr><td>맥락·기억</td><td class="pre">새 대화를 열면 처음부터 다시 설명<span class="t">7:49~8:57</span></td><td class="post">바이블(WORKSPACE)을 새 세션마다 먼저 읽게 함</td></tr>
+          <tr><td>방향 탐색</td><td class="pre">직접 하나를 골라 공들임</td><td class="post">거친 시험판 5개, 스타일 4종을 한꺼번에 시켜 놓고 고름<span class="t">12:26, 23:54</span></td></tr>
+          <tr><td>수정</td><td class="pre">값 하나 바꾸려면 다시 시킴</td><td class="post">게임 안의 조절판(디버그 메뉴)을 직접 만져서 바꿈<span class="t">5:43~6:58, 23:19</span></td></tr>
+          <tr><td>반복 오류</td><td class="pre">같은 실수를 매번 다시 고침</td><td class="post">“내가 고칠 때마다 스킬로 저장해” → 다음 대화에서 재사용<span class="t">15:34~16:14</span></td></tr>
+          <tr><td>우선순위</td><td class="pre">비주얼·분위기 먼저</td><td class="post">재미있는 부분(게임 루프)을 먼저 만들어 확인<span class="t">16:37~17:43, 18:49</span></td></tr>
+          <tr><td>판단 기준</td><td class="pre">“멋있어 보이나”</td><td class="post">“Is it fun?” — 항상 스스로에게 묻기<span class="t">19:54</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ════════ 메모장 ════════ -->
+  <section id="pad">
+    <h2>메모장에 남은 일곱 줄</h2>
+    <p class="lead">영상 21:17 화면의 메모장(Vic.txt 옆 WORKSPACE 탭)을 그대로 옮겼어요. 줄을 누르면 해당 해설로 이동해요. 철자(ADMIN PANNEL·REFFENCE)도 화면에 적힌 그대로예요.</p>
+
+    <div class="padwrap" aria-label="xQc의 메모장 재현">
+      <div class="padbar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="tab">Vic.txt</span>
+        <span class="tab on">WORKSPACE</span>
+        <span class="sp"></span>
+        <span>– □ ×</span>
+      </div>
+      <div class="padbody">
+        <a href="#l1"><span>WORKSPACE</span><span class="ix">01</span></a>
+        <a href="#l2"><span>ADMIN PANNEL</span><span class="ix">02</span></a>
+        <a href="#l3"><span>BUILD THE FRAMEWORK</span><span class="ix">03</span></a>
+        <a href="#l4"><span>REFFENCE</span><span class="ix">04</span></a>
+        <a href="#l5"><span>STORY BOARD</span><span class="ix">05</span></a>
+        <a href="#l6"><span>PROTOTYPING</span><span class="ix">06</span></a>
+        <a href="#l7"><span>SPELLS</span><span class="ix">07</span></a>
+        <div class="gap"></div>
+        <a href="#lf" class="last"><span>IS IT FUN <span class="q">??????????????????????</span></span><span class="ix">★</span></a>
+        <div><span class="caret"></span></div>
+      </div>
+    </div>
+    <p class="padmeta">메모장은 통화를 들으며 실시간으로 채워졌어요. 9:09 화면 프레임엔 <b>WORKSPACE · ADMIN PANNEL</b> 두 줄, 12:05 프레임엔 <b>WORKSPACE · ADMIN PANNEL · BUILD THE FRAMEWORK · REFFENCE</b> 네 줄, 21:17 프레임엔 일곱 줄과 한 줄 띄운 <b>IS IT FUN ????…</b>가 있어요. 나머지 줄(STORY BOARD·PROTOTYPING·SPELLS)은 12:05~21:17 사이에 채워진 거예요. 마지막 줄은 로렌의 말(19:54)을 듣고 한 줄 띄워 물음표를 잔뜩 붙여 적었어요(21:17).</p>
+
+    <h3 class="sub">한눈에 보는 지도</h3>
+    <div class="map">
+      <a href="#l1"><span class="mn">01</span><b>WORKSPACE</b><span>새 대화마다 읽히는 바이블</span></a>
+      <a href="#l2"><span class="mn">02</span><b>ADMIN PANNEL</b><span>F5로 여는, 직접 만지는 조절판</span></a>
+      <a href="#l3"><span class="mn">03</span><b>BUILD THE FRAMEWORK</b><span>뼈대를 먼저, 살은 나중에</span></a>
+      <a href="#l4"><span class="mn">04</span><b>REFFENCE</b><span>참고 이미지·영상·용어</span></a>
+      <a href="#l5"><span class="mn">05</span><b>STORY BOARD</b><span>눈으로 비교하고 고르는 판</span></a>
+      <a href="#l6"><span class="mn">06</span><b>PROTOTYPING</b><span>거친 시험판 5개, 다듬지 말고</span></a>
+      <a href="#l7"><span class="mn">07</span><b>SPELLS</b><span>고칠 때마다 스킬로 저장</span></a>
+      <a href="#lf" class="fun"><span class="mn">★</span><b>IS IT FUN ?????</b><span>매 단계에서 스스로에게 묻는 질문</span></a>
+    </div>
+  </section>
+
+  <!-- ════════ 일곱 줄 해부 ════════ -->
+  <section id="lines">
+    <h2>일곱 줄, 완전 해부</h2>
+    <p class="lead">각 줄마다 ① 영상 속 실제 이야기와 타임코드, ② 왜 기존 방식은 실패하는지, ③ 내 일에 바로 쓰는 법과 복붙용 프롬프트, ④ 흐름도(SVG)를 담았어요. 철자는 화면 그대로 <b>ADMIN PANNEL</b>(PANNEL)과 <b>REFFENCE</b>(REFFENCE)를 유지했어요.</p>
+
+    <!-- ── 01 WORKSPACE ── -->
+    <article class="line" id="l1">
+      <div class="hd">
+        <span class="no">01</span>
+        <span class="en">WORKSPACE</span>
+        <span class="ko">새 대화마다 읽히는 ‘바이블’</span>
+        <span class="by">타릭 · 7:49~9:05</span>
+      </div>
+      <div class="in">
+        <svg class="dg" viewBox="0 0 420 150" role="img" aria-label="WORKSPACE 바이블을 새 대화 세 개가 각각 읽는 흐름도">
+          <rect x="8" y="16" width="156" height="116" rx="10" class="box"/>
+          <text x="86" y="37" text-anchor="middle" class="lbl">WORKSPACE</text>
+          <text x="86" y="58" text-anchor="middle" class="sm">목표 · 톤 · 규칙</text>
+          <text x="86" y="75" text-anchor="middle" class="sm">참고 이미지 3~5장</text>
+          <text x="86" y="92" text-anchor="middle" class="sm">좋았던 것 · 버린 안</text>
+          <text x="86" y="109" text-anchor="middle" class="sm">용어 · 스킬 목록</text>
+          <text x="86" y="126" text-anchor="middle" class="sm">bible.md</text>
+          <rect x="276" y="10" width="136" height="30" rx="8" class="box"/>
+          <text x="344" y="29" text-anchor="middle">새 대화 1</text>
+          <rect x="276" y="59" width="136" height="30" rx="8" class="box"/>
+          <text x="344" y="78" text-anchor="middle">새 대화 2</text>
+          <rect x="276" y="108" width="136" height="30" rx="8" class="box"/>
+          <text x="344" y="127" text-anchor="middle">새 대화 3</text>
+          <path d="M166 74 C215 74 222 25 272 25" class="ar"/>
+          <path d="M166 74 L272 74" class="ar"/>
+          <path d="M166 74 C215 74 222 123 272 123" class="ar"/>
+          <text x="344" y="149" text-anchor="middle" class="sm">매 세션이 ‘먼저’ 읽고 시작</text>
+        </svg>
+        <p class="dgcap"><b>흐름:</b> 작업 공간(바이블) 하나를 만들어 두고, 새 대화를 열 때마다 그걸 먼저 읽게 해요. 대화가 바뀌어도 기준은 그대로 이어져요.</p>
+
+        <h4>영상 속 이야기</h4>
+        <p>xQc가 “아스트라가 잘하는데 내가 안 쓰고 있는 게 뭐냐”고 묻자(7:14), 타릭이 두 가지를 꺼내요. 첫째는 <b>녹화 영상</b>: “자기가 게임 하는 걸 녹화해서 ‘이건 좋고 이건 싫어’라고 짚어 보여 주면, 말로 부르지 않아도 그 영상 전체를 읽고 고쳐요”(7:21~7:43). 둘째가 <b>워크스페이스</b>예요.</p>
+        <blockquote><span class="en">“You can imagine for your game you have art styles, you have a script, you have references, things like that. You could use something like Notion, or we have spaces in Codex, but I think it's kind of fun to make your own, right? And so this would be like the bible for your game. It's like, ‘It's a horror game. These are all the references. These are the mechanic ideas. Here are these little prototypes.’”</span>게임의 아트 스타일, 대본, 레퍼런스, 메커니즘 아이디어, 작은 프로토타입들 — 이걸 한곳에 모아 둔 <b>게임의 바이블</b>을 만들라는 조언. Notion이나 코덱스의 스페이스를 써도 되지만 직접 만드는 게 재미있다고 해요.<span class="who">타릭 · 7:49~8:25</span></blockquote>
+        <blockquote><span class="en">“Once you have that, every time you make a new session, each session can read the bible and understand it, and you can collaborate with it as well. So you're not just building the game, but you're building the workspace that you can build with the agents and collaborate with them in a way that's fun for you.”</span>새 세션을 열 때마다 그 바이블을 읽고 이해하게 된다. 게임만 만드는 게 아니라, 에이전트와 함께 짓는 작업 공간을 만드는 것.<span class="who">타릭 · 8:25~8:41</span></blockquote>
+        <p>xQc는 “무슨 뜻인지 알 것 같다. 핵심 뼈대 같은 거지”라고 받아요(8:49). 영상 내레이션은 이 조언을 “그림·대본·참고 자료·아이디어를 한데 모은 작업 공간을 만들어 두면, 새 대화를 열 때마다 AI가 그 바이블부터 읽으니 처음부터 설명할 필요가 줄어든다”고 정리해요(8:57~9:05).</p>
+
+        <h4>왜 기존 방식은 실패하나</h4>
+        <div class="why"><b>WHY IT FAILS</b>대화를 새로 열면 AI는 앞 대화를 기억하지 못해요. 그러면 두 가지 중 하나가 돼요 — 내가 매번 처음부터 설명하거나, AI가 빈칸을 상상으로 메우거나. xQc가 말한 “AI가 황야로 나가서 혼자 너무 많은 점을 잇게 둔다”(11:31)가 바로 그 상태예요. 작업 공간은 <b>모델 밖에 두는 기억</b>이라, 대화가 바뀌어도 같은 기준으로 시작하게 해요. <b>(정리)</b></div>
+
+        <h4>내 일에 이렇게</h4>
+        <p>게임이 아니어도 똑같아요. 글·기획서·HTML·보고서·사은품 기획 뭐든, 한 폴더에 <b>목적 한 장, 톤/규칙, 참고 링크나 이미지 3~5개, 좋았던 것과 버린 안, 용어 목록, 이전 시안</b>을 모아 두고 대화 첫 줄에 “이 문서부터 읽어”라고 붙여요. 사람에게 일을 맡길 때의 인수인계 문서라고 생각하면 돼요.</p>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · WORKSPACE</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">이 대화를 시작하기 전에 workspace.md 파일부터 읽어줘.
+거기에는 이 프로젝트의 목표, 톤, 참고 자료, 내가 좋아한 것과 싫어한 것, 지금까지 만든 시안, 자주 쓰는 용어가 들어 있어.
+읽은 다음, 오늘 작업은 그 기준을 이어서 진행하고 모르는 건 파일 안에서 찾아봐.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 02 ADMIN PANNEL ── -->
+    <article class="line" id="l2">
+      <div class="hd">
+        <span class="no">02</span>
+        <span class="en">ADMIN PANNEL</span>
+        <span class="ko">F5로 여는, 직접 만지는 조절판</span>
+        <span class="by">로렌 탄 · 5:43~7:07</span>
+      </div>
+      <div class="in">
+        <svg class="dg" viewBox="0 0 420 150" role="img" aria-label="F5 키로 열리는 조절판의 슬라이더 다이어그램">
+          <rect x="8" y="12" width="258" height="126" rx="10" class="box"/>
+          <text x="22" y="31" class="sm">PANNEL · tweak live</text>
+          <text x="22" y="51" class="sm">gravity</text>
+          <line x1="70" y1="47" x2="248" y2="47" class="ln"/>
+          <circle cx="132" cy="47" r="6" class="dot"/>
+          <text x="22" y="84" class="sm">speed</text>
+          <line x1="70" y1="80" x2="248" y2="80" class="ln"/>
+          <circle cx="186" cy="80" r="6" class="dot"/>
+          <text x="22" y="117" class="sm">bounce</text>
+          <line x1="70" y1="113" x2="248" y2="113" class="ln"/>
+          <circle cx="100" cy="113" r="6" class="dot"/>
+          <rect x="294" y="26" width="56" height="42" rx="8" class="box"/>
+          <text x="322" y="54" text-anchor="middle" class="lbl">F5</text>
+          <text x="322" y="86" text-anchor="middle" class="sm">누르면 조절판</text>
+          <text x="322" y="102" text-anchor="middle" class="sm">다시 시키지 않고</text>
+          <text x="322" y="118" text-anchor="middle" class="sm">값을 직접 바꿈</text>
+          <path d="M22 146 C60 138 230 138 270 146" class="ar"/>
+        </svg>
+        <p class="dgcap"><b>흐름:</b> 결과물 안에 손잡이를 달아요. 밀고 돌리면 화면이 바로 바뀌고, 맘에 들 때까지 다시 프롬프트하지 않아요.</p>
+
+        <h4>영상 속 이야기</h4>
+        <p>“프롬프트의 신(prompt lord)이 되려면 기본기로 뭐가 필요하냐”는 xQc의 질문에(5:02~5:10) 로렌은 “궁금한 게 있으면 에이전트에게 물어보라. 뭘 모르는지도 잘 알려 준다”고 답해요(5:17~5:25). 이어서 게임을 만들며 <b>중력을 바꾸고 싶다면</b> 조절판을 달라고 하는 팁이 나와요.</p>
+        <blockquote><span class="en">“I ask it to build a debug menu for you as well, so you can tweak constants in the game while you're playing it. So if you want to edit the gravity, for example — because you want to get that fast iteration loop. If you can actually iterate inside the game, you get more chances to find the fun part.”</span>게임을 하면서 상수(예: 중력)를 바꿀 수 있는 디버그 메뉴를 달라는 것. 게임 안에서 바로 고칠 수 있어야 ‘빠른 반복’이 돌고, 재미있는 부분을 찾을 기회가 늘어요.<span class="who">5:43~6:08</span></blockquote>
+        <p>xQc는 “손잡이를 위아래로 돌리는 <b>DJ 판</b> 같은 걸 생각했는데, 그건 게임 안에 있어야 하냐, 모델 쪽에 있어야 하냐”고 물어요(6:17). 로렌의 대답은 <b>게임 안</b>이에요.</p>
+        <blockquote><span class="en">“Tell it to build it inside of the game. Like press F5 or whatever and open — ‘whenever I press F5, open the debug menu where I can change the constants in the game.’”</span>게임 안에 만들어 달라고 해. F5처럼 키 하나를 누르면 게임 안의 상수를 바꾸는 디버그 메뉴가 열리게.<span class="who">6:33~6:41</span></blockquote>
+        <p>내레이션은 “게임이 아닌 일이어도 결과물 안에 내가 직접 만져 볼 손잡이를 같이 만들어 달라고 할 수 있다”고 정리해요(7:07).</p>
+
+        <h4>왜 기존 방식은 실패하나</h4>
+        <div class="why"><b>WHY IT FAILS</b>조절 손잡이가 없으면 숫자 하나를 바꾸는 데도 “다시 물어보고, 기다리고, 확인하는” 왕복이 생겨요. 타릭이 말한 “최대한 빨리 뭔가를 만들어 봐야 하고, 해 보고, 피드백을 받아 계속 해야 한다”(4:28~4:44)는 반복이 느려지죠. 반대로 내 손에 손잡이가 있으면 <b>재미를 찾는 시도 횟수</b>가 확 늘어요. <b>(정리)</b></div>
+
+        <h4>내 일에 이렇게</h4>
+        <p>결과물이 HTML 페이지면 글자 크기·강조색·보여 줄 섹션·카드 개수를 슬라이더와 토글로, 엑셀/시트면 이자율·기간·수량 같은 입력 칸으로, 기획안이면 “후보 5개 중 몇 개를 보여 줄지 / 톤을 바꾸면 어떻게 바뀌는지”를 바로 바꿔 보게 해요. “F5”는 예시일 뿐, 버튼·톱니·단축키 아무거나 좋아요.</p>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · ADMIN PANNEL</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">이 결과물 안에 설정 패널(디버그 메뉴)을 붙여줘.
+F5를 누르면 열리고, 핵심 수치를 슬라이더·토글·드롭다운으로 바꾸면 새로고침 없이 바로 결과가 바뀌게 해줘.
+바꿔 볼 항목: [여기에 예: 글자 크기 / 강조색 / 카드 개수 / 애니메이션 속도 / 중력]</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 03 BUILD THE FRAMEWORK ── -->
+    <article class="line" id="l3">
+      <div class="hd">
+        <span class="no">03</span>
+        <span class="en">BUILD THE FRAMEWORK</span>
+        <span class="ko">뼈대·구조 먼저, 살은 나중에</span>
+        <span class="by">xQc 자기 말 · 9:09</span>
+      </div>
+      <div class="in">
+        <svg class="dg" viewBox="0 0 420 150" role="img" aria-label="기초 블록 위에 승인 후 세부 블록을 올리는 구조도">
+          <line x1="16" y1="132" x2="404" y2="132" class="ln"/>
+          <rect x="34" y="101" width="100" height="28" rx="6" class="box"/>
+          <text x="84" y="120" text-anchor="middle">구조</text>
+          <rect x="144" y="101" width="100" height="28" rx="6" class="box"/>
+          <text x="194" y="120" text-anchor="middle">규칙</text>
+          <rect x="254" y="101" width="100" height="28" rx="6" class="box"/>
+          <text x="304" y="120" text-anchor="middle">데이터</text>
+          <rect x="34" y="62" width="100" height="28" rx="6" class="soft"/>
+          <text x="84" y="81" text-anchor="middle" class="sm">화면 · 섹션</text>
+          <rect x="144" y="62" width="100" height="28" rx="6" class="soft"/>
+          <text x="194" y="81" text-anchor="middle" class="sm">기능</text>
+          <rect x="254" y="62" width="100" height="28" rx="6" class="soft"/>
+          <text x="304" y="81" text-anchor="middle" class="sm">세부 내용</text>
+          <rect x="144" y="24" width="100" height="28" rx="6" class="soft"/>
+          <text x="194" y="43" text-anchor="middle" class="sm">다듬기</text>
+          <path d="M194 98 L194 68" class="ar"/>
+          <path d="M194 59 L194 32" class="ar"/>
+          <text x="374" y="120" text-anchor="middle" class="sm">먼저</text>
+          <text x="374" y="81" text-anchor="middle" class="sm">승인 후</text>
+        </svg>
+        <p class="dgcap"><b>흐름:</b> 실선(구조·규칙·데이터)을 먼저 세우고 승인을 받은 뒤, 점선(화면·기능·다듬기)을 하나씩 올려요. 뼈대가 흔들리지 않으니 뒤의 수정이 쌓여요.</p>
+
+        <h4>영상 속 이야기</h4>
+        <p>이 줄은 영상에서 <b>길게 설명되지 않아요</b>. 9:09 내레이션이 “xQc는 첫 줄 아래에 앞서 들은 조절판 조언을 끼워 넣었고, 셋째 줄엔 ‘이걸 튼다’는 자기 말로 적었어요(→ 3줄 BUILD THE FRAMEWORK)”라고만 지나가요. 다만 통화 앞뒤의 말들이 이 줄의 뜻을 받쳐요.</p>
+        <ul>
+          <li>xQc는 레퍼런스 이야기를 하다가 “처음 기초 블록(initial foundational blocks)이 더 단단해야 해요. 로블록스에서 잘 됐던 이유가 그거예요 — 게임이 워낙 단순해서 <b>뼈대(bones)가 항상 같거든요</b>. 그래서 뭘 원하든 단순하고, 그쪽으로 가고 딴 데로 못 벗어나요”라고 말해요 <span class="ts">11:31~11:46</span>.</li>
+          <li>“완성본을 먼저 만들 필요 없어요. 그건 아주 느려요. 시험판이 더 빠르게 데려다줘요 — 거칠지만 빠르고, 더 빨리 반복할 수 있어요.” <span class="ts">로렌 · 12:26~12:44</span></li>
+          <li>“가능한 한 빨리 뭔가를 만들게 하고, 해 보고, 피드백을 받고, 계속 그걸 해요. 그게 진짜 비결이에요.” <span class="ts">타릭 · 4:28~4:44</span></li>
+          <li>“모든 걸 한꺼번에 스웜하면 오히려 느려질 수 있어요.” <span class="ts">로렌 · 12:59</span></li>
+        </ul>
+        <p><b>정리하면</b> “한 번에 완성품을 다 시키지 말고, 구조·뼈대를 먼저 승인받고 그 위에 하나씩 쌓아라”는 줄이에요. 한 번에 다 시키면 AI가 스무 가지를 동시에 생각하며(타릭의 ‘엔트로피’) 결과가 평균으로 퍼지고, 수정 하나가 다른 걸 무너뜨려요. <b>(해석)</b></p>
+
+        <h4>왜 기존 방식은 실패하나</h4>
+        <div class="why"><b>WHY IT FAILS</b>뼈대 없이 “전체를 다 만들어 줘”라고 하면, AI가 구조와 장식을 한 덩어리로 뽑아요. 그 상태에서 색만 바꿔 달라, 문구만 바꿔 달라 하면 엉뚱한 부분까지 같이 바뀌고, 다시 처음 상태로 돌아가는 일이 생겨요. 뼈대(섹션 목록·파일 구조·데이터 형식·규칙)를 먼저 고정해 두면 이후 요청이 <b>그 뼈대 안에서의 국소 수정</b>이 돼요. <b>(정리)</b></div>
+
+        <h4>내 일에 이렇게</h4>
+        <p>첫 지시에 “뼈대만 먼저, 살은 나중에”를 넣어요. 보고서라면 목차와 각 섹션의 역할, HTML이라면 화면 구성과 데이터 구조, 계획서라면 일정과 항목 구조를 먼저 받고 “이 구조로 가자” 승인한 뒤 하나씩 채워요.</p>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · BUILD THE FRAMEWORK</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">먼저 뼈대만 잡아줘: 화면/파일 구조, 섹션 목록, 데이터 형식, 그리고 각 부분이 뭐 하는지 한 줄 설명.
+내용은 비워 두고, 내가 승인하면 그다음에 하나씩 채우자.
+구조가 확정되기 전에는 세부 내용이나 디자인을 채우지 마.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 04 REFFENCE ── -->
+    <article class="line" id="l4">
+      <div class="hd">
+        <span class="no">04</span>
+        <span class="en">REFFENCE</span>
+        <span class="ko">참고 이미지·영상·용어</span>
+        <span class="by">xQc · 11:31~12:09 / 로렌 탄 · 2:20~3:32</span>
+      </div>
+      <div class="in">
+        <svg class="dg" viewBox="0 0 420 150" role="img" aria-label="참고 이미지 여러 장과 한 줄 설명이 결과를 좁히는 다이어그램">
+          <rect x="10" y="14" width="66" height="46" rx="6" class="box"/>
+          <path d="M20 48 L36 32 L48 42 L58 34 L68 48" class="ln"/><circle cx="26" cy="26" r="3" class="dot"/>
+          <rect x="10" y="68" width="66" height="46" rx="6" class="box"/>
+          <path d="M20 102 L36 86 L48 96 L58 88 L68 102" class="ln"/><circle cx="26" cy="80" r="3" class="dot"/>
+          <rect x="84" y="14" width="66" height="46" rx="6" class="box"/>
+          <path d="M94 48 L110 32 L122 42 L132 34 L142 48" class="ln"/><circle cx="100" cy="26" r="3" class="dot"/>
+          <rect x="84" y="68" width="66" height="46" rx="6" class="soft"/>
+          <text x="117" y="96" text-anchor="middle" class="sm">+ 더</text>
+          <text x="80" y="138" text-anchor="middle" class="sm">REF 3~5장 + “이런 느낌” 한 줄</text>
+          <path d="M160 74 L212 74" class="ar"/>
+          <rect x="216" y="52" width="54" height="42" rx="8" class="box"/>
+          <text x="243" y="78" text-anchor="middle" class="lbl">AI</text>
+          <path d="M274 74 L318 74" class="ar"/>
+          <rect x="322" y="24" width="88" height="98" rx="8" class="box"/>
+          <path d="M334 84 L360 60 L376 76 L392 58 L400 68" class="ln"/>
+          <circle cx="342" cy="44" r="4" class="dot"/>
+          <text x="366" y="112" text-anchor="middle" class="sm">빈칸을 덜</text>
+          <text x="366" y="126" text-anchor="middle" class="sm">추측한 결과</text>
+        </svg>
+        <p class="dgcap"><b>흐름:</b> 참고 자료를 먼저 주면 AI가 빈칸을 상상으로 메울 일이 줄어요. 이름을 모르는 스타일은 “뭐라고 불러?”라고 물어서 단어부터 얻고요.</p>
+
+        <h4>영상 속 이야기</h4>
+        <p>통화 초반, xQc가 “아바타들 같은데 뭔가 잘 안 맞는다”고 하자(2:12) 로렌이 <b>첫 조언</b>을 해요.</p>
+        <blockquote><span class="en">“I think you probably need to give Astra more references, so you can tell it to search for, like, I think you already searched for Resident Evil 7. But if there's any other visuals you like, you can tell it to try to replicate it exactly, and then it will do that. The more images you have.”</span>레퍼런스를 더 줘. 이미 레지던트 이블 7은 찾아본 것 같은데, 마음에 드는 비주얼이 더 있으면 정확히 따라 만들라고 시켜. 이미지가 많을수록 좋아.<span class="who">로렌 탄 · 2:20~2:39</span></blockquote>
+        <blockquote><span class="en">“And another thing you can try is you can tell it, ‘Hey, I don't know the terminology for graphics. Tell me,’ and then it will tell you what they mean, and then you can describe what you want.”</span>“나 그래픽 용어를 몰라. 알려 줘”라고 말해 봐. 그러면 뜻을 알려 주고, 그걸로 네가 원하는 걸 설명할 수 있어.<span class="who">로렌 탄 · 2:39~2:48</span></blockquote>
+        <p>로렌은 “던닝-크루거 효과 같은 거예요. 모르는 게 뭔지 모르니까, 에이전트에게 그렇게 말해 보라”고 덧붙여요(2:55~3:04). xQc는 바로 실행해요: “그래픽 종류의 예를 하나 주고, 그 기법의 이름을 알려 줘. 예를 들어 ‘포토리얼리즘은 이거다’ 하고, <b>그림 기법 이름을 다 붙인 판(board)</b>을 만들어 줘. 내가 너에게 말할 때 쓸 용어를 알게 되게.”(3:07~3:18) 내레이션은 그 자리에서 그림 기법마다 이름을 붙인 표를 시켰다고 정리해요(3:32).</p>
+        <p>통화 중반 xQc는 <b>스스로의 약점</b>을 짚어요.</p>
+        <blockquote><span class="en">“The references are very important. I think that's my biggest weakness, is giving it references. I think I'm making it go out in the wilderness and connect too many dots by itself. I think it needs to be more solid about the initial foundational blocks, right? It's why in Roblox it was so good — because the game is so basic that the bones always the same. So whatever I wanted to do, it's simple. It will just go there and it can't really deviate. References. References. Reference.”</span>레퍼런스가 제일 중요하다. 내 최대 약점은 레퍼런스 주는 거다. AI를 황야로 내보내 혼자 너무 많은 점을 잇게 두는 것 같다. 처음 기초 블록이 더 단단해야 한다. 로블록스에서 잘 됐던 건 게임이 단순해서 뼈대가 항상 같았기 때문이다.<span class="who">xQc · 11:31~12:01</span></blockquote>
+        <p>그리고 그 자리에서 메모장에 <b>REFFENCE</b>라고 적어요(12:04). 참고 자료는 그림뿐 아니라 <b>영상</b>도 돼요 — 타릭이 “자기가 게임 하는 걸 녹화해서 짚어 보여 주면 AI가 영상 전체를 읽고 고친다”고 한 것(7:21~7:43)도 같은 원리예요.</p>
+
+        <h4>왜 기존 방식은 실패하나</h4>
+        <div class="why"><b>WHY IT FAILS</b>레퍼런스가 없으면 AI는 흔한 평균값으로 채워요. 머릿속에 있는 ‘아련한 분위기’를 형용사 몇 개로 옮기는 건 원래 어렵고, 그 사이 빈칸을 AI가 제멋대로 메우죠. 레퍼런스는 <b>탐색 범위를 좁히는 장치</b>예요. 여기에 스타일 이름(용어)까지 알면 “그 단어대로” 재현해 달라고 정확히 시킬 수 있어요. <b>(정리)</b></div>
+
+        <h4>내 일에 이렇게</h4>
+        <p>참고 이미지 3~5장 + “이런 느낌 한 줄”을 먼저 줘요. 어떤 점이 좋은지(색? 여백? 말투?)를 한두 개만 짚어 주면 충분해요. 이름을 모르는 기법은 “이걸 뭐라고 불러? 예시와 함께 이름표를 만들어 줘”라고 물어요. 그리고 통화에서 보인 스타일 보드처럼, 여러 스타일을 번호 매긴 카드로 한눈에 비교하게 해요 — 영상 화면 프레임에는 <b>20 1-bit art, 21 Flat vector, 23 Clay animation, 24 Charcoal sketch</b> 같은 스타일 카드가 나와요.</p>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · REFFENCE ① 참고 자료</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">이게 내가 원하는 느낌이야: [이미지 3~5장 첨부].
+공통점을 색·분위기·구성으로 먼저 말로 정리해줘.
+그리고 이 스타일에 이름이 있으면 알려줘. 내가 모르는 기법 용어가 있으면 예시와 함께 알려줘.
+그다음 이 느낌 그대로 만들어줘.</div>
+        </div>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · REFFENCE ② 모르는 용어 묻기</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">나 그래픽/디자인 용어를 잘 몰라.
+이 프로젝트에 쓸 수 있는 스타일·기법 이름을 번호와 한 줄 설명으로 정리한 “보드”를 만들어줘.
+각 항목에는 이름, 어떤 느낌인지 한 줄, 언제 쓰면 좋은지 한 줄을 붙여줘.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 05 STORY BOARD ── -->
+    <article class="line" id="l5">
+      <div class="hd">
+        <span class="no">05</span>
+        <span class="en">STORY BOARD</span>
+        <span class="ko">눈으로 비교하고 고르는 판</span>
+        <span class="by">타릭 · 9:29~11:18</span>
+      </div>
+      <div class="in">
+        <svg class="dg" viewBox="0 0 420 150" role="img" aria-label="여섯 프레임을 한 판에 놓고 하나를 고르는 스토리보드 다이어그램">
+          <rect x="12" y="14" width="58" height="38" rx="5" class="box"/><text x="22" y="30" class="sm">01</text>
+          <rect x="78" y="14" width="58" height="38" rx="5" class="box"/><text x="88" y="30" class="sm">02</text>
+          <rect x="144" y="14" width="58" height="38" rx="5" class="box"/><text x="154" y="30" class="sm">03</text>
+          <rect x="12" y="60" width="58" height="38" rx="5" class="soft"/><text x="22" y="76" class="sm">04</text>
+          <rect x="78" y="60" width="58" height="38" rx="5" class="soft"/><text x="88" y="76" class="sm">05</text>
+          <rect x="144" y="60" width="58" height="38" rx="5" class="soft"/><text x="154" y="76" class="sm">06</text>
+          <path d="M22 44 L40 38 L50 42 L60 44" class="ln"/>
+          <path d="M84 44 L100 32 L114 42 L128 34" class="ln"/>
+          <path d="M154 44 L168 34 L182 42 L192 38" class="ln"/>
+          <text x="108" y="120" text-anchor="middle" class="sm">번호 01~06 · 한 판에 나란히</text>
+          <path d="M208 56 L258 56" class="ar"/>
+          <rect x="262" y="30" width="148" height="70" rx="10" class="box"/>
+          <rect x="262" y="30" width="148" height="70" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="336" y="58" text-anchor="middle" class="lbl">Pick 04</text>
+          <text x="336" y="78" text-anchor="middle" class="sm">고른 하나만 다듬기</text>
+          <text x="336" y="94" text-anchor="middle" class="sm">나머지는 버려도 됨</text>
+        </svg>
+        <p class="dgcap"><b>흐름:</b> 말로 설명하기 어려운 것은 후보를 한 판에 번호로 늘어놓고 눈으로 고르게 해요. 고른 하나만 다음 단계로 가요.</p>
+
+        <h4>영상 속 이야기</h4>
+        <blockquote><span class="en">“I'll just put it in Discord. Give it like a canvas almost, something like that, to explore all of the possibilities. So I really like just trying to figure out what's the way that I want to interact with the model, and then I figure out how to…”</span>“디스코드에 올릴게. 캔버스 같은 걸 줘서 가능성을 다 펼쳐 보게 하는 거야.” 타릭은 모델과 <b>어떻게 상호작용하고 싶은지</b>를 먼저 정하고, 그에 맞는 판을 직접 만든다고 해요.<span class="who">타릭 · 9:29~9:44</span></blockquote>
+        <p>xQc가 “대시보드가 있어서 뭐가 되고 있는지 보는 거구나”라고 하자(9:58~10:10) 타릭은 자기가 만든 화면들을 보여 줘요.</p>
+        <blockquote><span class="en">“This was me improving a specific animation. Here's another one I'll send you as well… This is like an animation editor, and I can point to different parts of it and try to improve it. This is like a storyboard that I was building. And you could use Figma or something as well; I kind of just like to make my own version. And this was me working on a character for this game I was working on, and the model is doing all of these, making all these assets, and I give it feedback and I comment on it, and then I can see where it's going. And then when I ask it to build something, I'm pretty certain that it's going to make the thing that I want. It gives me options.”</span>애니메이션을 부분별로 짚어 고치는 편집기, 스토리보드, 캐릭터 작업 화면. 모델이 자산을 만들면 거기에 피드백과 코멘트를 달고 어디로 가는지 본다. 그러면 “이걸 만들어”라고 할 때 <b>원하는 게 나온다는 확신</b>이 생긴다. 모델이 선택지를 주거든.<span class="who">타릭 · 10:19~11:10</span></blockquote>
+        <p>내레이션은 “스토리보드는 장면을 그림으로 늘어놓은 판이고, 말로 설명하기 어려운 결과일수록 비교해서 고를 수 있게 보여 달라고 시키면 된다”고 정리해요(11:10~11:18). Figma를 써도 되고 직접 만들어도 된다는 말도 나와요(10:37).</p>
+
+        <h4>왜 기존 방식은 실패하나</h4>
+        <div class="why"><b>WHY IT FAILS</b>취향은 말로 정확히 옮겨지지 않아요. “더 세련되게” 같은 말은 모델마다 해석이 달라요. 반대로 후보 6개를 한 화면에 놓고 “이거”라고 번호로 고르면, 그 순간 내 취향이 데이터가 돼요. 고른 것과 버린 것을 피드백하면 다음 판이 더 정확해져요. <b>(정리)</b></div>
+
+        <h4>내 일에 이렇게</h4>
+        <p>“한 화면에 나란히 비교할 수 있는 판”을 요청해요. 포스터·썸네일·HTML 섹션이면 시안 여러 개를 그리드로, 문구면 A/B/C 카드로, 일정이면 캘린더 몇 안으로요. 각 후보에 번호와 한 줄 설명을 붙이게 해요.</p>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · STORY BOARD</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">같은 내용을 방향이 다른 시안 6개로 만들어서 한 화면에 나란히 놓고 비교하게 해줘.
+각 후보에 번호(01~06)와 한 줄 설명, 어떤 점이 다른지 붙여줘.
+내가 번호를 고르면 그 후보를 기준으로 이어서 다듬자.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 06 PROTOTYPING ── -->
+    <article class="line" id="l6">
+      <div class="hd">
+        <span class="no">06</span>
+        <span class="en">PROTOTYPING</span>
+        <span class="ko">확신이 없으면 거친 시험판 다섯 개</span>
+        <span class="by">로렌 탄 · 12:16~13:29</span>
+      </div>
+      <div class="in">
+        <svg class="dg" viewBox="0 0 420 150" role="img" aria-label="하나의 요청이 다섯 개 시험판으로 갈라지고 하나를 고르는 다이어그램">
+          <rect x="8" y="55" width="70" height="40" rx="20" class="box"/>
+          <text x="43" y="79" text-anchor="middle" class="lbl">요청</text>
+          <rect x="116" y="6" width="120" height="22" rx="6" class="soft"/><text x="124" y="21" class="sm">시험판 1 · 방향 A</text>
+          <rect x="116" y="33" width="120" height="22" rx="6" class="soft"/><text x="124" y="48" class="sm">시험판 2 · 방향 B</text>
+          <rect x="116" y="60" width="120" height="22" rx="6" class="box"/><text x="124" y="75" class="sm">시험판 3 · 방향 C ★</text>
+          <rect x="116" y="87" width="120" height="22" rx="6" class="soft"/><text x="124" y="102" class="sm">시험판 4 · 방향 D</text>
+          <rect x="116" y="114" width="120" height="22" rx="6" class="soft"/><text x="124" y="129" class="sm">시험판 5 · 방향 E</text>
+          <path d="M80 75 C96 75 98 17 112 17" class="ar"/>
+          <path d="M80 75 C96 75 98 44 112 44" class="ar"/>
+          <path d="M80 75 L112 71" class="ar"/>
+          <path d="M80 75 C96 75 98 98 112 98" class="ar"/>
+          <path d="M80 75 C96 75 98 125 112 125" class="ar"/>
+          <path d="M240 71 L276 71" class="ar"/>
+          <rect x="280" y="44" width="132" height="54" rx="10" class="box"/>
+          <rect x="280" y="44" width="132" height="54" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="346" y="66" text-anchor="middle">하나 고르기</text>
+          <text x="346" y="84" text-anchor="middle" class="sm">→ 그 하나만 제대로</text>
+          <text x="300" y="146" text-anchor="middle" class="sm">거칠게 · 서로 다른 방향 · 다듬지 말고</text>
+        </svg>
+        <p class="dgcap"><b>흐름:</b> 방향이 확실하지 않을 때는 완성본 하나보다 서로 다른 시험판 다섯 개를 먼저 뽑아요. 고른 하나만 다듬어요.</p>
+
+        <h4>영상 속 이야기</h4>
+        <p>‘스웜(swarm)’이라는 말이 나오자(12:16, 자막 주석: AI 여러 개에게 일을 나눠 동시에 맡기는 것) xQc가 “무슨 뜻이냐”고 묻고(12:23), 로렌이 이렇게 답해요.</p>
+        <blockquote><span class="en">“If you're not sure about them, just tell the agent ‘build me five different prototypes, try out different ideas.’ Then you don't have to build the full polished thing first, right? Because that's very slow. Prototype gets you there faster — it's more scrappy, but it's faster and you can iterate faster.”</span>확신이 없으면 “서로 다른 아이디어로 시험판 5개를 만들어 줘”라고 해. 완성본을 먼저 만들 필요 없어, 그건 아주 느려. 시험판은 거칠지만 더 빠르고, 더 빨리 반복할 수 있어.<span class="who">로렌 탄 · 12:26~12:44</span></blockquote>
+        <p>xQc는 “그러면 다 스웜해야 하냐, 전부 풀 스톰?”이라고 묻고(12:44~12:51) 로렌이 선을 그어요.</p>
+        <blockquote><span class="en">“Prototyping you can swarm, because it's parallelizable. Some stuff is not. Actually, if you swarm everything, that can slow you down.”</span>시험판은 병렬화가 되니까 스웜해도 돼. 어떤 건 안 돼. 사실 모든 걸 스웜하면 오히려 느려질 수 있어.<span class="who">로렌 탄 · 12:59</span></blockquote>
+        <p>타릭은 “힐 클라임 게임도 시험판 몇 개를 스웜했다면 방향이 여러 개 나왔을 거다”라고 덧붙여요(13:07). 내레이션은 “확신이 없을 땐 완성본 하나보다 거친 시험판 다섯 개를 먼저. 시험판은 나눠 돌려도 되지만 모든 일을 한꺼번에 나누면 오히려 느려진다. 기획안이든 화면 시안이든 방향을 정하기 전에 여러 갈래를 가볍게 먼저 보라”고 정리해요(13:14~13:29).</p>
+
+        <h4>왜 기존 방식은 실패하나</h4>
+        <div class="why"><b>WHY IT FAILS</b>방향을 모르는 채 한 후보를 곱게 다듬으면, 예쁘지만 “이게 아닌데”인 결과에 시간이 다 들어가요. 거친 시험판 다섯 개는 <b>나란히 비교되는 선택지</b>를 빨리 만들어요. 다만 이건 방향 탐색(병렬화가 되는 일)에만 통하고, 한 줄기로 쭉 이어 가야 하는 작업까지 전부 스웜하면 관리 비용 때문에 느려져요. <b>(정리)</b></div>
+
+        <h4>내 일에 이렇게</h4>
+        <p>기획서·카피·페이지·사은품 아이디어처럼 방향이 열려 있을 때 “다듬지 말고 거친 시험판 5개, 각각 무엇을 시험하는지 한 줄”을 요청해요. 고르기 전에는 디테일을 다듬지 않아요.</p>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · PROTOTYPING</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">방향이 아직 확실하지 않아.
+같은 요구로 서로 다른 컨셉의 거친 시험판 5개를 만들어줘.
+다듬지 말고, 각각 무엇을 시험하는지 한 줄로 적어줘. 서로 겹치지 않게 방향을 확실히 다르게.
+내가 하나 고르면 그것만 제대로 만들어.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 07 SPELLS ── -->
+    <article class="line" id="l7">
+      <div class="hd">
+        <span class="no">07</span>
+        <span class="en">SPELLS</span>
+        <span class="ko">고칠 때마다 ‘스킬’로 저장</span>
+        <span class="by">타릭 · 13:36~16:14</span>
+      </div>
+      <div class="in">
+        <svg class="dg" viewBox="0 0 420 150" role="img" aria-label="한 번의 고침이 스킬 카드로 저장되어 다음 대화에서 다시 쓰이는 다이어그램">
+          <rect x="6" y="56" width="82" height="38" rx="8" class="box"/>
+          <text x="47" y="73" text-anchor="middle" class="sm">내가 고침</text>
+          <text x="47" y="87" text-anchor="middle" class="sm">“이게 아닌데”</text>
+          <path d="M94 75 L116 75" class="ar"/>
+          <rect x="122" y="12" width="174" height="126" rx="10" class="box"/>
+          <rect x="122" y="12" width="174" height="22" rx="10" fill="var(--accent)" stroke="var(--accent)"/>
+          <text x="209" y="28" text-anchor="middle" class="lbl" fill="var(--accent-ink)">SKILL · play-test</text>
+          <text x="134" y="54" class="sm">· 위험할 때 휠은 더 튕기게</text>
+          <text x="134" y="72" class="sm">· 브레이크는 덜 강하게</text>
+          <text x="134" y="90" class="sm">· 휠리 정점에서 더 들리게</text>
+          <text x="134" y="108" class="sm">· 옆 흔들림은 실제로 작동</text>
+          <text x="134" y="128" class="sm">다음 대화에서 자동으로 꺼냄</text>
+          <path d="M302 75 L322 75" class="ar"/>
+          <rect x="326" y="56" width="86" height="38" rx="8" class="box"/>
+          <text x="369" y="73" text-anchor="middle" class="sm">같은 실수를</text>
+          <text x="369" y="87" text-anchor="middle" class="sm">두 번 고치지 않음</text>
+        </svg>
+        <p class="dgcap"><b>흐름:</b> 한 번 고친 규칙을 스킬 카드로 저장해요. 다음 대화에서 같은 상황이면 그 카드를 꺼내 써요.</p>
+
+        <h4>영상 속 이야기</h4>
+        <p>xQc가 “프롬프트할 때 한 번 배우면 모든 게 쉬워지는 게 뭐냐”고 묻자(13:36) 타릭은 “아까 말했듯 <b>단어를 더 배워라</b>. 사전 말고, 게임 개발자들이 쓰는 단어를 배워. 그러면 더 정확해져”라고 답해요(14:00~14:24). 그리고 로렌의 스킬 얘기가 나와요.</p>
+        <blockquote><span class="en">“She has this thing called P-stack, a bunch of skills that help you work with agents. They have things like ‘show me your work,’ ‘teach me something.’ If you install P-stack, this is sort of taking Lauren's best practices. And maybe you can make your own version — you can make an xQc-stack or something, once you figure out your rage prompting techniques and you want to make it easier for other people.”</span>로렌이 만든 <b>P-stack</b>은 “show me your work”, “teach me something” 같은 스킬 묶음이다. 네가 직접 xQc-stack 같은 걸 만들어도 된다.<span class="who">타릭 · 14:24~14:59</span></blockquote>
+        <p>xQc가 “그건 어떻게 끼워 넣냐”고 묻자(15:15) 타릭은 “꼭 플러그인을 쓸 필요는 없다. 네 스타일 그대로도 잘 된다. 한 가지만 가져가라면, 에이전트에게 <b>‘내가 고칠 때마다 그걸 스킬로 저장해’</b>라고 말해라. 그러면 매번 고칠 필요가 없어진다”고 해요(15:23~15:43).</p>
+        <blockquote><span class="en">xQc: “Good, because it'll remember. It's like making my own dictionary so that it learns me better.”<br>Tariq: “Your own spells. Like a play-test spell — you save a skill and it will use it again.”</span>“좋아, 기억할 테니까. 내 사전을 만드는 것 같네. 나를 더 잘 배우게.” — “네 주문(spells)이지. 플레이 테스트용 주문처럼, 스킬을 저장하면 다시 꺼내 쓴다.”<span class="who">15:43~16:00</span></blockquote>
+        <p>내레이션은 “스킬은 AI가 다음에도 꺼내 쓸 수 있도록 저장해 둔 지시 묶음. 고쳐줄 때마다 그걸 스킬로 남겨 두면 같은 실수를 두 번 고칠 일이 줄어든다”고 정리해요(16:14).</p>
+
+        <h4>왜 기존 방식은 실패하나</h4>
+        <div class="why"><b>WHY IT FAILS</b>대화 안에서 한 교정은 그 대화가 끝나면 사라져요. 다음 대화에서 같은 걸 또 틀리고, 또 고쳐 주게 되죠. 교정을 <b>이름 붙은 규칙(스킬)</b>으로 저장해 두면, 다음엔 내가 말하기 전부터 적용할 수 있어요. “단어를 배우라”는 조언도 같은 방향이에요 — 정확한 이름을 알면 지시가 짧아지고 모델이 덜 헷갈려요. <b>(정리)</b></div>
+
+        <h4>내 일에 이렇게</h4>
+        <p>AI가 결과를 내고 내가 “이게 아닌데”라고 고치면, 그 자리에서 “방금 내가 고친 걸 <b>규칙으로 저장해</b>. 스킬 이름은 ○○. 다음부터 같은 상황이면 이 규칙을 먼저 적용해”라고 말해요. 규칙은 워크스페이스 파일에 모아 두면 대화가 바뀌어도 이어져요.</p>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · SPELLS ① 교정 저장</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">방금 내가 고친 걸 규칙(스킬)으로 저장해줘.
+스킬 이름: [예: tone-check / table-format / play-test]
+적용할 때: [어떤 상황인지]
+규칙: [내가 고친 내용을 한두 문장으로]
+다음부터 같은 상황에선 이 규칙을 먼저 적용하고, 위반하면 스스로 고쳐서 보여줘.</div>
+        </div>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · SPELLS ② 한꺼번에 정리</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">이 대화에서 내가 고친 것들을 모두 모아서 “스킬” 목록으로 정리해줘.
+각 스킬마다 이름, 언제 쓰는지, 규칙을 적고, workspace.md에 붙여 넣을 수 있는 형태로 보여줘.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── LAST: IS IT FUN ── -->
+    <article class="line" id="lf">
+      <div class="hd">
+        <span class="no">★</span>
+        <span class="en">IS IT FUN ??????????????????????</span>
+        <span class="ko">매 단계에서 스스로에게 묻는 질문</span>
+        <span class="by">로렌 탄 · 19:54</span>
+      </div>
+      <div class="in">
+        <svg class="dg" viewBox="0 0 420 150" role="img" aria-label="만드는 중에 Is it fun?을 묻고 예면 다듬기, 아니면 핵심 루프 다시로 가는 반복 흐름도">
+          <rect x="4" y="56" width="70" height="36" rx="8" class="box"/>
+          <text x="39" y="79" text-anchor="middle" class="sm">만드는 중</text>
+          <path d="M78 74 L112 74" class="ar"/>
+          <path d="M160 20 L212 74 L160 128 L108 74 z" class="box"/>
+          <text x="160" y="70" text-anchor="middle" class="lbl">IS IT</text>
+          <text x="160" y="86" text-anchor="middle" class="lbl">FUN ?</text>
+          <path d="M212 56 C250 36 268 28 300 28" class="ar"/>
+          <text x="256" y="24" class="sm">예</text>
+          <rect x="304" y="10" width="110" height="36" rx="8" class="box"/>
+          <text x="359" y="33" text-anchor="middle" class="sm">그 부분을 더 다듬기</text>
+          <path d="M212 92 C250 112 268 120 300 120" class="ar"/>
+          <text x="250" y="134" class="sm">아니오</text>
+          <rect x="304" y="102" width="110" height="36" rx="8" class="box"/>
+          <text x="359" y="119" text-anchor="middle" class="sm">핵심 루프</text>
+          <text x="359" y="132" text-anchor="middle" class="sm">그래픽 빼고 다시</text>
+          <path d="M359 140 C300 150 120 150 60 96" class="ar"/>
+        </svg>
+        <p class="dgcap"><b>흐름:</b> 만들다가 멈추고 물어요. “재미있나?” 아니면 장식을 빼고 핵심으로 돌아가요. 이 질문이 앞의 일곱 줄을 모두 통과시키는 마지막 관문이에요.</p>
+
+        <h4>영상 속 이야기</h4>
+        <p>통화 후반, xQc가 공포 게임 설정을 한참 설명하는데(16:29) 로렌이 끼어들어 <b>가장 중요한 조언</b>을 해요.</p>
+        <blockquote><span class="en">“I don't know what your goal is, but you want to make a fun game. So I would think about what is the fun part of your game. Make that part first. Don't care about the graphics. Once you nail that game loop, you can spend hours on the graphics, but the fun part usually takes the longest. So you want to iterate, iterate.”</span>목표가 뭐든 재미있는 게임을 만들고 싶은 거잖아. 그 게임에서 <b>재미있는 부분</b>이 뭐인지 먼저 생각해. 그 부분을 먼저 만들어. 그래픽은 신경 쓰지 말고. 게임 루프를 잡고 나면 그래픽은 몇 시간이고 쓸 수 있지만, 재미는 보통 찾는 데 가장 오래 걸려. 그러니 계속 반복해.<span class="who">로렌 탄 · 16:37~16:53</span></blockquote>
+        <p>xQc는 “재미있는 부분이라니, 생각해 본 적 없었어. 지금 재미있나? 지금은 재미없는 것 같아”라고 해요(16:53~17:02). 그리고 게임 루프를 이렇게 정의해요: “학교에 가서 컴퓨터로 코딩을 배우는데 진짜 코딩이 아니라 미니게임들이고, 납치된 뒤에는 기술을 써서 새 기술을 찾아 탈출하는 것. 그러면 좋은 미니게임을 만들어야 하잖아?”(17:02~17:19) 그런데 “스토리 게임이라 비주얼에 더 집중했고, 미니게임보다 <b>나를 영감 있게 하는 비주얼</b>이 먼저라고 생각했다. 분위기 먼저, 게임플레이 나중”이라고 솔직하게 말해요(17:27~17:43).</p>
+        <p>타릭은 “병렬화하면 된다. 분위기는 백그라운드에서 시간이 걸리게 두고, 동시에 로렌이 말한 대로 <b>단순한 미니게임 버전</b>을 만들어서 뭐가 재미있는지 찾아라. 둘 사이를 오가며 원하는 만큼 스웜해도 된다”고 해요(17:51~18:08). 그러다 xQc가 자기 타워 디펜스 게임 얘기를 꺼내고(18:22), “GOTY(로블록스 게임) 봤냐”는 말에 “아스트라, 최신 버전 틀어 줘”라고 열어 봐요(18:30).</p>
+        <blockquote><span class="en">Tariq: “I think you had the right approach there. You focus on the gameplay first, and then you can fix the graphics later.”<br>xQc: “The gameplay has to be good. Dude, I didn't think about this. I forgot I'm making a game. Like it's a game. It has to be good. I want the game to look good and it's hard, right?”</span>“거긴 접근이 맞았어. 게임플레이를 먼저 하고, 그래픽은 나중에 고치면 돼.” — “게임플레이가 좋아야지. 진짜, 이건 생각 못 했어. <b>나 게임 만드는 걸 잊고 있었네.</b> 게임이니까 좋아야 하는 거잖아. 예쁘게도 만들고 싶고 어렵잖아.”<span class="who">18:40~19:05</span></blockquote>
+        <p>통화 마지막, xQc가 “마지막으로 해 줄 말”을 청하자(19:38~19:46) 로렌이 한마디로 끝내요.</p>
+        <blockquote><span class="en">“My last thing I'll say is: is it fun? Is it fun? Always ask yourself this question.”</span>마지막으로 할 말은, “재미있나?”야. 재미있나? 항상 스스로에게 이 질문을 해.<span class="who">로렌 탄 · 19:54~20:04</span></blockquote>
+        <p>타릭도 “나도 거기에 동의할게. 행운을 빌어, 넌 할 수 있어. 우리 둘 다 트위터를 자주 보니까 도움이 필요하면 DM 보내”라고 해요(20:04~20:09). xQc는 방송에서 “채팅, 나 좀 낙심하고 있었거든. 방금 그건 오픈AI의 타릭, 그리고 Grok의 로렌이었어. 이제 우리는 프롬프트의 신(prompt godhood)으로 들어가는 거야… 남들보다 새 주문(spells)을 먼저 찾는 거야”라고 말해요(20:20~20:58). 그리고 한 줄 띄우고 물음표를 잔뜩 붙여 메모장 맨 아래에 적어요(21:17).</p>
+        <p>게임이 아니라면 “이게 정말 <b>쓸모 있나?</b>”로 바꿔 물으면 된다고 내레이션이 정리해요(21:25).</p>
+
+        <h4>왜 기존 방식은 실패하나</h4>
+        <div class="why"><b>WHY IT FAILS</b>“예뻐 보이는가”를 기준으로 삼으면 끝없이 다듬게 되고, 정작 사람들이 쓰거나 즐기는 부분이 비어요. 그래픽·장식은 나중에 얼마든지 고칠 수 있지만(16:45), 재미·쓸모는 찾는 데 가장 오래 걸려요. 그래서 이 질문은 마무리가 아니라 <b>중간중간 멈춤 신호</b>로 써야 해요. <b>(정리)</b></div>
+
+        <h4>내 일에 이렇게</h4>
+        <p>“이게 정말 재미있나?”(게임·콘텐츠) 또는 “이게 정말 쓸모 있나?”(업무·문서)를 워크스페이스 맨 위에 적어 두고, 큰 단계가 끝날 때마다 물어요. “아니오”면 장식을 잠시 빼고 핵심부터 다시요.</p>
+        <div class="prompt">
+          <div class="plabel"><span>복붙용 프롬프트 · IS IT FUN?</span><button class="copybtn" type="button">복사</button></div>
+          <div class="ptxt">잠깐 멈추고 나한테 물어봐: 이 결과물에서 진짜 재미있는(또는 쓸모 있는) 부분이 뭐야?
+지금 그 부분이 실제로 작동해? 아니라면 그래픽이나 장식을 잠시 빼고, 핵심 루프부터 다시 만들자.
+앞으로 큰 단계가 끝날 때마다 “IS IT FUN?” 기준으로 자가 점검해서 한 줄로 알려줘.</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ 타임라인 ════════ -->
+  <section id="timeline">
+    <h2>통화의 흐름 — 타임라인</h2>
+    <p class="lead">편집본 24:47의 순서. 굵은 점(●)은 메모장의 줄이 만들어지는 지점이에요.</p>
+    <ul class="tl">
+      <li><span class="tt">0:02</span><b>인트로</b><p>xQc 소개 — 오버워치 프로 출신 스트리머. “이틀 뒤 오픈AI의 타릭 시히파르, Grok Bot 팀의 로렌 탄과 한 시간 넘게 통화한다.”</p></li>
+      <li><span class="tt">0:50</span><b>방송 클립 1 — “다시 맞추자”</b><p>“checkpoint where everybody gets the version of the game that's up to date”, “Recalibrate, restabilize, and go back to work”, “cubicles need to be full… Add more agents”, “Do the git thing. I don't know what it is, but just do that.”(1:30)</p></li>
+      <li><span class="tt">1:43</span><b>프롤로그 — 깃과 코덱스</b><p>깃 = 파일 변경 기록 + 같은 버전 유지 도구. xQc는 오픈AI 코딩 에이전트 ‘코덱스’로 공포 게임을 만들다가 로렌을 디스코드 통화로 불러요.</p></li>
+      <li><span class="tt">2:12</span><b>통화 시작 — “뭐가 제일 엉망이야?”</b><p>로렌: “지금 제일 큰 문제가 뭐고 어떻게 고칠까?” → 레퍼런스 더 주기, 모르는 용어는 AI에게 묻기(2:20~3:04).</p></li>
+      <li><span class="tt">3:07</span><b>xQc, 바로 그림 기법 이름표를 주문</b><p>“포토리얼리즘은 이거다” 식으로, 모든 그림 기법의 이름을 붙인 판(board)을 만들어 달라고 함(3:07~3:18).</p></li>
+      <li><span class="tt">3:42</span><b>레이지 프롬프트와 엔트로피</b><p>타릭: 길게 쏟아내는 rage prompting도 엔트로피(새 정보)를 준다. 한 문장이면 평범한 게임이 나온다. 중요한 건 재미를 빨리 찾는 것(4:04~4:44).</p></li>
+      <li class="hot"><span class="tt">4:52</span><b>1장 · 하면서 바로 만질 조절판</b><p>“프롬프트의 신이 되려면?” → 에이전트에게 묻기. 디버그 메뉴(중력 바꾸기), F5로 여는 조절판, DJ 판 비유(5:02~7:07). → <b>ADMIN PANNEL</b></p></li>
+      <li class="hot"><span class="tt">7:12</span><b>2장 · 새 대화마다 읽힐 바이블</b><p>게임 플레이 녹화 레퍼런스(7:21~7:43), 워크스페이스 = 게임의 바이블(7:49~8:41). xQc: “핵심 뼈대 같은 거지”(8:49). 9:09 화면엔 WORKSPACE·ADMIN PANNEL 두 줄. → <b>WORKSPACE · BUILD THE FRAMEWORK</b></p></li>
+      <li><span class="tt">9:29</span><b>3장 · 보면서 고를 판</b><p>타릭의 캔버스·대시보드·애니메이션 편집기·스토리보드·캐릭터 작업 화면. “It gives me options.” Figma도 가능, 직접 만들어도(9:29~11:18).</p></li>
+      <li class="hot"><span class="tt">11:22</span><b>4장 · 참고 자료를 줘라</b><p>xQc의 고백: “내 최대 약점은 레퍼런스. AI가 황야에서 혼자 점을 잇게 둔다.” 그 자리에서 메모장에 REFFENCE(12:04~12:09).</p></li>
+      <li class="hot"><span class="tt">12:15</span><b>5장 · 확신이 없으면 시험판 다섯 개</b><p>시험판 5개, 다듬지 말고. 스웜은 병렬화되는 시험판에만. 모든 걸 스웜하면 느려진다(12:16~13:29).</p></li>
+      <li class="hot"><span class="tt">13:33</span><b>6장 · 고칠 때마다 스킬로 저장</b><p>“단어를 더 배워라”, P-stack 소개, “내가 고칠 때마다 스킬로 저장해”, “Your own spells”(13:36~16:14).</p></li>
+      <li><span class="tt">16:24</span><b>7장 · 통화 앞쪽으로 — 재미있는 부분부터</b><p>로렌: “Make the fun part first. Don't care about the graphics.” xQc: “게임 만드는 걸 잊고 있었다”(16:37~19:05).</p></li>
+      <li class="hot"><span class="tt">19:38</span><b>마지막 한마디</b><p>로렌: “Is it fun? Always ask yourself this question.” 타릭: “God speed, you got this.”(19:54~20:09)</p></li>
+      <li><span class="tt">20:20</span><b>“프롬프트의 신” 선언</b><p>xQc: “이제 새 리그로 들어간다, prompt godhood… 남들보다 새 주문을 먼저 찾기”(20:20~20:58).</p></li>
+      <li class="hot"><span class="tt">21:17</span><b>메모장 완성</b><p>일곱 줄 + 한 줄 띄운 “IS IT FUN ??????????????????????”</p></li>
+      <li><span class="tt">21:31</span><b>엔딩 클립 — 통화 직후 실전</b><p>레이싱 게임을 직접 몰며 실시간 피드백, 영상 녹화, 디버그 패널, 스타일 4종 시험판(22:00~24:10).</p></li>
+      <li><span class="tt">24:23</span><b>엔딩</b><p>“통화에서 들은 것이 그대로 다음 지시가 됐다.”</p></li>
+    </ul>
+  </section>
+
+  <!-- ════════ 엔딩 ════════ -->
+  <section id="ending">
+    <h2>통화 직후 — 메모장이 실제 지시가 되다</h2>
+    <p class="lead">영상 21:31~24:23 엔딩 클립. xQc가 AI로 만든 레이싱 게임을 직접 몰면서, 통화에서 들은 것을 그대로 시켜요.</p>
+
+    <h3 class="sub">① 라이브 피드백 + 영상 녹화</h3>
+    <blockquote><span class="en">“I'm going to give it a bunch of feedback and see if it makes it more fun. I am going to play the game as you speak and I'm going to live narrate the feedback I have for it, and I want you to do it all at once and mega swarm everything, so that we work on all the concepts at once.”</span>피드백을 잔뜩 줘서 더 재미있어지는지 보겠다. 말하는 동안 내가 게임을 플레이하고, 느끼는 피드백을 실시간으로 말한다. 한꺼번에 다 해줘 — 메가 스웜으로 모든 컨셉을 동시에.<span class="who">xQc · 22:00~22:23</span></blockquote>
+    <p>그리고 “나 영상도 녹화할게”라고 덧붙여요(22:23).</p>
+    <div class="fb">
+      <div class="fbi"><span class="q">“It's not bouncy enough. I want the monster truck kind of bounciness more.”</span><span class="k">튀는 느낌이 부족해. 몬스터 트럭처럼 더 튀게.</span><span class="ts">22:31</span></div>
+      <div class="fbi"><span class="q">“The wheel stops when I reach the risky amount. That's not cool.”</span><span class="k">위험한 만큼 올리면 바퀴가 멈춰. 그건 별로야.</span><span class="ts">22:40</span></div>
+      <div class="fbi"><span class="q">“…when I reach the apex of the wheelie, it should still wheelie up more.”</span><span class="k">휠리 정점에서도 더 들려야 해.</span><span class="ts">22:58</span></div>
+      <div class="fbi"><span class="q">“The braking may be a little bit less aggressive. The side wobble doesn't really work.”</span><span class="k">브레이크는 덜 강하게. 옆 흔들림은 잘 안 돼.</span><span class="ts">23:03</span></div>
+    </div>
+
+    <h3 class="sub">② 게임 안에 조절판 요청</h3>
+    <blockquote><span class="en">“I want you to give me a debug panel in the game so I can tweak these systems — suspension, acceleration. Make me a panel that has most of the game mechanics where I can turn the knob up and down so I can tweak the game.”</span>게임 안에 디버그 패널을 달아 줘. 서스펜션, 가속 같은 시스템을 바꿀 수 있게. 게임 메커니즘 대부분이 들어간 패널을, 손잡이를 위아래로 돌리면 바뀌게.<span class="who">xQc · 23:19~23:34</span></blockquote>
+
+    <h3 class="sub">③ 스타일이 다른 시험판 4종</h3>
+    <blockquote><span class="en">“Also, I want you to change your graphics to be a little bit more realistic. But come up with multiple prototypes. Read the game visually, four times, all different styles. One, make it cel-shaded. Make one photorealistic, make one cyberpunk, and make one clay animation. Do all that, all cars, monster trucks.”</span>그래픽을 좀 더 사실적으로 바꾸되, 여러 개의 시험판을 내. 게임을 스타일별로 네 번 다르게 보여 줘. 하나는 셀 셰이딩, 하나는 포토리얼, 하나는 사이버펑크, 하나는 클레이 애니메이션. 차도 몬스터 트럭도 다 그렇게.<span class="who">xQc · 23:38~24:10 (자막 표기 ‘Read the game visually, four times’)</span></blockquote>
+    <div class="styles">
+      <div class="stile">
+        <div class="art"><svg viewBox="0 0 160 74" preserveAspectRatio="none" aria-hidden="true"><rect width="160" height="74" fill="var(--ink)"/><path d="M0 54 L40 28 L74 46 L108 22 L160 52 L160 74 L0 74 z" fill="var(--accent)"/><circle cx="126" cy="18" r="10" fill="var(--paper)"/><path d="M0 54 L40 28 L74 46 L108 22 L160 52" fill="none" stroke="var(--ink)" stroke-width="4"/></svg></div>
+        <div class="nm">CEL-SHADED<span>굵은 외곽선, 단색 면</span></div>
+      </div>
+      <div class="stile">
+        <div class="art"><svg viewBox="0 0 160 74" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3c7"/><stop offset="1" stop-color="#e8c9a0"/></linearGradient></defs><rect width="160" height="74" fill="url(#ph)"/><path d="M0 54 L48 34 L84 48 L122 28 L160 50 L160 74 L0 74 z" fill="#3d4a3a"/><circle cx="126" cy="18" r="9" fill="#fff4dc" opacity=".9"/></svg></div>
+        <div class="nm">PHOTOREALISTIC<span>실사 같은 빛·질감</span></div>
+      </div>
+      <div class="stile">
+        <div class="art"><svg viewBox="0 0 160 74" preserveAspectRatio="none" aria-hidden="true"><rect width="160" height="74" fill="#120a24"/><rect x="10" y="10" width="26" height="52" fill="#2b1760"/><rect x="120" y="16" width="30" height="48" fill="#23114f"/><path d="M40 46 L70 30 L100 46 L130 36 L160 50 L160 74 L40 74 z" fill="#3a2282"/><path d="M54 12 L112 12" stroke="#ff4fd8" stroke-width="3"/><circle cx="88" cy="20" r="5" fill="#4ff5ff"/></svg></div>
+        <div class="nm">CYBERPUNK<span>네온·보랏빛 도시</span></div>
+      </div>
+      <div class="stile">
+        <div class="art"><svg viewBox="0 0 160 74" preserveAspectRatio="none" aria-hidden="true"><rect width="160" height="74" fill="#e7d8c4"/><ellipse cx="52" cy="52" rx="36" ry="16" fill="#c98d6a"/><ellipse cx="112" cy="46" rx="30" ry="20" fill="#b77758"/><circle cx="112" cy="28" r="10" fill="#d9a17e"/><circle cx="132" cy="64" r="8" fill="#d9a17e"/></svg></div>
+        <div class="nm">CLAY ANIMATION<span>점토 모형·스톱모션</span></div>
+      </div>
+    </div>
+    <p class="padmeta">xQc가 통화 초반에 요청한 스타일 보드(3:07)는 화면 프레임에 <b>20 1-bit art · 21 Flat vector · 23 Clay animation · 24 Charcoal sketch</b>처럼 번호가 붙은 카드로 나왔어요. “Compare 0/2 · My brief 0” 버튼도 보여요.</p>
+
+    <h3 class="sub">통화에서 들은 것이 어디에 쓰였나</h3>
+    <div class="cmpwrap">
+      <table class="cmp">
+        <thead><tr><th>엔딩 클립의 지시</th><th>메모장 줄</th><th>통화에서 나온 말</th></tr></thead>
+        <tbody>
+          <tr><td>“I'll record a video as well.”</td><td class="post">04 REFFENCE</td><td class="pre">타릭: 게임 플레이를 녹화해서 좋아하는 것·싫어하는 것을 짚어 보여 줘 (7:21~7:43)</td></tr>
+          <tr><td>“live narrate the feedback … see if it makes it more fun”</td><td class="post">★ IS IT FUN?</td><td class="pre">로렌: “재미있나? 항상 스스로에게 물어봐” (19:54)</td></tr>
+          <tr><td>“give me a debug panel … turn the knob up and down”</td><td class="post">02 ADMIN PANNEL</td><td class="pre">로렌: “F5를 누르면 게임 안의 상수를 바꾸는 디버그 메뉴를 열어” (6:33)</td></tr>
+          <tr><td>“multiple prototypes … cel-shaded / photorealistic / cyberpunk / clay animation”</td><td class="post">06 PROTOTYPING · 05 STORY BOARD</td><td class="pre">로렌: “시험판 5개를 다르게” (12:26) · 타릭: “선택지를 줘서 고르게” (11:10)</td></tr>
+          <tr><td>“do it all at once and mega swarm everything”</td><td class="post">06 PROTOTYPING의 주의점</td><td class="pre">로렌: “시험판은 병렬화되니까 스웜해도 되지만, 모든 걸 스웜하면 느려져” (12:59)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="padmeta">내레이션(24:19~24:36): “xQc는 말로 피드백을 남기며 영상을 녹화하고, 게임 안에 조절판을 달고, 스타일이 다른 시험판 네 개를 하나씩 만들게 했죠. 통화에서 들은 것이 그대로 다음 지시가 된 거예요. ‘깃’이라는 이름을 몰랐던 날에도 xQc는 시키려는 일은 알고 있었어요. 이번엔 거기에 쓸 단어와 메모장 일곱 줄이 더해졌고요.”</p>
+  </section>
+
+  <!-- ════════ 용어 사전 ════════ -->
+  <section id="glossary">
+    <h2>용어 사전</h2>
+    <p class="lead">영상에 나온 말들. 눌러서 확인하세요. <span class="vtag">영상</span>은 영상에서 설명한 것, <span class="vtag out">영상 밖</span>은 정리자가 확인한 것입니다.</p>
+    <div class="gl">
+      <details class="term"><summary>깃 (Git)</summary><div class="d">영상 1:43의 설명: <b>파일이 바뀐 내용을 기록해 두고 여러 사람이 같은 버전으로 일하게 맞춰 주는 도구.</b> xQc가 말한 “모두 최신 버전을 받고 다시 일하자”는 체크포인트가 깃이 하는 일이에요. 다만 xQc는 “뭔지 모르겠지만 그냥 해”라고 시켰어요(1:30).</div></details>
+      <details class="term"><summary>코덱스 (Codex)</summary><div class="d">영상 설명: xQc가 공포 게임을 만들 때 쓴 <b>오픈AI의 코딩 에이전트</b>(1:50). 타릭은 “코덱스에는 스페이스가 있다”며 워크스페이스 대안으로 언급해요(8:05). 영상이 그 이상의 기능 설명을 하지는 않아요.</div></details>
+      <details class="term"><summary>아스트라 (Astra)</summary><div class="d">xQc가 자기 작업 환경(에이전트)을 부르는 이름. “아스트라가 뭘 잘하는데 내가 안 쓰냐”(7:14), “아스트라, GOTY 최신 버전 열어 줘”(18:30)처럼 불러요. <b>정확히 어떤 제품/설정인지는 영상이 설명하지 않아요 → 확인 불가.</b></div></details>
+      <details class="term"><summary>레이지 프롬프트 · rage prompting</summary><div class="d">xQc처럼 원하는 걸 생각나는 대로 길게 쏟아내며 시키는 방식. 내레이션은 <b>lazy prompt</b>(3:42), 타릭은 <b>rage prompting</b>(4:04)이라고 불러요. 타릭은 이게 나쁜 것만은 아니라고 해요 — 새 정보(엔트로피)가 많아 모델이 새 영역을 탐색한다고.</div></details>
+      <details class="term"><summary>엔트로피 (entropy)</summary><div class="d">타릭의 표현으로 <b>지시에 담긴 새 정보의 양</b>. 길게 쏟아내면 모델이 “이 스무 가지를 다 생각해야 해” 하며 새 영역을 탐색하지만, 한 문장만 쓰면 “꽤 평범한 게임”이 나온다고 해요(4:04~4:28).</div></details>
+      <details class="term"><summary>스웜 (swarm)</summary><div class="d">AI 여러 개에게 일을 나눠 동시에 맡기는 것(12:16). 로렌: “시험판은 병렬화되니까 스웜해도 되지만, 어떤 건 안 되고, 모든 걸 스웜하면 오히려 느려져”(12:59).</div></details>
+      <details class="term"><summary>스킬 (skill)</summary><div class="d">AI가 다음에도 꺼내 쓸 수 있도록 저장해 둔 지시 묶음(16:14). 타릭: “내가 고칠 때마다 스킬로 저장해라고 말해라”(15:34). xQc: “내 사전을 만드는 것 같다” → 타릭: “네 주문(spells)이지.”</div></details>
+      <details class="term"><summary>P-stack</summary><div class="d">타릭이 소개한 로렌 탄의 스킬 묶음. “show me your work”, “teach me something” 같은 것들이 들어 있어요(14:24~14:43). <span class="vtag out">영상 밖</span> 로렌 탄(@poteto)이 공개한 에이전트 스킬 플러그인 pstack.</div></details>
+      <details class="term"><summary>바이블 (bible)</summary><div class="d">게임의 아트 스타일·대본·참고 자료·메커니즘 아이디어·작은 프로토타입을 한곳에 모아 둔 작업 공간. 새 세션마다 이걸 먼저 읽게 해요(8:13~8:25).</div></details>
+      <details class="term"><summary>조절판 · 디버그 메뉴</summary><div class="d">결과물 안에서 단축키(F5 등)로 열어 <b>중력 같은 상수</b>를 직접 바꾸는 패널(5:43~6:58). xQc는 “손잡이를 돌리는 DJ 판”이라고 상상했어요.</div></details>
+      <details class="term"><summary>스토리보드</summary><div class="d">장면을 그림으로 늘어놓은 판(10:30, 11:10). 타릭은 스토리보드·애니메이션 편집기·캐릭터 작업 화면을 직접 만들어 “선택지”를 눈으로 보며 고쳐요.</div></details>
+      <details class="term"><summary>시험판 (prototype)</summary><div class="d">거칠지만 빠른 초안. “완성본은 아주 느려요. 시험판은 더 빠르고 더 빨리 반복할 수 있어요”(로렌, 12:26~12:44). 확신이 없을 때 다섯 개를 나란히.</div></details>
+      <details class="term"><summary>셀 셰이딩 · 포토리얼 · 사이버펑크 · 클레이</summary><div class="d">엔딩 클립에서 xQc가 요청한 스타일 4종(23:54~24:10): <b>cel-shaded</b>(굵은 선·단색 면), <b>photorealistic</b>(실사), <b>cyberpunk</b>(네온·보랏빛), <b>clay animation</b>(점토 모형).</div></details>
+      <details class="term"><summary>Grok Bot</summary><div class="d">로렌 탄이 속한 팀/제품. 영상 설명에 “Grok Bot 팀의 로렌 탄”으로 표기돼요. <span class="vtag out">영상 밖</span> 공개 프로필 기준 SpaceXSI/xAI의 에이전트 제품이며, 로렌은 Principal Engineer.</div></details>
+      <details class="term"><summary>prompt godhood · spells</summary><div class="d">xQc가 통화 뒤 방송에서 쓴 말(20:37~20:50). “프롬프트의 신”, 그리고 “남들보다 새 주문(spells)을 먼저 찾는다”. SPELLS·스킬을 가리켜요.</div></details>
+      <details class="term"><summary>GOTY · 힐 클라임 게임</summary><div class="d">xQc가 “GOTY, 로블록스 게임 봤냐”며 연 타이틀(18:22, 자막 주석 ‘Asmongold TD’) — 정확히 어떤 게임인지는 영상이 자세히 설명하지 않아요. <b>힐 클라임 게임</b>은 타릭이 “시험판 몇 개를 스웜했다면 방향이 여러 개 나왔을 것”이라며 예로 든 게임(13:07).</div></details>
+      <details class="term"><summary>컨텍스트 (정리 용어)</summary><div class="d">‘컨텍스트’라는 단어는 영상 자막에 직접 나오지 않아요. 정리자가 <b>새 대화를 열면 앞 대화를 기억하지 못하는 문제</b>를 가리킬 때 쓴 말이에요. 영상의 해법은 WORKSPACE(바이블)를 매 세션 읽히는 것.</div></details>
+    </div>
+  </section>
+
+  <!-- ════════ 실전 워크플로우 & 체크리스트 ════════ -->
+  <section id="todo">
+    <h2>오늘부터 — 실전 워크플로우</h2>
+    <p class="lead">클로드 코드·코덱스 같은 에이전트에게 일을 맡길 때, 이 순서대로 해 보세요. 게임이 아닌 일에도 그대로 옮겨집니다.</p>
+
+    <ol class="steps">
+      <li><b>기준 문서(Workspace) 만들기</b><span>목적·톤·규칙·참고 이미지 3~5장·좋았던 것/버린 안·용어·이전 시안을 한 파일/폴더에. 대화 첫 줄에 “workspace.md부터 읽어줘”.</span></li>
+      <li><b>뼈대만 먼저</b><span>구조·섹션·데이터 형식·규칙을 먼저 받고 승인. 내용과 장식은 승인 후에.</span></li>
+      <li><b>레퍼런스 + 용어</b><span>참고 이미지·영상과 “이런 느낌” 한 줄. 모르는 기법은 “이걸 뭐라고 불러?”로 이름부터 얻기.</span></li>
+      <li><b>시험판 5개 → 스토리보드로 고르기</b><span>방향이 확실하지 않으면 “다듬지 말고 시험판 5개”. 후보를 번호로 한 판에 놓고 번호로 고르기.</span></li>
+      <li><b>조절판(F5) 달기</b><span>결과물 안에 슬라이더·토글·드롭다운. 다시 시키지 않고 직접 돌려 보기.</span></li>
+      <li><b>고친 건 스킬로 저장</b><span>한 번 고칠 때마다 “이걸 스킬로 저장해”. 다음 대화에서 다시 꺼내 쓰기.</span></li>
+      <li><b>매 단계 “Is it fun?”</b><span>큰 단계가 끝나면 멈추고 묻기. 게임이 아니면 “이게 정말 쓸모 있나?”. 아니오면 장식 빼고 핵심부터 다시.</span></li>
+    </ol>
+
+    <h3 class="sub">바로 따라 하는 체크리스트</h3>
+    <div class="check">
+      <div class="top">
+        <span>MY PROMPT WORKFLOW · <b id="cnt">0</b> / <span id="tot">0</span></span>
+        <span class="tools"><button class="toggleall" id="clear" type="button">모두 해제</button></span>
+      </div>
+      <div id="clist">
+        <label class="ci"><input type="checkbox" data-key="ws1"><span class="txt"><b>workspace 문서/폴더에 목적·참고·규칙을 모았다</b><span>목표, 톤, 참고 이미지 3~5장, 좋았던 것·버린 안, 용어, 이전 시안</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="ws2"><span class="txt"><b>새 대화 첫 줄에 “workspace부터 읽어줘”를 붙였다</b><span>대화가 바뀌어도 같은 기준으로 시작</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="fw"><span class="txt"><b>첫 지시는 뼈대(구조)만 — 내용은 비워 두고 승인받기</b><span>구조·규칙·데이터 형식 먼저, 화면·기능·다듬기는 나중에</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="ref1"><span class="txt"><b>참고 이미지·예시 3~5개와 “이런 느낌” 한 줄을 줬다</b><span>어떤 점이 좋은지 색·여백·말투 중 한두 개만 짚어도 됨</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="ref2"><span class="txt"><b>모르는 용어는 AI에게 이름부터 물었다</b><span>“나 그래픽 용어를 몰라. 알려 줘” → 기법 이름표(보드) 받기</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="pr1"><span class="txt"><b>방향이 안 보이면 “시험판 5개, 다듬지 말고” 시켰다</b><span>각 시험판이 무엇을 시험하는지 한 줄로 받기</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="sb"><span class="txt"><b>후보를 한 판(스토리보드/비교표)에 놓고 번호로 골랐다</b><span>말로 설명하지 말고, 나란히 놓고 고르게</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="ap"><span class="txt"><b>결과물에 조절판(F5·슬라이더)을 달아 직접 만져 봤다</b><span>다시 시키지 않고 값 바꿔 보기 → 반복 속도 올리기</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="sp1"><span class="txt"><b>고칠 때마다 “이걸 스킬로 저장해”라고 말했다</b><span>스킬 이름 + 언제 쓰는지 + 규칙 한두 문장</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="sp2"><span class="txt"><b>다음 대화에서 저장한 스킬이 실제로 적용되는지 확인했다</b><span>워크스페이스에 스킬 목록을 모아 두기</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="fun1"><span class="txt"><b>만드는 중간에 “이거 재미있나? / 쓸모 있나?”를 물었다</b><span>아니오면 그래픽·장식을 빼고 핵심 루프부터 다시</span></span></label>
+        <label class="ci"><input type="checkbox" data-key="fun2"><span class="txt"><b>마무리 전에 “그래픽은 나중에 고칠 수 있다”는 걸 기억하고 핵심을 먼저 확인했다</b><span>“나 지금 게임/일을 만들고 있었지?” 한 번 되묻기</span></span></label>
+      </div>
+    </div>
+    <p class="padmeta">체크 상태는 이 브라우저(기기)에만 저장돼요. 오프라인에서도 동작해요.</p>
+  </section>
+
+  <!-- ════════ 원문 인용 ════════ -->
+  <section id="quotes">
+    <h2>원문 핵심 인용</h2>
+    <p class="lead">영상 자막에 나온 문장 그대로. 괄호는 편집본 타임코드예요.</p>
+    <div class="quotes">
+      <blockquote><span class="en">“Do the git thing. I don't know what it is, but just do that.”</span><span class="ko">깃인지 뭔지 모르겠는데, 그냥 그거 해.</span><span class="who">xQc · 1:30</span></blockquote>
+      <blockquote><span class="en">“What do you think is the biggest mess happening and how do we fix it?”</span><span class="ko">지금 제일 큰 문제가 뭐고 어떻게 고칠까?</span><span class="who">로렌 탄 · 2:20</span></blockquote>
+      <blockquote><span class="en">“I don't know the terminology for graphics. Tell me.”</span><span class="ko">나 그래픽 용어를 몰라. 알려 줘.</span><span class="who">로렌 탄이 알려 준 문장 · 2:39</span></blockquote>
+      <blockquote><span class="en">“You don't know what you don't know, right? So tell the agent that, and then it will tell you.”</span><span class="ko">모르는 게 뭔지 모르잖아. 에이전트에게 그렇게 말해 보면 알려 줄 거야.</span><span class="who">로렌 탄 · 2:55</span></blockquote>
+      <blockquote><span class="en">“The most important thing is just you got to find the fun really fast.”</span><span class="ko">가장 중요한 건 재미를 정말 빨리 찾는 거야.</span><span class="who">타릭 · 4:28</span></blockquote>
+      <blockquote><span class="en">“Whenever I press F5, open the debug menu where I can change the constants in the game.”</span><span class="ko">F5를 누르면 게임 안의 상수를 바꾸는 디버그 메뉴가 열리게.</span><span class="who">로렌 탄 · 6:33</span></blockquote>
+      <blockquote><span class="en">“This would be like the bible for your game… every time you make a new session, each session can read the bible and understand it.”</span><span class="ko">게임의 바이블 같은 거야. 새 세션마다 그 바이블을 읽고 이해하게 돼.</span><span class="who">타릭 · 8:13~8:25</span></blockquote>
+      <blockquote><span class="en">“I think I'm making it go out in the wilderness and connect too many dots by itself.”</span><span class="ko">AI를 황야로 내보내 혼자 너무 많은 점을 잇게 두는 것 같아.</span><span class="who">xQc · 11:31</span></blockquote>
+      <blockquote><span class="en">“Build me five different prototypes, try out different ideas.”</span><span class="ko">서로 다른 아이디어로 시험판 5개를 만들어 줘.</span><span class="who">로렌 탄 · 12:26</span></blockquote>
+      <blockquote><span class="en">“Every time I correct you, save it as a skill.”</span><span class="ko">내가 고칠 때마다 그걸 스킬로 저장해.</span><span class="who">타릭 · 15:34</span></blockquote>
+      <blockquote><span class="en">“Your own spells. Like a play-test spell — you save a skill and it will use it again.”</span><span class="ko">네 주문이지. 스킬을 저장하면 다시 꺼내 써.</span><span class="who">타릭 · 16:00</span></blockquote>
+      <blockquote><span class="en">“Make that part first. Don't care about the graphics.”</span><span class="ko">재미있는 부분을 먼저 만들어. 그래픽은 신경 쓰지 말고.</span><span class="who">로렌 탄 · 16:37</span></blockquote>
+      <blockquote><span class="en">“I forgot I'm making a game. Like it's a game. It has to be good.”</span><span class="ko">나 게임 만드는 걸 잊고 있었네. 게임이니까 좋아야 해.</span><span class="who">xQc · 18:49</span></blockquote>
+      <blockquote><span class="en">“Is it fun? Always ask yourself this question.”</span><span class="ko">재미있나? 항상 스스로에게 이 질문을 해.</span><span class="who">로렌 탄 · 19:54</span></blockquote>
+      <blockquote><span class="en">“Finding the new spells before everybody uses the spells.”</span><span class="ko">모두가 쓰기 전에 새 주문을 찾는 것.</span><span class="who">xQc · 20:50</span></blockquote>
+      <blockquote><span class="en">“I want you to give me a debug panel in the game so I can tweak these systems.”</span><span class="ko">게임 안에 디버그 패널을 줘서 이 시스템들을 바꿀 수 있게 해 줘.</span><span class="who">xQc · 23:19</span></blockquote>
+    </div>
+  </section>
+
+  <footer>
+    <p class="fnote">이 글은 유튜브 영상 AgentOS 「용어를 몰라도 AI에게 정확히 일 시키는 법」(2026-12-15, 24:47)을 한국어 자동 자막과 화면 프레임(09:09 · 12:05 · 21:17)으로 정리한 요약이에요. 원래 통화는 한 시간이 넘었고 영상은 원본 순서대로 약 21분을 골라 편집한 것이라, 타임코드는 모두 편집본 기준이에요. 자동 자막이 고유명사나 말끝을 잘못 받아 적은 부분이 있을 수 있고, 말로 설명되지 않고 화면에만 나온 내용은 빠져 있을 수 있어요. ‘정리’라고 표시한 문단은 영상의 주장이 아닌 해석·확장이에요. 이 방법의 효과를 보장하지는 않아요.</p>
+    <div class="src">
+      <a href="https://www.youtube.com/watch?v=X7fSaiqFmyM" target="_blank" rel="noopener">원본 — AgentOS, 「용어를 몰라도 AI에게 정확히 일 시키는 법」 (2026-12-15 · 24:47 · 조회 18,531 · 좋아요 300 · 댓글 23, 2026-12-16 확인)</a>
+      <a href="https://youtu.be/C3nuKQN_JUE" target="_blank" rel="noopener">영상에 인용된 xQc 원본 클립 1 — xQc ASSEMBLES the AVENGERS of AI Just to Teach Him How to PROMPT</a>
+      <a href="https://youtu.be/XFAKrSj0Ypk" target="_blank" rel="noopener">xQc 원본 클립 2 — xQc Tests the Sound Effects Claude and ChatGPT Made for His Roblox Game</a>
+      <a href="https://youtu.be/vel3iLiGhyc" target="_blank" rel="noopener">xQc 원본 클립 3 — xQc asks Grok &amp; ChatGPT Employees if their Jobs are in DANGER because of AI</a>
+      <a href="https://www.linkedin.com/in/thariqshihipar" target="_blank" rel="noopener">이름 확인 — Thariq Shihipar, OpenAI (LinkedIn)</a>
+      <a href="https://whobuilt.net/person/lauren-tan" target="_blank" rel="noopener">이름 확인 — Lauren Tan, Grok Bot · SpaceXSI/xAI (WhoBuilt) · <span style="color:var(--muted)">cosign.co/poteto</span></a>
+    </div>
+    <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)">정리: 피클로 · 2026-12-16 기준</div>
+  </footer>
 </div>
 
-<nav class="chips">
-  <a href="#gist">3분 요약</a>
-  <a href="#pad">메모장</a>
-  <a href="#lines">일곱 줄</a>
-  <a href="#turn">전과 후</a>
-  <a href="#glossary">용어</a>
-  <a href="#today">오늘부터</a>
-  <a href="#quotes">인용</a>
-</nav>
-
-<section id="gist">
-  <h2>3분 요약</h2>
-  <p><strong>프롤로그</strong> — xQc는 오버워치 프로 출신 스트리머다. AI에게 "깃이 뭔지 모르겠지만 그냥 해"라고 시키던 사람이, 이틀 뒤 오픈AI의 타릭 시히파르와 Grok Bot 팀의 로렌 탄을 디스코드로 불러 한 시간 넘게 물었다. 들은 건 그 자리에서 메모장에 적었다.</p>
-  <p><strong>통화</strong> — 두 사람이 준 것은 프롬프트 문장이 아니라 환경이었다. 매번 읽힐 작업 공간, 단축키로 여는 조절판, 눈으로 고르는 판, 참고 자료, 시험판 다섯 개, 고친 것을 저장하는 스킬.</p>
-  <p><strong>마지막 한 줄</strong> — 통화 끝에 로렌 탄이 남긴 말은 "Is it fun?"이었다. xQc는 한 줄 띄우고 물음표를 잔뜩 붙여 메모장 맨 아래에 따로 적었다.</p>
-  <p><strong>결말</strong> — 통화에서 들은 것이 그대로 다음 지시가 됐다. 게임을 하며 말로 피드백하고(영상으로도 녹화), 게임 안에 조절판을 달고, 스타일이 다른 시험판 네 개를 한꺼번에 시켰다.</p>
-</section>
-
-<section id="pad">
-  <h2>메모장에 남은 일곱 줄</h2>
-  <div class="notepad">
-    <div>WORKSPACE</div>
-    <div>ADMIN PANNEL</div>
-    <div>BUILD THE FRAMEWORK</div>
-    <div>REFFENCE</div>
-    <div>STORY BOARD</div>
-    <div>PROTOTYPING</div>
-    <div>SPELLS</div>
-    <div class="gap"></div>
-    <div class="last">IS IT FUN ??????????????????????</div>
-  </div>
-  <p class="small muted">영상 21:17 화면의 메모장을 그대로 옮겼다. 철자(ADMIN PANNEL·REFFENCE)도 화면에 적힌 대로다. 일곱 줄은 AI에게 보여줄 것을 쌓는 줄(WORKSPACE·REFFENCE·STORY BOARD)과 결과물을 직접 만져 보는 줄(ADMIN PANNEL·PROTOTYPING·SPELLS)로 나뉜다 — 나눠 본 것은 이 정리다.</p>
-</section>
-
-<section id="lines">
-  <h2>일곱 줄, 하나씩</h2>
-  <ol class="lines">
-    <li class="lp">
-      <div class="h"><span class="no">01</span><span class="en">WORKSPACE</span><span class="by">타릭 · 7:49–9:05</span></div>
-      <p>아트 스타일, 대본, 참고 자료, 메커니즘 아이디어, 프로토타입을 한곳에 모아 둔 작업 공간. 타릭은 이걸 "게임의 바이블"이라고 불렀다. 새 대화를 열 때마다 AI가 이걸 먼저 읽으니, 어떤 일이든 매번 처음부터 설명하지 않아도 된다. Notion을 써도 되고 코덱스의 스페이스를 써도 되지만, 직접 만드는 쪽이 재미있다고 그는 말한다.</p>
-      <p class="do"><b>바로</b>"이 폴더 문서부터 읽고 시작해." 폴더에는 기획·대본·참고 이미지·용어·아이디어를 넣어 둔다.</p>
-    </li>
-    <li class="lp">
-      <div class="h"><span class="no">02</span><span class="en">ADMIN PANNEL</span><span class="by">로렌 탄 · 5:43–7:07</span></div>
-      <p>결과물 안에 단축키 하나로 열리는 조절판(디버그 메뉴)을 달라는 것. 게임을 하면서 중력 같은 값을 직접 바꿔 보면, 다시 시키지 않고도 재미있는 지점을 더 빨리 찾는다. 게임이 아니어도 결과물에 내가 만져볼 손잡이를 달아 달라고 할 수 있다. xQc는 "손잡이를 돌리는 DJ 판"을 떠올렸고, 로렌 탄은 "F5를 누르면 열리는 메뉴"로 예를 들었다.</p>
-      <p class="do"><b>바로</b>"F5로 여는 설정 패널을 만들고, 값을 슬라이더로 바꿀 수 있게 해줘."</p>
-    </li>
-    <li class="lp">
-      <div class="h"><span class="no">03</span><span class="en">BUILD THE FRAMEWORK</span><span class="by">xQc 자기 말 · 9:09</span></div>
-      <p>앞의 두 조언을 듣고 xQc가 자기 말로 바꿔 적은 줄. 처음부터 완성품을 만드는 게 아니라 뼈대(구조)를 먼저 세운다는 뜻으로 영상은 설명한다.</p>
-      <p class="do"><b>바로</b>첫 지시에 "뼈대만 먼저, 살은 나중에"를 넣는다.</p>
-    </li>
-    <li class="lp">
-      <div class="h"><span class="no">04</span><span class="en">REFFENCE</span><span class="by">xQc · 11:31–12:09</span></div>
-      <p>"내 최대 약점은 참고 자료를 안 주는 것"이라며 xQc가 스스로 짚어 적은 줄. 통화의 첫 조언도 참고 이미지를 더 주라는 거였다. 원하는 결과와 닮은 예시를 먼저 건네면 AI가 혼자 빈칸을 메울 일이 줄어든다. 이름을 모르는 건 모른다고 말하고 그 이름부터 물어야 한다 — xQc는 그 자리에서 그림 기법마다 이름을 붙인 표를 만들어 달라고 시켰다.</p>
-      <p class="do"><b>바로</b>참고 이미지 3~5장과 "이런 느낌" 한 줄. 모르는 용어는 "이게 뭐라고 불러?"로 시작한다.</p>
-    </li>
-    <li class="lp">
-      <div class="h"><span class="no">05</span><span class="en">STORY BOARD</span><span class="by">타릭 · 9:29–11:18</span></div>
-      <p>AI가 만든 후보를 한 화면에 늘어놓고 눈으로 비교해 고르는 판. 타릭은 대시보드, 캔버스, 스토리보드, 애니메이션 편집기를 직접 만들어 쓴다며 화면을 보여줬다. 말로 설명하기 어려운 결과일수록 옵션으로 보여 달라고 하라는 것. Figma를 써도 되고 직접 만들어도 된다.</p>
-      <p class="do"><b>바로</b>"같은 장면을 스타일 여섯 개로 만들어 한 판에 놓고 고르게 해줘."</p>
-    </li>
-    <li class="lp">
-      <div class="h"><span class="no">06</span><span class="en">PROTOTYPING</span><span class="by">로렌 탄 · 12:16–13:29</span></div>
-      <p>확신이 없을 때는 공들인 완성본 하나보다 거친 시험판 다섯 개를 먼저 시킨다. 완성본은 느리고, 시험판은 방향을 빨리 보여준다. 다만 모든 일을 한꺼번에 나눠 맡기면(스웜) 오히려 느려질 수 있다 — 시험판처럼 나눠도 되는 일에만 쓴다.</p>
-      <p class="do"><b>바로</b>"방향 세 개를 각각 거친 시험판으로 만들어줘. 다듬지 말고."</p>
-    </li>
-    <li class="lp">
-      <div class="h"><span class="no">07</span><span class="en">SPELLS</span><span class="by">타릭 · 13:36–16:14</span></div>
-      <p>고칠 때마다 "이걸 스킬로 저장해"라고 시켜 두면 같은 실수를 두 번 고치지 않아도 된다. 스킬은 AI가 다음에 다시 꺼내 쓰는 지시 묶음이다. 로렌 탄이 만든 P-stack("show me your work", "teach me something")을 써도 되고 자기 것을 만들어도 된다. xQc는 "내 사전을 만드는 것 같다"고 했고, 타릭은 "네 주문(spells)"이라고 답했다.</p>
-      <p class="do"><b>바로</b>"지금 내가 고친 걸 규칙으로 저장해. 다음에 같은 상황이면 그대로 해."</p>
-    </li>
-    <li class="lp punch">
-      <div class="h"><span class="no">맨 아래</span><span class="en">IS IT FUN ?</span><span class="by">로렌 탄 · 19:54</span></div>
-      <p>통화의 마지막 한마디. "재미있나? 항상 스스로에게 이 질문을 해." xQc는 한 줄 띄우고 물음표를 잔뜩 붙여 맨 아래에 적었다. 그래픽은 나중에 얼마든지 고칠 수 있지만, 재미를 찾는 데 시간이 가장 오래 걸리기 때문이다. 게임이 아니라면 "이게 정말 쓸모 있나?"로 바꿔 물으면 된다.</p>
-      <p class="do"><b>바로</b>만드는 중간에 스스로 묻는다. "이거 재미있나?" (일이면 "이거 쓸모 있나?")</p>
-    </li>
-  </ol>
-</section>
-
-<section id="turn">
-  <h2>통화 전과 후</h2>
-  <p>영상의 엔딩 클립은 통화에서 들은 것이 실제 지시로 바뀐 장면이다. xQc는 AI로 만든 레이싱 게임을 직접 몰면서 바뀐 점을 대조해 보여준다.</p>
-  <table>
-    <thead>
-      <tr><th>항목</th><th>통화 전</th><th>통화 후</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>지시</td><td class="muted">"깃? 뭔지 모르겠지만 그냥 해" <span class="small">(1:30)</span></td><td>이름을 묻고, 참고 이미지를 준다 <span class="small">(2:39–3:18)</span></td></tr>
-      <tr><td>방향</td><td class="muted">직접 다 만들고 아쉬운 점을 말로 고침</td><td>스타일이 다른 시험판 네 개를 받아 고름 <span class="small">(23:54)</span></td></tr>
-      <tr><td>수정</td><td class="muted">값 하나 바꾸려면 다시 시킴</td><td>게임 안 조절판으로 직접 만짐 <span class="small">(23:19)</span></td></tr>
-      <tr><td>반복</td><td class="muted">같은 실수를 매번 다시 고침</td><td>고친 것을 스킬로 저장 <span class="small">(15:34)</span></td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section id="glossary" class="card">
-  <h2>용어 사전</h2>
-  <details class="term"><summary>깃 (Git)</summary><div class="body">파일이 바뀐 내용을 기록해 두고, 여러 사람이 같은 버전으로 일하게 맞춰주는 도구. xQc가 말한 "모두 최신 버전을 받고 다시 일하자"는 체크포인트가 깃이 하는 일이다. (1:43)</div></details>
-  <details class="term"><summary>코덱스 (Codex)</summary><div class="body">오픈AI의 코딩 에이전트. xQc는 이걸로 공포 게임을 만들고 있었다.</div></details>
-  <details class="term"><summary>아스트라 (Astra)</summary><div class="body">영상에서 xQc가 자기 게임 제작 환경을 부르는 이름. 정확히 무엇을 가리키는지는 영상이 설명하지 않는다(확인 못 함).</div></details>
-  <details class="term"><summary>레이지 프롬프트 (lazy prompt)</summary><div class="body">생각나는 대로 길게 쏟아내는 지시 방식. 통화에 나온 사람들이 이렇게 불렀다.</div></details>
-  <details class="term"><summary>엔트로피 (entropy)</summary><div class="body">타릭의 표현으로, 지시에 담긴 새 정보의 양. 길게 쏟아낼수록 AI가 생각할 것이 많아져 평범한 결과를 피한다.</div></details>
-  <details class="term"><summary>스웜 (swarm)</summary><div class="body">AI 여러 개에게 일을 나눠 동시에 맡기는 것. (12:16)</div></details>
-  <details class="term"><summary>스킬 (skill)</summary><div class="body">AI가 다음에도 꺼내 쓸 수 있도록 저장해 둔 지시 묶음. (16:14)</div></details>
-  <details class="term"><summary>P-stack</summary><div class="body">로렌 탄이 만든 스킬 묶음. "show me your work", "teach me something" 같은 것들이 들어 있다.</div></details>
-  <details class="term"><summary>바이블 (bible)</summary><div class="body">게임의 아트 스타일·대본·참고 자료·아이디어를 한곳에 모은 작업 공간 문서. 새 대화마다 AI가 이걸 읽는다.</div></details>
-  <details class="term"><summary>조절판 · 디버그 메뉴</summary><div class="body">결과물 안에서 단축키로 열어 상수(중력 등)를 직접 바꾸는 패널.</div></details>
-  <details class="term"><summary>스토리보드</summary><div class="body">장면을 그림으로 늘어놓은 판. 여기서는 AI가 만든 후보를 늘어놓고 고르는 판 전반을 뜻한다.</div></details>
-  <details class="term"><summary>Grok Bot</summary><div class="body">로렌 탄이 속한 팀. 영상 제목과 설명에 이렇게 적혀 있다.</div></details>
-</section>
-
-<section id="today" class="card">
-  <h2>오늘부터</h2>
-  <p class="small muted">클로드 코드·코덱스 같은 에이전트에게 일을 맡길 때 그대로 써 볼 수 있는 것들.</p>
-  <div class="check"><input type="checkbox" id="c1"><label for="c1">에이전트에게 "내가 고칠 때마다 스킬로 저장해"라고 말해두기</label></div>
-  <div class="check"><input type="checkbox" id="c2"><label for="c2">지금 하는 일의 참고 이미지 3~5장 모아두기</label></div>
-  <div class="check"><input type="checkbox" id="c3"><label for="c3">기획·대본·참고·아이디어를 폴더 하나에 모으고, 대화 시작마다 읽히기</label></div>
-  <div class="check"><input type="checkbox" id="c4"><label for="c4">결과물에 "F5로 여는 설정 패널"을 달아 달라고 하기</label></div>
-  <div class="check"><input type="checkbox" id="c5"><label for="c5">방향이 안 보이면 "시험판 5개, 다듬지 말고" 시키기</label></div>
-  <div class="check"><input type="checkbox" id="c6"><label for="c6">후보를 한 판에 놓고 고르게 해달라고 하기</label></div>
-  <div class="check"><input type="checkbox" id="c7"><label for="c7">용어를 모르면 "네가 아는 단어로 알려줘"라고 묻기</label></div>
-  <div class="check"><input type="checkbox" id="c8"><label for="c8">만들다가 중간에 "이거 재미있나?" 스스로 물어보기</label></div>
-</section>
-
-<section id="quotes">
-  <h2>원문 인용</h2>
-  <blockquote>
-    <p>"Do the git thing. I don't know what it is, but just do that."</p>
-    <p class="small muted">xQc, 1:30 — 영상이 여는 첫 장면</p>
-  </blockquote>
-  <blockquote>
-    <p>"I don't know the terminology for graphics. Tell me."</p>
-    <p class="small muted">로렌 탄이 알려준 문장, 2:39</p>
-  </blockquote>
-  <blockquote>
-    <p>"Every time I correct you, save it as a skill."</p>
-    <p class="small muted">타릭, 15:34</p>
-  </blockquote>
-  <blockquote>
-    <p>"Is it fun? Always ask yourself this question."</p>
-    <p class="small muted">로렌 탄, 19:54 — 통화의 마지막 한마디</p>
-  </blockquote>
-</section>
-
-<footer>
-  <p>출처: <a href="https://www.youtube.com/watch?v=X7fSaiqFmyM">YouTube 원본 — AgentOS, 「용어를 몰라도 AI에게 정확히 일 시키는 법」</a></p>
-  <p>영상에 인용된 xQc 원본 클립: <a href="https://youtu.be/C3nuKQN_JUE">xQc ASSEMBLES the AVENGERS of AI</a> · <a href="https://youtu.be/XFAKrSj0Ypk">xQc Tests the Sound Effects</a> · <a href="https://youtu.be/vel3iLiGhyc">xQc asks Grok &amp; ChatGPT Employees</a></p>
-  <p>영상 2026-12-15 게시 · 24분 47초 · 조회수 18,531 · 좋아요 300 (2026-12-16 확인)</p>
-  <p>한국어 자동 자막과 영상 화면을 근거로 정리했다. 자동 자막이 고유명사나 말끝을 잘못 받아 적은 부분이 있을 수 있고, 말로 설명되지 않고 화면에만 나온 내용은 빠져 있다. 이 방법의 효과를 보장하지는 않는다.</p>
-  <p>2026-12-16 기준.</p>
-</footer>
-</div>
 <script>
-var KEY='checks:'+location.pathname,saved={};
-try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-document.querySelectorAll('.check input').forEach(function(b){
-b.checked=!!saved[b.id];
-b.addEventListener('change',function(){saved[b.id]=b.checked;
-try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});});
-window.addEventListener('beforeprint',function(){
-document.querySelectorAll('details').forEach(function(d){d.open=true});});
+(function(){
+  var bar=document.getElementById('bar');
+  function onScroll(){
+    var h=document.documentElement;
+    var s=window.scrollY||h.scrollTop||document.body.scrollTop||0;
+    var m=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=Math.min(100,Math.max(0,s/m*100))+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  function fallbackCopy(t){
+    var ta=document.createElement('textarea');
+    ta.value=t; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  [].slice.call(document.querySelectorAll('.copybtn')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var box=btn.closest('.prompt');
+      var el=box?box.querySelector('.ptxt'):null;
+      if(!el) return;
+      var txt=el.innerText;
+      function done(){
+        btn.textContent='복사됨 ✓'; btn.classList.add('done');
+        setTimeout(function(){ btn.textContent='복사'; btn.classList.remove('done'); },1500);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,function(){ fallbackCopy(txt); done(); });
+      } else { fallbackCopy(txt); done(); }
+    });
+  });
+
+  var KEY='xqc7.';
+  var inputs=[].slice.call(document.querySelectorAll('#clist input[type=checkbox]'));
+  var cnt=document.getElementById('cnt');
+  var tot=document.getElementById('tot');
+  var clear=document.getElementById('clear');
+  if(tot) tot.textContent=inputs.length;
+  function render(){
+    if(!cnt) return;
+    var n=0; inputs.forEach(function(i){ if(i.checked) n++; });
+    cnt.textContent=n;
+  }
+  inputs.forEach(function(i){
+    var k=KEY+(i.dataset.key||'');
+    try{ if(localStorage.getItem(k)==='1') i.checked=true; }catch(e){}
+    i.addEventListener('change',function(){
+      try{ if(i.checked) localStorage.setItem(k,'1'); else localStorage.removeItem(k); }catch(e){}
+      render();
+    });
+  });
+  if(clear){
+    clear.addEventListener('click',function(){
+      inputs.forEach(function(i){
+        i.checked=false;
+        try{ localStorage.removeItem(KEY+(i.dataset.key||'')); }catch(e){}
+      });
+      render();
+    });
+  }
+  render();
+
+  window.addEventListener('beforeprint',function(){
+    [].slice.call(document.querySelectorAll('details')).forEach(function(d){ d.open=true; });
+  });
+})();
 </script>
 </body>
 </html>
