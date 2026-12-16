@@ -104,6 +104,17 @@
       letter-spacing: 0.02em;
       color: var(--muted);
     }
+    .range-selects {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .date-sep {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
     .date-select {
       height: 34px;
       max-width: 100%;
@@ -111,11 +122,35 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 0 10px;
+      padding: 0 8px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+    }
+    .quick-row {
+      display: inline-flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .quick-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quick-btn.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
     .date-hint {
       display: none;
@@ -127,6 +162,7 @@
       color: var(--accent);
     }
     .date-hint.show { display: inline-block; }
+    .date-hint.show-warn { background: var(--amber-soft); color: var(--amber); }
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -158,31 +194,90 @@
       background: var(--bg);
       padding: 6px 0 10px;
     }
-    .tab-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+    .src-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 4px;
+      padding: 6px 6px 5px;
       margin-bottom: 8px;
     }
-    .tab-btn {
-      border: none;
-      background: transparent;
+    .src-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px 5px;
+    }
+    .src-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .src-count {
+      margin-left: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .src-all {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--muted);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 9px;
       cursor: pointer;
-      transition: 0.15s ease;
     }
-    .tab-btn.active {
+    .src-all.on {
+      border-color: var(--text);
       background: var(--text);
       color: var(--surface);
+    }
+    .src-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .src-btn {
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 5px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.12s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      line-height: 1.25;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .src-btn::before {
+      content: "✓";
+      font-size: 11px;
+      font-weight: 900;
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+    }
+    .src-btn.on {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--surface);
+    }
+    .src-btn.on::before {
+      opacity: 1;
+      width: auto;
     }
     .filter-row {
       display: flex;
@@ -202,18 +297,6 @@
       font-family: inherit;
       font-size: 13.5px;
     }
-    .cat-select {
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 0 10px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      max-width: 170px;
-    }
     .chip-toggle {
       height: 36px;
       border-radius: 10px;
@@ -228,6 +311,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
     .chip-toggle.on {
       border-color: var(--green);
@@ -239,10 +323,80 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+    .cat-box {
+      margin-top: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 8px 8px;
+    }
+    .cat-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .cat-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .cat-note {
+      font-size: 10.5px;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+    .cat-all {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-all.on {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cat-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-chip.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .cat-empty {
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 2px 0;
+    }
     .list-info {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       font-size: 12px;
       color: var(--muted);
       margin: 4px 2px 10px;
@@ -335,6 +489,26 @@
       background: var(--amber-soft);
       color: var(--amber);
     }
+    .src-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .src-badge.us {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: transparent;
+    }
+    .src-badge.yt {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: transparent;
+    }
     .title {
       font-size: 15px;
       font-weight: 700;
@@ -351,6 +525,9 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+    }
+    .catch-meta {
+      white-space: nowrap;
     }
     .metrics {
       display: flex;
@@ -464,6 +641,12 @@
       padding: 40px 16px;
       color: var(--muted);
       font-size: 14px;
+      line-height: 1.6;
+    }
+    @media (max-width: 739px) {
+      .controls { position: static; }
+      .src-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .date-select { font-size: 12px; padding: 0 5px; }
     }
   </style>
 <style>.btn-primary{display:none!important}</style>
@@ -476,14 +659,24 @@
         <span class="live-pill" id="modeBadge">일간 06:00 자동 갱신</span>
       </div>
       <div class="date-row" id="dateRow">
-        <label class="date-label" for="date-select">기준일</label>
-        <select class="date-select" id="date-select" onchange="selectDate(this.value)"></select>
+        <span class="date-label">기간</span>
+        <div class="range-selects">
+          <select class="date-select" id="dateFrom" aria-label="시작일" onchange="onRangeSelect('from')"></select>
+          <span class="date-sep">~</span>
+          <select class="date-select" id="dateTo" aria-label="종료일" onchange="onRangeSelect('to')"></select>
+        </div>
+        <div class="quick-row">
+          <button type="button" class="quick-btn" id="quickLatest" onclick="setQuickRange('latest')">최신일</button>
+          <button type="button" class="quick-btn" id="quick3" onclick="setQuickRange(3)">최근 3일</button>
+          <button type="button" class="quick-btn" id="quick7" onclick="setQuickRange(7)">최근 7일</button>
+          <button type="button" class="quick-btn" id="quickAll" onclick="setQuickRange('all')">전체</button>
+        </div>
         <span class="date-hint" id="dateHint"></span>
       </div>
       <div class="meta" id="metaText">불러오는 중...</div>
       <div class="stats">
         <div class="stat">
-          <div class="stat-label">현재 탭 통과</div>
+          <div class="stat-label">현재 선택 통과</div>
           <div class="stat-val" id="statTotal">-</div>
         </div>
         <div class="stat">
@@ -498,28 +691,39 @@
     </div>
 
     <div class="controls">
-      <div class="tab-row" style="flex-wrap:wrap">
-        <button class="tab-btn active" id="tabShorts" onclick="setTab('shorts')">플레이보드 한국 쇼츠</button>
-        <button class="tab-btn" id="tabVideos" onclick="setTab('videos')">플레이보드 한국 롱폼</button>
-        <button class="tab-btn" id="tabUsShorts" onclick="setTab('usShorts')">플레이보드 미국 쇼츠</button>
-        <button class="tab-btn" id="tabUsVideos" onclick="setTab('usVideos')">플레이보드 미국 롱폼</button>
-        <button class="tab-btn" id="tabYtShorts" onclick="setTab('ytShorts')">유튜브 시크릿 쇼츠</button>
-        <button class="tab-btn" id="tabYtVideos" onclick="setTab('ytVideos')">유튜브 시크릿 롱폼</button>
+      <div class="src-wrap">
+        <div class="src-head">
+          <span class="src-title">목록 선택 <span class="src-count" id="srcCount"></span></span>
+          <button type="button" class="src-all" id="srcAllBtn" onclick="selectAllSources()">전체 선택</button>
+        </div>
+        <div class="src-row" id="srcRow">
+          <button type="button" class="src-btn" data-src="shorts" onclick="toggleSource('shorts')" aria-pressed="false">플레이보드 한국 쇼츠</button>
+          <button type="button" class="src-btn" data-src="videos" onclick="toggleSource('videos')" aria-pressed="false">플레이보드 한국 롱폼</button>
+          <button type="button" class="src-btn" data-src="usShorts" onclick="toggleSource('usShorts')" aria-pressed="false">플레이보드 미국 쇼츠</button>
+          <button type="button" class="src-btn" data-src="usVideos" onclick="toggleSource('usVideos')" aria-pressed="false">플레이보드 미국 롱폼</button>
+          <button type="button" class="src-btn" data-src="ytShorts" onclick="toggleSource('ytShorts')" aria-pressed="false">유튜브 시크릿 쇼츠</button>
+          <button type="button" class="src-btn" data-src="ytVideos" onclick="toggleSource('ytVideos')" aria-pressed="false">유튜브 시크릿 롱폼</button>
+        </div>
       </div>
       <div class="filter-row">
         <input class="search-input" id="searchInput" type="search" placeholder="제목·채널명 검색..." oninput="resetAndRender()" />
-        <select class="cat-select" id="catSelect" onchange="resetAndRender()">
-          <option value="ALL">전체 카테고리</option>
-        </select>
-        <button class="chip-toggle on" id="btnHideAd" onclick="toggleHideAd()">광고·브랜드 제외</button>
-        <button class="chip-toggle" id="btnOnlyNew" onclick="toggleOnlyNew()">신규만</button>
-        <button class="chip-toggle" id="btnRecent" onclick="toggleRecent()">최근 30일</button>
+        <button type="button" class="chip-toggle on" id="btnHideAd" onclick="toggleHideAd()">광고·브랜드 제외</button>
+        <button type="button" class="chip-toggle" id="btnOnlyNew" onclick="toggleOnlyNew()">신규만</button>
+        <button type="button" class="chip-toggle" id="btnRecent" onclick="toggleRecent()">최근 30일</button>
+      </div>
+      <div class="cat-box" id="catBox">
+        <div class="cat-head">
+          <span class="cat-label">세부 카테고리</span>
+          <button type="button" class="cat-all on" id="catAllBtn" onclick="clearCats()">전체</button>
+          <span class="cat-note">여러 개 선택 가능 · 고른 것 중 하나라도 포함</span>
+        </div>
+        <div class="cat-chips" id="catChips"></div>
       </div>
     </div>
 
     <div class="list-info">
       <span id="countInfo">0건</span>
-      <span>기준: 구독자 8만 미만 · 조회수 10만 이상 · 배수 내림차순</span>
+      <span>기준: 구독자 8만 미만 · 조회수 10만 이상 · 라이브 제외 · 배수 내림차순</span>
     </div>
 
     <div class="grid" id="listGrid"></div>
@@ -533,8 +737,57 @@
     const DATES = Array.isArray(window.PLAYBOARD_DATES) ? window.PLAYBOARD_DATES.slice() : [];
     window.PLAYBOARD_BY_DATE = window.PLAYBOARD_BY_DATE || {};
     const BY_DATE = window.PLAYBOARD_BY_DATE;
+
+    const SOURCES = [
+      { key: "shorts", badge: "한국 쇼츠", longForm: false, group: "pb", cls: "kr", label: "플레이보드 한국 쇼츠" },
+      { key: "videos", badge: "한국 롱폼", longForm: true, group: "pb", cls: "kr", label: "플레이보드 한국 롱폼" },
+      { key: "usShorts", badge: "미국 쇼츠", longForm: false, group: "pb", cls: "us", label: "플레이보드 미국 쇼츠" },
+      { key: "usVideos", badge: "미국 롱폼", longForm: true, group: "pb", cls: "us", label: "플레이보드 미국 롱폼" },
+      { key: "ytShorts", badge: "시크릿 쇼츠", longForm: false, group: "yt", cls: "yt", label: "유튜브 시크릿 쇼츠" },
+      { key: "ytVideos", badge: "시크릿 롱폼", longForm: true, group: "yt", cls: "yt", label: "유튜브 시크릿 롱폼" }
+    ];
+    const SOURCE_KEYS = SOURCES.map(s => s.key);
+    const SOURCE_MAP = {};
+    SOURCES.forEach(s => { SOURCE_MAP[s.key] = s; });
+    // 목록 묶음 표시용(실제 장르 필터가 아닌 전체 목록 표기)
+    const NON_FILTER_CATS = new Set(["전체", "미국 전체", "한국(KR)"]);
+
     let D = BASE;
-    let currentDate = "";
+    let rangeFrom = "";
+    let rangeTo = "";
+    let rangeSeq = 0;
+    let archivePromises = {};
+    let limit = 40;
+
+    let selectedSources = loadInitialSources();
+    let selectedCats = new Set(loadInitialCats());
+    let hideAd = sessionStorage.getItem("pb_hide_ad") !== "false";
+    let onlyNew = sessionStorage.getItem("pb_only_new") === "true";
+    let onlyRecent = sessionStorage.getItem("pb_only_recent") === "true";
+
+    function loadInitialSources() {
+      try {
+        const raw = sessionStorage.getItem("pb_sources");
+        if (raw != null) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return SOURCE_KEYS.filter(k => arr.includes(k));
+        }
+      } catch (e) {}
+      const oldTab = sessionStorage.getItem("pb_tab");
+      if (oldTab && SOURCE_MAP[oldTab]) return [oldTab];
+      return ["shorts"];
+    }
+
+    function loadInitialCats() {
+      try {
+        const raw = sessionStorage.getItem("pb_cats");
+        if (raw != null) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr.filter(c => typeof c === "string");
+        }
+      } catch (e) {}
+      return [];
+    }
 
     function baseDate() {
       const m = String(BASE.updatedAt || "").match(/(\d{4}-\d{2}-\d{2})/);
@@ -552,74 +805,226 @@
       return `${p[0]}.${String(p[1]).padStart(2, "0")}.${String(p[2]).padStart(2, "0")} (${wd})`;
     }
 
+    function shortDot(d) {
+      return String(d || "").slice(5).replace("-", ".");
+    }
+
+    function dayData(date) {
+      if (!date) return null;
+      if (date === baseDate()) return BASE;
+      return BY_DATE[date] || null;
+    }
+
+    function datesInRange(from, to) {
+      // DATES is newest-first, so the filtered result is also newest-first.
+      return DATES.filter(d => d >= from && d <= to);
+    }
+
     function buildDateOptions() {
       const list = DATES.length ? DATES : (baseDate() ? [baseDate()] : []);
-      const sel = document.getElementById("date-select");
       const row = document.getElementById("dateRow");
       if (row) row.style.display = list.length ? "" : "none";
       if (!list.length) return;
-      sel.innerHTML = list.map(d => `<option value="${d}">${dateLabel(d)}${isLatestDate(d) ? " · 최신" : ""}</option>`).join("");
-      sel.value = currentDate && list.includes(currentDate) ? currentDate : list[0];
+      const html = list.map(d => `<option value="${d}">${dateLabel(d)}${isLatestDate(d) ? " · 최신" : ""}</option>`).join("");
+      document.getElementById("dateFrom").innerHTML = html;
+      document.getElementById("dateTo").innerHTML = html;
     }
 
-    function applyDateData(data, date) {
-      if (!data) return;
-      D = data;
-      currentDate = date;
-      const sel = document.getElementById("date-select");
-      if (sel && sel.value !== date) sel.value = date;
-      const hint = document.getElementById("dateHint");
-      if (hint) {
-        const past = !isLatestDate(date);
-        hint.textContent = past ? "지난 기록" : "";
-        hint.classList.toggle("show", past);
+    function loadArchiveScript(date) {
+      if (BY_DATE[date] || date === baseDate()) return Promise.resolve(true);
+      if (archivePromises[date]) return archivePromises[date];
+      archivePromises[date] = new Promise(resolve => {
+        const s = document.createElement("script");
+        s.src = "archive-" + date + ".js";
+        s.async = true;
+        s.onload = () => {
+          if (BY_DATE[date]) resolve(true);
+          else { delete archivePromises[date]; resolve(false); }
+        };
+        s.onerror = () => { s.remove(); delete archivePromises[date]; resolve(false); };
+        document.head.appendChild(s);
+      });
+      return archivePromises[date];
+    }
+
+    function mergeSource(key, daysDesc) {
+      const map = new Map();
+      for (const d of daysDesc) {
+        const day = dayData(d);
+        if (!day) continue;
+        const arr = day[key] || [];
+        for (const x of arr) {
+          if (!x || !x.id) continue;
+          const cur = map.get(x.id);
+          if (!cur) {
+            map.set(x.id, Object.assign({}, x, {
+              isNew: !!x.isNew,
+              lists: Array.isArray(x.lists) ? x.lists.slice() : [],
+              cats: Array.isArray(x.cats) ? x.cats.slice() : [],
+              _dates: [d]
+            }));
+          } else {
+            // newest day stays the base record; union the flags/categories/lists
+            if (x.isNew) cur.isNew = true;
+            if (Array.isArray(x.lists)) for (const l of x.lists) if (!cur.lists.includes(l)) cur.lists.push(l);
+            if (Array.isArray(x.cats)) for (const c of x.cats) if (!cur.cats.includes(c)) cur.cats.push(c);
+            if (!cur._dates.includes(d)) cur._dates.push(d);
+            if ((!cur.summary || !cur.summary.length) && x.summary && x.summary.length) cur.summary = x.summary;
+            if ((!cur.comments || !cur.comments.length) && x.comments && x.comments.length) cur.comments = x.comments;
+            if (!cur.thumbnail && x.thumbnail) cur.thumbnail = x.thumbnail;
+            if (!cur.publishedAt && x.publishedAt) cur.publishedAt = x.publishedAt;
+          }
+        }
       }
+      return Array.from(map.values());
+    }
+
+    function mergeDays(daysDesc) {
+      const newest = dayData(daysDesc[0]) || BASE;
+      const out = {
+        updatedAt: newest.updatedAt,
+        period: newest.period,
+        chartMeta: newest.chartMeta,
+        ytMeta: newest.ytMeta,
+        _days: daysDesc.slice(),
+        _failed: []
+      };
+      for (const key of SOURCE_KEYS) out[key] = mergeSource(key, daysDesc);
+      return out;
+    }
+
+    function applyRangeData(days, failed) {
+      D = mergeDays(days);
+      D._failed = failed || [];
       limit = 40;
       populateCats();
       render();
+      const hint = document.getElementById("dateHint");
+      if (!hint) return;
+      if (D._failed.length) {
+        hint.textContent = `일부 날짜를 불러오지 못했어요 (${D._failed.map(shortDot).join(", ")})`;
+        hint.classList.add("show", "show-warn");
+      } else if (days.length > 1) {
+        hint.textContent = `${days.length}일 합산`;
+        hint.classList.add("show");
+        hint.classList.remove("show-warn");
+      } else if (!isLatestDate(days[0])) {
+        hint.textContent = "지난 기록";
+        hint.classList.add("show");
+        hint.classList.remove("show-warn");
+      } else {
+        hint.textContent = "";
+        hint.classList.remove("show", "show-warn");
+      }
     }
 
-    function selectDate(date) {
-      if (!date) return;
-      sessionStorage.setItem("pb_date", date);
-      if (date === currentDate) return;
-      if (BY_DATE[date]) { applyDateData(BY_DATE[date], date); return; }
-      if (date === baseDate()) { applyDateData(BASE, date); return; }
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
-      const hint = document.getElementById("dateHint");
-      if (hint) { hint.textContent = "불러오는 중…"; hint.classList.add("show"); }
-      const s = document.createElement("script");
-      s.src = "archive-" + date + ".js";
-      s.onload = () => {
-        if (BY_DATE[date]) applyDateData(BY_DATE[date], date);
-        else dateLoadFailed(date);
+    function updateQuickButtons() {
+      if (!DATES.length) return;
+      const latest = DATES[0];
+      const earliest = DATES[DATES.length - 1];
+      const count = datesInRange(rangeFrom, rangeTo).length;
+      const set = (id, on) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("on", on);
       };
-      s.onerror = () => dateLoadFailed(date);
-      document.head.appendChild(s);
+      set("quickLatest", rangeFrom === latest && rangeTo === latest);
+      set("quick3", rangeTo === latest && count === Math.min(3, DATES.length));
+      set("quick7", rangeTo === latest && count === Math.min(7, DATES.length));
+      set("quickAll", rangeFrom === earliest && rangeTo === latest);
     }
 
-    function dateLoadFailed(date) {
+    function applyRangeSelection(from, to) {
+      if (!DATES.length) {
+        const days = baseDate() ? [baseDate()] : [];
+        if (days.length) applyRangeData(days, []);
+        return;
+      }
+      if (!DATES.includes(from)) from = DATES[DATES.length - 1];
+      if (!DATES.includes(to)) to = DATES[0];
+      if (from > to) { const t = from; from = to; to = t; }
+      rangeFrom = from;
+      rangeTo = to;
+      const fromSel = document.getElementById("dateFrom");
+      const toSel = document.getElementById("dateTo");
+      if (fromSel) fromSel.value = rangeFrom;
+      if (toSel) toSel.value = rangeTo;
+      try { sessionStorage.setItem("pb_range", JSON.stringify({ from: rangeFrom, to: rangeTo })); } catch (e) {}
+      updateQuickButtons();
+
+      const seq = ++rangeSeq;
+      const days = datesInRange(rangeFrom, rangeTo);
+      const pending = days.filter(d => d !== baseDate() && !BY_DATE[d]);
       const hint = document.getElementById("dateHint");
-      if (hint) { hint.textContent = "이 날짜를 불러오지 못했어요"; hint.classList.add("show"); }
-      const sel = document.getElementById("date-select");
-      if (sel) sel.value = currentDate || baseDate();
+      if (pending.length && hint) {
+        hint.textContent = "불러오는 중…";
+        hint.classList.add("show");
+        hint.classList.remove("show-warn");
+      }
+      if (!pending.length) {
+        const failed = days.filter(d => !dayData(d));
+        const loaded = days.filter(d => !!dayData(d));
+        if (loaded.length) applyRangeData(loaded, failed);
+        return;
+      }
+      Promise.all(pending.map(loadArchiveScript)).then(() => {
+        if (seq !== rangeSeq) return;
+        const failed = days.filter(d => !dayData(d));
+        const loaded = days.filter(d => !!dayData(d));
+        if (!loaded.length) {
+          if (hint) {
+            hint.textContent = "이 기간을 불러오지 못했어요";
+            hint.classList.add("show", "show-warn");
+          }
+          return;
+        }
+        applyRangeData(loaded, failed);
+      });
     }
 
-    function restoreDate() {
-      const list = DATES.length ? DATES : (baseDate() ? [baseDate()] : []);
-      const saved = sessionStorage.getItem("pb_date");
-      const target = (saved && list.includes(saved)) ? saved : list[0];
-      if (!target) return;
-      if (target === baseDate() && !BY_DATE[target]) applyDateData(BASE, target);
-      else selectDate(target);
+    function onRangeSelect(which) {
+      const fromSel = document.getElementById("dateFrom");
+      const toSel = document.getElementById("dateTo");
+      let from = fromSel.value;
+      let to = toSel.value;
+      if (from > to) {
+        // Flip so the range always stays valid.
+        if (which === "from") to = from;
+        else from = to;
+      }
+      applyRangeSelection(from, to);
     }
 
-    let currentTab = sessionStorage.getItem("pb_tab") || "shorts";
-    if (!["shorts", "videos", "usShorts", "usVideos", "ytShorts", "ytVideos"].includes(currentTab)) currentTab = "shorts";
-    let hideAd = sessionStorage.getItem("pb_hide_ad") !== "false";
-    let onlyNew = sessionStorage.getItem("pb_only_new") === "true";
-    let onlyRecent = sessionStorage.getItem("pb_only_recent") === "true";
-    let limit = 40;
+    function setQuickRange(kind) {
+      if (!DATES.length) return;
+      const latest = DATES[0];
+      const earliest = DATES[DATES.length - 1];
+      if (kind === "latest") { applyRangeSelection(latest, latest); return; }
+      if (kind === "all") { applyRangeSelection(earliest, latest); return; }
+      const n = Math.min(Number(kind) || 1, DATES.length);
+      applyRangeSelection(DATES[n - 1], latest);
+    }
+
+    function restoreRange() {
+      if (!DATES.length) {
+        const days = baseDate() ? [baseDate()] : [];
+        if (days.length) applyRangeData(days, []);
+        return;
+      }
+      let from = DATES[0];
+      let to = DATES[0];
+      try {
+        const saved = JSON.parse(sessionStorage.getItem("pb_range") || "null");
+        if (saved && DATES.includes(saved.from) && DATES.includes(saved.to)) {
+          from = saved.from;
+          to = saved.to;
+          if (from > to) { const t = from; from = to; to = t; }
+        } else {
+          const old = sessionStorage.getItem("pb_date");
+          if (old && DATES.includes(old)) { from = old; to = old; }
+        }
+      } catch (e) {}
+      applyRangeSelection(from, to);
+    }
 
     function fmtNum(n) {
       if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
@@ -645,37 +1050,119 @@
     }
 
     function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    function getTabItems() {
-      if (currentTab === "shorts") return D.shorts || [];
-      if (currentTab === "videos") return D.videos || [];
-      if (currentTab === "usShorts") return D.usShorts || [];
-      if (currentTab === "usVideos") return D.usVideos || [];
-      if (currentTab === "ytShorts") return D.ytShorts || [];
-      return D.ytVideos || [];
+    function getCombinedItems() {
+      const map = new Map();
+      for (const key of SOURCE_KEYS) {
+        if (!selectedSources.includes(key)) continue;
+        const src = SOURCE_MAP[key];
+        const arr = D[key] || [];
+        for (const x of arr) {
+          if (!x || !x.id) continue;
+          let cur = map.get(x.id);
+          if (!cur) {
+            cur = Object.assign({}, x, {
+              cats: Array.isArray(x.cats) ? x.cats.slice() : [],
+              lists: Array.isArray(x.lists) ? x.lists.slice() : [],
+              _dates: Array.isArray(x._dates) ? x._dates.slice() : [],
+              _sources: [key],
+              _badges: [{ label: src.badge, cls: src.cls }],
+              _longForm: src.longForm
+            });
+            map.set(x.id, cur);
+          } else {
+            // Same video can appear in two selected lists (e.g. 플레이보드 + 유튜브 시크릿): merge into one card.
+            if (!cur._sources.includes(key)) {
+              cur._sources.push(key);
+              cur._badges.push({ label: src.badge, cls: src.cls });
+            }
+            cur._longForm = cur._longForm || src.longForm;
+            if ((Number(x.ratio) || 0) > (Number(cur.ratio) || 0)) cur.ratio = x.ratio;
+            if (x.isNew) cur.isNew = true;
+            for (const c of (x.cats || [])) if (!cur.cats.includes(c)) cur.cats.push(c);
+            for (const l of (x.lists || [])) if (!cur.lists.includes(l)) cur.lists.push(l);
+            for (const d of (x._dates || [])) if (!cur._dates.includes(d)) cur._dates.push(d);
+            if ((!cur.summary || !cur.summary.length) && x.summary && x.summary.length) cur.summary = x.summary;
+            if ((!cur.comments || !cur.comments.length) && x.comments && x.comments.length) cur.comments = x.comments;
+            if (!cur.thumbnail && x.thumbnail) cur.thumbnail = x.thumbnail;
+            if (!cur.publishedAt && x.publishedAt) cur.publishedAt = x.publishedAt;
+          }
+        }
+      }
+      return Array.from(map.values()).sort((a, b) => (Number(b.ratio) || 0) - (Number(a.ratio) || 0));
+    }
+
+    function availableCats() {
+      const set = new Set();
+      for (const key of SOURCE_KEYS) {
+        if (!selectedSources.includes(key)) continue;
+        for (const x of (D[key] || [])) {
+          for (const c of (x.cats || [])) {
+            if (!NON_FILTER_CATS.has(c)) set.add(c);
+          }
+        }
+      }
+      return Array.from(set).sort((a, b) => a.localeCompare(b, "ko"));
     }
 
     function populateCats() {
-      const items = getTabItems();
-      const set = new Set();
-      items.forEach(x => (x.cats || []).forEach(c => set.add(c)));
-      const sel = document.getElementById("catSelect");
-      const prev = sel.value;
-      sel.innerHTML = '<option value="ALL">전체 카테고리</option>';
-      Array.from(set).sort().forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = c;
-        opt.textContent = c;
-        sel.appendChild(opt);
-      });
-      if (Array.from(set).includes(prev)) sel.value = prev;
+      const cats = availableCats();
+      const valid = new Set(cats);
+      let changed = false;
+      for (const c of Array.from(selectedCats)) {
+        if (!valid.has(c)) { selectedCats.delete(c); changed = true; }
+      }
+      if (changed) {
+        try { sessionStorage.setItem("pb_cats", JSON.stringify(Array.from(selectedCats))); } catch (e) {}
+      }
+      const chips = document.getElementById("catChips");
+      const allBtn = document.getElementById("catAllBtn");
+      if (!cats.length) {
+        chips.innerHTML = `<span class="cat-empty">${selectedSources.length ? "이 목록에는 세부 카테고리가 없어요." : "목록을 선택하면 카테고리가 표시돼요."}</span>`;
+        if (allBtn) allBtn.classList.add("on");
+        return;
+      }
+      chips.innerHTML = cats.map(c =>
+        `<button type="button" class="cat-chip${selectedCats.has(c) ? " on" : ""}" data-cat="${escapeHtml(c)}" onclick="toggleCat(this.dataset.cat)">${escapeHtml(c)}</button>`
+      ).join("");
+      if (allBtn) allBtn.classList.toggle("on", selectedCats.size === 0);
     }
 
-    function setTab(tab) {
-      currentTab = tab;
-      sessionStorage.setItem("pb_tab", tab);
+    function toggleCat(cat) {
+      if (!cat) return;
+      if (selectedCats.has(cat)) selectedCats.delete(cat);
+      else selectedCats.add(cat);
+      try { sessionStorage.setItem("pb_cats", JSON.stringify(Array.from(selectedCats))); } catch (e) {}
+      limit = 40;
+      populateCats();
+      render();
+    }
+
+    function clearCats() {
+      selectedCats.clear();
+      try { sessionStorage.setItem("pb_cats", "[]"); } catch (e) {}
+      limit = 40;
+      populateCats();
+      render();
+    }
+
+    function toggleSource(key) {
+      if (!SOURCE_MAP[key]) return;
+      const i = selectedSources.indexOf(key);
+      if (i >= 0) selectedSources.splice(i, 1);
+      else selectedSources.push(key);
+      selectedSources = SOURCE_KEYS.filter(k => selectedSources.includes(k));
+      try { sessionStorage.setItem("pb_sources", JSON.stringify(selectedSources)); } catch (e) {}
+      limit = 40;
+      populateCats();
+      render();
+    }
+
+    function selectAllSources() {
+      selectedSources = SOURCE_KEYS.slice();
+      try { sessionStorage.setItem("pb_sources", JSON.stringify(selectedSources)); } catch (e) {}
       limit = 40;
       populateCats();
       render();
@@ -709,42 +1196,91 @@
       render();
     }
 
+    function buildMetaText(days) {
+      const hasPb = selectedSources.some(k => SOURCE_MAP[k].group === "pb");
+      const hasYt = selectedSources.some(k => SOURCE_MAP[k].group === "yt");
+      const hasKr = selectedSources.includes("shorts") || selectedSources.includes("videos");
+      const hasUs = selectedSources.includes("usShorts") || selectedSources.includes("usVideos");
+      const newest = dayData(days[0]) || D;
+      const multi = days.length > 1;
+      const prefix = multi ? `기간: ${shortDot(rangeFrom)} ~ ${shortDot(rangeTo)} (${days.length}일) · ` : "";
+      if (!selectedSources.length) {
+        return `${prefix}기준: ${newest.updatedAt} · 출처: playboard.co · youtube.com`;
+      }
+      if (hasYt && !hasPb) {
+        return `${prefix}기준: ${(newest.ytMeta && newest.ytMeta.date) || newest.updatedAt} · 비로그인 탐색 · 출처: youtube.com`;
+      }
+      if (hasPb && !hasYt) {
+        if (hasUs && !hasKr) {
+          return `${prefix}기준: ${newest.updatedAt} · 차트: ${(newest.chartMeta && newest.chartMeta.chartDate) || newest.period} · 광고·라이브 제외 · 출처: playboard.co`;
+        }
+        return `${prefix}기준: ${newest.updatedAt} · 대상 기간: ${newest.period} · 라이브 제외 · 출처: playboard.co`;
+      }
+      return `${prefix}기준: ${newest.updatedAt} · 차트: ${(newest.chartMeta && newest.chartMeta.chartDate) || newest.period} · 유튜브 비로그인 탐색 · 출처: playboard.co · youtube.com`;
+    }
+
+    function catchDateMeta(x) {
+      const ds = (x._dates || []).slice().sort();
+      if (!ds.length) return "";
+      const latest = ds[ds.length - 1];
+      const txt = ds.length > 1 ? `${shortDot(latest)} 포착 · ${ds.length}일` : `${shortDot(latest)} 포착`;
+      return `<span class="catch-meta" title="${escapeHtml(ds.join(", "))}">· 📌 ${escapeHtml(txt)}</span>`;
+    }
+
     function render() {
-      document.getElementById("tabShorts").classList.toggle("active", currentTab === "shorts");
-      document.getElementById("tabVideos").classList.toggle("active", currentTab === "videos");
-      document.getElementById("tabUsShorts").classList.toggle("active", currentTab === "usShorts");
-      document.getElementById("tabUsVideos").classList.toggle("active", currentTab === "usVideos");
-      document.getElementById("tabYtShorts").classList.toggle("active", currentTab === "ytShorts");
-      document.getElementById("tabYtVideos").classList.toggle("active", currentTab === "ytVideos");
+      document.querySelectorAll(".src-btn").forEach(btn => {
+        const on = selectedSources.includes(btn.dataset.src);
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      const cnt = document.getElementById("srcCount");
+      if (cnt) cnt.textContent = `${selectedSources.length}/${SOURCE_KEYS.length}`;
+      const allBtn = document.getElementById("srcAllBtn");
+      if (allBtn) allBtn.classList.toggle("on", selectedSources.length === SOURCE_KEYS.length);
       document.getElementById("btnHideAd").classList.toggle("on", hideAd);
       document.getElementById("btnOnlyNew").classList.toggle("on-new", onlyNew);
       document.getElementById("btnRecent").classList.toggle("on", onlyRecent);
+      const catAllBtn = document.getElementById("catAllBtn");
+      if (catAllBtn) catAllBtn.classList.toggle("on", selectedCats.size === 0);
 
-      const isYtTab = currentTab === "ytShorts" || currentTab === "ytVideos";
-      const isUsTab = currentTab === "usShorts" || currentTab === "usVideos";
-      const isLongForm = currentTab === "videos" || currentTab === "usVideos" || currentTab === "ytVideos";
-      const viewingPast = !!currentDate && !isLatestDate(currentDate);
+      const days = (D._days && D._days.length) ? D._days : (rangeFrom ? [rangeFrom] : (baseDate() ? [baseDate()] : []));
+      const multiDay = days.length > 1;
+      const newestInRange = days[0] || "";
+      const viewingPast = !!newestInRange && !isLatestDate(newestInRange);
       const badge = document.getElementById("modeBadge");
-      badge.textContent = viewingPast ? "지난 기록 보기" : "일간 06:00 자동 갱신";
-      badge.style.background = viewingPast ? "var(--amber-soft)" : "";
-      badge.style.color = viewingPast ? "var(--amber)" : "";
-      document.getElementById("metaText").textContent = isYtTab
-        ? `기준: ${(D.ytMeta && D.ytMeta.date) || D.updatedAt} · 비로그인 탐색 · 출처: youtube.com`
-        : isUsTab
-          ? `기준: ${D.updatedAt} · 차트: ${(D.chartMeta && D.chartMeta.chartDate) || D.period} · 광고·라이브 제외 · 출처: playboard.co`
-          : `기준: ${D.updatedAt} · 대상 기간: ${D.period} · 출처: playboard.co`;
+      if (viewingPast) {
+        badge.textContent = multiDay ? `지난 기록 ${days.length}일` : "지난 기록 보기";
+        badge.style.background = "var(--amber-soft)";
+        badge.style.color = "var(--amber)";
+      } else if (multiDay) {
+        badge.textContent = `기간 조회 ${days.length}일`;
+        badge.style.background = "";
+        badge.style.color = "";
+      } else {
+        badge.textContent = "일간 06:00 자동 갱신";
+        badge.style.background = "";
+        badge.style.color = "";
+      }
+      document.getElementById("metaText").textContent = buildMetaText(days);
 
-      const raw = getTabItems();
+      const raw = getCombinedItems();
       const creatorCount = raw.filter(x => !isBranded(x)).length;
       const newCount = raw.filter(x => x.isNew).length;
-
       document.getElementById("statTotal").textContent = raw.length.toLocaleString();
       document.getElementById("statCreator").textContent = creatorCount.toLocaleString();
       document.getElementById("statNew").textContent = newCount.toLocaleString();
 
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const cat = document.getElementById("catSelect").value;
+      const grid = document.getElementById("listGrid");
+      const moreBtn = document.getElementById("loadMoreBtn");
+      if (selectedSources.length === 0) {
+        document.getElementById("countInfo").textContent = "0건";
+        grid.innerHTML = `<div class="empty">위에서 볼 목록을 하나 이상 선택해 주세요.<br>한국 쇼츠·롱폼처럼 여러 개를 같이 켜도 됩니다.</div>`;
+        moreBtn.style.display = "none";
+        return;
+      }
 
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const catSet = selectedCats;
       const nowMs = Date.now();
       const filtered = raw.filter(x => {
         if (hideAd && isBranded(x)) return false;
@@ -754,9 +1290,9 @@
           const dt = Date.parse(x.publishedAt);
           if (isNaN(dt) || (nowMs - dt) > 30 * 86400000) return false;
         }
-        if (cat !== "ALL" && !(x.cats || []).includes(cat)) return false;
+        if (catSet.size > 0 && !(x.cats || []).some(c => catSet.has(c))) return false;
         if (q) {
-          const hay = (x.title + " " + x.channel).toLowerCase();
+          const hay = ((x.title || "") + " " + (x.channel || "")).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -764,22 +1300,27 @@
 
       document.getElementById("countInfo").textContent = `표시 ${Math.min(limit, filtered.length)} / 총 ${filtered.length}건`;
 
-      const grid = document.getElementById("listGrid");
       if (filtered.length === 0) {
+        const rangeTxt = multiDay ? `${shortDot(rangeFrom)} ~ ${shortDot(rangeTo)} ` : (newestInRange ? `${dateLabel(newestInRange)} ` : "");
         const msg = raw.length === 0
-          ? `${currentDate ? dateLabel(currentDate) + " " : ""}기록에는 이 탭 데이터가 없어요.`
+          ? `${rangeTxt}기록에는 선택한 목록 데이터가 없어요.`
           : "조건에 맞는 영상이 없어요.";
         grid.innerHTML = `<div class="empty">${escapeHtml(msg)}</div>`;
-        document.getElementById("loadMoreBtn").style.display = "none";
+        moreBtn.style.display = "none";
         return;
       }
 
+      const mixedSources = selectedSources.length > 1;
       const slice = filtered.slice(0, limit);
       grid.innerHTML = slice.map((x, idx) => {
         const promptMsg = encodeURIComponent(`플레이보드 레이더에서 본 '${x.title}' (${x.url}) 스타일로 내 채널용 첫 영상 콘셉트 짜줘`);
-        const catsHtml = (x.cats || []).slice(0, 3).map(c => `<span class="cat-tag">${escapeHtml(c)}</span>`).join("");
+        const catsHtml = (x.cats || []).filter(c => !NON_FILTER_CATS.has(c)).slice(0, 4).map(c => `<span class="cat-tag">${escapeHtml(c)}</span>`).join("");
+        const srcBadgesHtml = mixedSources
+          ? (x._badges || []).map(b => `<span class="src-badge ${escapeHtml(b.cls)}">${escapeHtml(b.label)}</span>`).join("")
+          : "";
         let insightHtml = "";
-        const showSummary = isLongForm && x.summary && x.summary.length;
+        const isLongFormCard = !!x._longForm;
+        const showSummary = isLongFormCard && x.summary && x.summary.length;
         const showComments = x.comments && x.comments.length;
         if (showSummary || showComments) {
           const sumLines = showSummary ? (Array.isArray(x.summary) ? x.summary : String(x.summary).split(/\n+|(?<=\.)\s+/).map(s => s.trim()).filter(Boolean)) : [];
@@ -810,6 +1351,7 @@
               <div class="badges">
                 <span class="rank-num">#${idx + 1}</span>
                 <span class="ratio-badge">${Number(x.ratio).toLocaleString("ko-KR")}배</span>
+                ${srcBadgesHtml}
                 ${x.isNew ? '<span class="new-badge">NEW</span>' : ''}
                 ${isBranded(x) ? '<span class="ad-badge">브랜드/광고</span>' : ''}
               </div>
@@ -818,6 +1360,7 @@
             <div class="channel-row">
               <span>${escapeHtml(x.channel || "-")}</span>
               ${x.publishedAt ? `<span>· 📅 ${escapeHtml(x.publishedAt)} 업로드</span>` : ""}
+              ${multiDay ? catchDateMeta(x) : ""}
             </div>
             <div class="metrics">
               <span><b>구독자</b>${fmtNum(x.subs)}</span>
@@ -833,7 +1376,6 @@
         `;
       }).join("");
 
-      const moreBtn = document.getElementById("loadMoreBtn");
       if (filtered.length > limit) {
         moreBtn.style.display = "block";
         moreBtn.textContent = `더 보기 (${filtered.length - limit}건 남음)`;
@@ -843,9 +1385,7 @@
     }
 
     buildDateOptions();
-    populateCats();
-    render();
-    restoreDate();
+    restoreRange();
   </script>
 </body>
 </html>
