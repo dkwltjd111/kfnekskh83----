@@ -643,20 +643,263 @@
       font-size: 14px;
       line-height: 1.6;
     }
+    /* ===== 수집 기준 · 피드백 (2026-12-16) ===== */
+    .hdr-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .hdr-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .hdr-btn .cnt {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .fb {
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .fb-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .fb-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      padding: 0 8px;
+    }
+    .fb-btn.up.on {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .fb-btn.down.on {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .fb-reason {
+      width: 100%;
+      min-width: 0;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+    .fb-status {
+      font-size: 10.5px;
+      color: var(--muted);
+      min-height: 13px;
+    }
+    .fb-status.ok { color: var(--green); }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      background: rgba(8, 10, 14, 0.55);
+      padding: 0 12px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal.open {
+      display: block;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      margin: 22px auto calc(22px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .modal-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 14px 15px calc(18px + env(safe-area-inset-bottom));
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .crit-sec {
+      margin: 0 0 15px;
+    }
+    .crit-sec:last-child { margin-bottom: 0; }
+    .crit-sec h3 {
+      margin: 0 0 5px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .crit-sec p { margin: 2px 0; }
+    .crit-sec ul { margin: 3px 0 0; padding-left: 17px; }
+    .crit-sec li { margin: 3px 0; }
+    .pill-note {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      margin-right: 4px;
+      vertical-align: 1px;
+    }
+    .crit-check {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .fb-sync {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .fb-sync.ok { color: var(--green); }
+    .fb-sync.warn { color: var(--amber); }
+    .fb-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .fb-token {
+      width: 100%;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+    .fb-list { display: flex; flex-direction: column; gap: 6px; }
+    .fb-item {
+      display: grid;
+      grid-template-columns: 22px 1fr 26px;
+      gap: 6px;
+      align-items: start;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-2);
+      font-size: 12px;
+    }
+    .fb-item .v { font-size: 13px; line-height: 1.3; }
+    .fb-item .t { font-weight: 700; line-height: 1.4; word-break: break-word; }
+    .fb-item .r { color: var(--muted); font-size: 11.5px; }
+    .fb-item .d { color: var(--muted); font-size: 10.5px; }
+    .fb-item .x {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .fb-text {
+      width: 100%;
+      margin-top: 7px;
+      min-height: 68px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      display: block;
+      -webkit-user-select: text;
+      user-select: text;
+    }
     @media (max-width: 739px) {
       .controls { position: static; }
       .src-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .date-select { font-size: 12px; padding: 0 5px; }
     }
   </style>
-<style>.btn-primary{display:none!important}</style>
 </head>
 <body>
   <div class="wrap">
     <div class="header">
       <div class="title-row">
         <h1>📊 플레이보드 일간 레이더</h1>
-        <span class="live-pill" id="modeBadge">일간 06:00 자동 갱신</span>
+        <div class="hdr-btns">
+          <span class="live-pill" id="modeBadge">일간 06:00 자동 갱신</span>
+          <button type="button" class="hdr-btn" id="btnCriteria" onclick="openModal('crit')">📋 수집 기준</button>
+          <button type="button" class="hdr-btn" id="btnFb" onclick="openModal('fb')">👍👎 피드백 <span class="cnt" id="fbCount">0</span></button>
+        </div>
       </div>
       <div class="date-row" id="dateRow">
         <span class="date-label">기간</span>
@@ -728,6 +971,102 @@
 
     <div class="grid" id="listGrid"></div>
     <button class="load-more" id="loadMoreBtn" onclick="showMore()" style="display:none;">더 보기</button>
+  </div>
+
+  <!-- 수집 기준 모달 -->
+  <div class="modal" id="critModal" onclick="if (event.target === this) closeModal('crit')">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="critTitle">
+      <div class="modal-head">
+        <span class="modal-title" id="critTitle">📋 지금 적용 중인 수집 기준</span>
+        <button type="button" class="modal-x" onclick="closeModal('crit')" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="crit-sec">
+          <h3>① 플레이보드 일간 차트 (매일 06:00 KST 갱신)</h3>
+          <p><span class="pill-note">한국 12개 목록</span>롱폼 6 — 전체 · 인물/블로그 · 노하우/스타일 · 과학기술 · 교육 · 엔터테인먼트</p>
+          <p>쇼츠 6 — 전체 · 인물/블로그 · 코메디 · 노하우/스타일 · 스포츠 · 엔터테인먼트</p>
+          <p><span class="pill-note">미국 2개 목록</span>롱폼 전체 100위 · 쇼츠 전체 100위</p>
+          <p class="fb-hint">차트는 직전 완료일(일간) 기준이고, 페이지는 그날 06:00에 수집된 결과를 보여 줍니다.</p>
+        </div>
+        <div class="crit-sec">
+          <h3>② 기본 통과 조건</h3>
+          <ul>
+            <li>구독자 <b>8만 명 미만</b></li>
+            <li>누적 조회수 <b>10만 회 이상</b></li>
+            <li><b>배수 = 누적 조회수 ÷ 현재 구독자</b> 내림차순 정렬</li>
+            <li>유튜브 시크릿 탐색은 <b>제목에 한글이 있는 영상</b>만</li>
+          </ul>
+        </div>
+        <div class="crit-sec">
+          <h3>③ 제외 규칙</h3>
+          <ul>
+            <li>롱폼(<code>videos</code>·<code>usVideos</code>·<code>ytVideos</code>)에서 <b>실시간 라이브 방송과 라이브 다시보기를 전부 제외</b></li>
+            <li><b>브랜드·광고 계정</b>은 데이터에 표시만 하고, 위 <b>광고·브랜드 제외</b> 토글로 화면에서 숨길 수 있습니다</li>
+            <li>같은 영상이 여러 목록·여러 날짜에 잡히면 영상 ID로 한 번만 표시</li>
+          </ul>
+        </div>
+        <div class="crit-sec">
+          <h3>④ 유튜브 시크릿 탐색 (한국, 하루 1회)</h3>
+          <ul>
+            <li><b>비로그인</b> 한국(KR · 한국어) 세션만 사용합니다.</li>
+            <li>① 홈 <b>전체</b> → ② <b>최근에 업로드된 동영상</b> 칩 → ③ 상단 <b>주제 칩</b>(요리 · 공예 · 관광 · 반려동물 · 팟캐스트 등) 순서로 돕니다.</li>
+            <li>쇼츠를 더 봐도 홈 피드가 새로고침되지 않는 것이 실측되어, 쇼츠 추가 시청은 쓰지 않습니다.</li>
+            <li><b>임의 키워드 검색으로 대체하지 않습니다.</b> 피드가 열리지 않으면 실패로 그대로 보고합니다.</li>
+            <li>이전 날짜에 보고한 영상(<code>seen</code>)은 다시 담지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="crit-sec">
+          <h3>⑤ 자동 검수 (수집·배포 전)</h3>
+          <ul>
+            <li>수집 시작 전 브라우저가 <b>비로그인</b>(상단에 '로그인' 버튼 노출)인지 확인</li>
+            <li>피드 수집 실패 시 <b>키워드 검색 대체 금지</b> · 실패 사유 그대로 보고</li>
+            <li>배포 전 <code>data.js</code> 검사 — 플레이보드 항목 중 <b>구독자 8만 이상 0건</b>, 롱폼 중 <b>라이브 방송 0건</b>이어야 통과</li>
+          </ul>
+        </div>
+        <div class="crit-sec">
+          <h3>⑥ 피드백 반영</h3>
+          <p>카드의 👍/👎와 이유 메모는 <code>dkwltjd111/life-data</code>의 <code>radar_feedback.json</code>에 쌓이고, 다음 날 05:30 수집 준비 때 읽어 필터와 추천 기준을 다듬는 데 씁니다.</p>
+        </div>
+        <div class="crit-check" id="critCheck">현재 화면 데이터 점검 중…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 피드백 모달 -->
+  <div class="modal" id="fbModal" onclick="if (event.target === this) closeModal('fb')">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+      <div class="modal-head">
+        <span class="modal-title" id="fbTitle">👍👎 내 피드백</span>
+        <button type="button" class="modal-x" onclick="closeModal('fb')" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="crit-sec">
+          <h3>저장 상태</h3>
+          <p class="fb-sync" id="fbSyncState">확인 중…</p>
+          <p class="fb-hint">👍/👎와 이유 메모는 이 브라우저에 먼저 저장되고, 토큰이 있으면 <b>dkwltjd111/life-data · radar_feedback.json</b>에 자동으로 올라갑니다. life.html(라이프 게임보드)에서 쓰던 토큰과 같은 것을 그대로 씁니다. 토큰이 없어도 저장된 피드백은 다음 날 05:30 수집 전에 수집 작업이 확인합니다.</p>
+        </div>
+        <div class="crit-sec">
+          <h3>GitHub 연결 (선택)</h3>
+          <input type="password" class="fb-token" id="fbToken" placeholder="github_pat_... (이 브라우저에만 저장)" autocomplete="off" />
+          <div class="fb-row" style="margin-top:6px;">
+            <button type="button" class="fb-btn" onclick="connectFbToken()">연결하고 올리기</button>
+            <button type="button" class="fb-btn" onclick="disconnectFbToken()">연결 해제</button>
+          </div>
+        </div>
+        <div class="crit-sec">
+          <h3>남긴 피드백 <span class="pill-note" id="fbSummary">0건</span></h3>
+          <div class="fb-list" id="fbList"><span class="fb-hint">아직 남긴 피드백이 없어요.</span></div>
+        </div>
+        <div class="crit-sec">
+          <h3>백업 · 전달</h3>
+          <div class="fb-row">
+            <button type="button" class="fb-btn" onclick="copyFb()">피드백 복사</button>
+            <a class="fb-btn" id="fbDownload" href="#" download="radar_feedback.json" onclick="return downloadFb()">파일로 저장</a>
+          </div>
+          <textarea class="fb-text" id="fbText" readonly placeholder="피드백 JSON — 길게 눌러 복사"></textarea>
+          <p class="fb-hint">휴대폰(미니앱)에서는 복사 버튼이 막힐 수 있어요. 아래 글자를 길게 눌러 전체 선택한 뒤 복사하거나 `파일로 저장`을 누르면 됩니다.</p>        </div>
+      </div>
+    </div>
   </div>
 
   <script src="dates.js"></script>
@@ -1053,6 +1392,373 @@
       return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
+    /* ===== 수집 기준 모달 (2026-12-16) ===== */
+    function openModal(kind) {
+      const el = document.getElementById(kind === "crit" ? "critModal" : "fbModal");
+      if (!el) return;
+      el.classList.add("open");
+      if (kind === "crit") refreshCritCheck();
+      else refreshFbModal();
+    }
+
+    function closeModal(kind) {
+      const el = document.getElementById(kind === "crit" ? "critModal" : "fbModal");
+      if (el) el.classList.remove("open");
+    }
+
+    // 현재 화면에 올라온 데이터가 수집 기준을 지켰는지 그 자리에서 점검한다.
+    function refreshCritCheck() {
+      const el = document.getElementById("critCheck");
+      if (!el) return;
+      let total = 0, over = 0, live = 0, longform = 0;
+      SOURCE_KEYS.forEach(function (k) {
+        const arr = D[k] || [];
+        const isLong = !!(SOURCE_MAP[k] && SOURCE_MAP[k].longForm);
+        arr.forEach(function (x) {
+          total++;
+          if (isLong) longform++;
+          if ((Number(x.subs) || 0) >= 80000) over++;
+          if (isLong && (x.isLive === true || x.live === true)) live++;
+        });
+      });
+      const days = (D._days && D._days.length) ? D._days.length : 1;
+      const mark = (n) => n === 0 ? '0건 ✓' : n + '건 (확인 필요)';
+      el.innerHTML = '<b>현재 화면 데이터 점검</b> · ' + days + '일치 ' + total.toLocaleString() + '편 중 구독자 8만 이상 <b style="color:' + (over ? 'var(--accent)' : 'var(--green)') + '">' + mark(over) + '</b> · 롱폼 ' + longform.toLocaleString() + '편 중 라이브 <b style="color:' + (live ? 'var(--accent)' : 'var(--green)') + '">' + mark(live) + '</b>';
+    }
+
+    /* ===== 카드별 👍/👎 피드백 (2026-12-16) =====
+       - 항상 localStorage(pb_fb_<영상ID>)에 저장한다.
+       - 토큰이 있으면 dkwltjd111/life-data/radar_feedback.json 에도 올린다.
+       - 토큰은 life.html·life-vision-reset과 같은 키(lgb_gh_config)를 그대로 쓴다. */
+    const GH_CFG_KEY = "lgb_gh_config";
+    const GH_REPO = "dkwltjd111/life-data";
+    const GH_RADAR_PATH = "radar_feedback.json";
+    const ITEM_INDEX = {};
+    const reasonTimers = {};
+    let fbSyncTimer = null;
+    let fbSyncing = false;
+
+    function fbKey(id) { return "pb_fb_" + id; }
+
+    function loadFb(id) {
+      try { return JSON.parse(localStorage.getItem(fbKey(id)) || "null"); } catch (e) { return null; }
+    }
+
+    function allFb() {
+      const out = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || k.indexOf("pb_fb_") !== 0) continue;
+          const v = JSON.parse(localStorage.getItem(k) || "null");
+          if (v && v.id) out[v.id] = v;
+        }
+      } catch (e) {}
+      return out;
+    }
+
+    function fbCounts() {
+      const all = allFb();
+      let up = 0, down = 0, memo = 0;
+      Object.keys(all).forEach(function (id) {
+        const v = all[id] && all[id].vote;
+        if (v === "up") up++;
+        else if (v === "down") down++;
+        else memo++;
+      });
+      return { up: up, down: down, memo: memo, total: Object.keys(all).length };
+    }
+
+    function updateFbCount() {
+      const el = document.getElementById("fbCount");
+      if (!el) return;
+      const c = fbCounts();
+      el.textContent = c.total ? ("👍" + c.up + " 👎" + c.down) : "0";
+    }
+
+    function fbTimeText(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      const p = (n) => String(n).padStart(2, "0");
+      return (d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    }
+
+    function fbStatusText(fb) {
+      if (!fb || (!fb.vote && !fb.reason)) return "";
+      const v = fb.vote === "up" ? "👍 좋다" : (fb.vote === "down" ? "👎 별로다" : "메모");
+      return "저장됨 · " + v + (fb.reason ? " · " + fb.reason : "") + (fb.updatedAt ? " (" + fbTimeText(fb.updatedAt) + ")" : "");
+    }
+
+    function writeFb(id, patch) {
+      const cur = loadFb(id) || {};
+      const it = ITEM_INDEX[id] || {};
+      const rec = {
+        id: id,
+        title: it.title || cur.title || "",
+        channel: it.channel || cur.channel || "",
+        url: it.url || cur.url || ("https://www.youtube.com/watch?v=" + id),
+        source: it.source || cur.source || "",
+        vote: (patch.vote != null) ? patch.vote : (cur.vote || ""),
+        reason: (patch.reason != null) ? patch.reason : (cur.reason || ""),
+        updatedAt: new Date().toISOString()
+      };
+      try {
+        if (!rec.vote && !rec.reason) localStorage.removeItem(fbKey(id));
+        else localStorage.setItem(fbKey(id), JSON.stringify(rec));
+      } catch (e) {}
+      return rec;
+    }
+
+    function updateCardFb(id) {
+      const fb = loadFb(id) || {};
+      const cardBtns = document.querySelectorAll('.fb-btn[data-id="' + id + '"]');
+      Array.prototype.forEach.call(cardBtns, function (b) {
+        b.classList.toggle("on", b.getAttribute("data-fb") === fb.vote);
+      });
+      const st = document.querySelector('.fb-status[data-id="' + id + '"]');
+      if (st) {
+        st.textContent = fbStatusText(fb);
+        st.classList.toggle("ok", !!(fb.vote || fb.reason));
+      }
+    }
+
+    function voteOn(id, vote) {
+      const cur = loadFb(id) || {};
+      writeFb(id, { vote: cur.vote === vote ? "" : vote });
+      updateCardFb(id);
+      updateFbCount();
+      scheduleFbSync();
+    }
+
+    function reasonChanged(id, value) {
+      clearTimeout(reasonTimers[id]);
+      reasonTimers[id] = setTimeout(function () {
+        writeFb(id, { reason: String(value || "").slice(0, 200) });
+        updateCardFb(id);
+        updateFbCount();
+        scheduleFbSync();
+      }, 600);
+    }
+
+    function deleteFb(id) {
+      try { localStorage.removeItem(fbKey(id)); } catch (e) {}
+      updateCardFb(id);
+      updateFbCount();
+      refreshFbModal();
+      scheduleFbSync();
+    }
+
+    function fbPayload() {
+      const all = allFb();
+      return { updatedAt: new Date().toISOString(), count: Object.keys(all).length, feedback: all };
+    }
+
+    function fbConfig() {
+      try { return JSON.parse(localStorage.getItem(GH_CFG_KEY) || "null"); } catch (e) { return null; }
+    }
+
+    function fbToken() {
+      const cfg = fbConfig();
+      return (cfg && cfg.token) ? cfg.token : "";
+    }
+
+    function b64Enc(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function b64Dec(b64) { return decodeURIComponent(escape(atob(String(b64 || "").replace(/\n/g, "")))); }
+
+    function setFbSyncState(text, cls) {
+      const el = document.getElementById("fbSyncState");
+      if (!el) return;
+      el.textContent = text;
+      el.className = "fb-sync" + (cls ? " " + cls : "");
+    }
+
+    function scheduleFbSync() {
+      if (!fbToken()) return;
+      clearTimeout(fbSyncTimer);
+      fbSyncTimer = setTimeout(function () { ghSyncFb(); }, 1500);
+    }
+
+    // 토큰이 있으면 원격 파일과 합쳐 올리고, 다른 기기에서 남긴 피드백도 끌어온다.
+    async function ghSyncFb(isPull) {
+      const token = fbToken();
+      if (!token) {
+        setFbSyncState("이 브라우저에만 저장 중 · GitHub 미연결", "warn");
+        return false;
+      }
+      if (fbSyncing) return false;
+      fbSyncing = true;
+      const api = "https://api.github.com/repos/" + GH_REPO + "/contents/" + GH_RADAR_PATH;
+      const headers = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" };
+      try {
+        let sha = null;
+        let remote = {};
+        const getRes = await fetch(api, { headers: headers });
+        if (getRes.ok) {
+          const j = await getRes.json();
+          sha = j.sha;
+          try {
+            const parsed = JSON.parse(b64Dec(j.content));
+            remote = (parsed && parsed.feedback) || {};
+          } catch (e) {}
+        } else if (getRes.status !== 404) {
+          throw new Error("HTTP " + getRes.status);
+        }
+        const local = allFb();
+        const merged = Object.assign({}, remote);
+        Object.keys(local).forEach(function (id) {
+          const l = local[id], r = merged[id];
+          if (!r || String(l.updatedAt || "") >= String(r.updatedAt || "")) merged[id] = l;
+        });
+        // 원격에만 있거나 더 최신인 항목은 로컬에도 반영한다.
+        Object.keys(merged).forEach(function (id) {
+          const l = local[id], r = merged[id];
+          if (!l || String(l.updatedAt || "") < String(r.updatedAt || "")) {
+            try { localStorage.setItem(fbKey(id), JSON.stringify(r)); } catch (e) {}
+          }
+        });
+        updateFbCount();
+        if (!isPull) {
+          const now = new Date();
+          const p = (n) => String(n).padStart(2, "0");
+          const stamp = now.getFullYear() + "-" + p(now.getMonth() + 1) + "-" + p(now.getDate()) + " " + p(now.getHours()) + ":" + p(now.getMinutes());
+          const body = {
+            message: "radar feedback " + stamp,
+            content: b64Enc(JSON.stringify({ updatedAt: new Date().toISOString(), count: Object.keys(merged).length, feedback: merged }, null, 2))
+          };
+          if (sha) body.sha = sha;
+          const putRes = await fetch(api, {
+            method: "PUT",
+            headers: Object.assign({ "Content-Type": "application/json" }, headers),
+            body: JSON.stringify(body)
+          });
+          if (!putRes.ok) throw new Error("PUT HTTP " + putRes.status);
+          setFbSyncState("GitHub 연결됨 · " + GH_REPO + " · " + stamp + " 저장", "ok");
+        } else {
+          setFbSyncState("GitHub 연결됨 · " + GH_REPO + " · 불러옴", "ok");
+        }
+        fbSyncing = false;
+        return true;
+      } catch (e) {
+        fbSyncing = false;
+        const msg = String(e && e.message || e);
+        if (/HTTP 40[13]/.test(msg)) setFbSyncState("토큰 권한 오류(" + msg + ") · 이 브라우저에만 저장", "warn");
+        else setFbSyncState("GitHub에 올리지 못했어요 · 이 브라우저에만 저장 (미니앱은 네트워크가 막혀 있어요)", "warn");
+        return false;
+      }
+    }
+
+    function refreshFbModal() {
+      const all = allFb();
+      const ids = Object.keys(all).sort(function (a, b) {
+        return String(all[b].updatedAt || "").localeCompare(String(all[a].updatedAt || ""));
+      });
+      const c = fbCounts();
+      const sum = document.getElementById("fbSummary");
+      if (sum) sum.textContent = "👍 " + c.up + " · 👎 " + c.down + (c.memo ? " · 메모 " + c.memo : "") + " (" + c.total + "건)";
+      const list = document.getElementById("fbList");
+      if (list) {
+        if (!ids.length) {
+          list.innerHTML = '<span class="fb-hint">아직 남긴 피드백이 없어요. 카드 아래 👍/👎를 누르고 이유를 한 줄 적으면 여기 쌓입니다.</span>';
+        } else {
+          list.innerHTML = ids.slice(0, 40).map(function (id) {
+            const f = all[id];
+            const icon = f.vote === "up" ? "👍" : (f.vote === "down" ? "👎" : "📝");
+            return '<div class="fb-item">' +
+              '<span class="v">' + icon + '</span>' +
+              '<span><span class="t">' + escapeHtml(f.title || id) + '</span>' +
+              (f.reason ? '<div class="r">' + escapeHtml(f.reason) + '</div>' : '') +
+              '<div class="d">' + escapeHtml(f.channel || "") + (f.source ? " · " + escapeHtml(f.source) : "") + (f.updatedAt ? " · " + fbTimeText(f.updatedAt) : "") + '</div></span>' +
+              '<button type="button" class="x" data-id="' + escapeHtml(id) + '" onclick="deleteFb(this.dataset.id)" aria-label="삭제">✕</button>' +
+            '</div>';
+          }).join("");
+        }
+      }
+      const cfg = fbConfig();
+      const ta = document.getElementById("fbText");
+      if (ta) ta.value = JSON.stringify(fbPayload(), null, 2);
+      const inp = document.getElementById("fbToken");
+      if (inp && cfg && cfg.token && !inp.value) inp.placeholder = "저장된 토큰 사용 중 (바꾸려면 새로 붙여넣기)";
+      if (cfg && cfg.token) ghSyncFb(true);
+      else setFbSyncState("이 브라우저에만 저장 중 · GitHub 미연결", "warn");
+    }
+
+    function connectFbToken() {
+      const inp = document.getElementById("fbToken");
+      const token = (inp && inp.value ? inp.value.trim() : "");
+      if (!token) {
+        setFbSyncState("토큰을 붙여넣어 주세요.", "warn");
+        return;
+      }
+      const cfg = fbConfig() || {};
+      // life.html이 쓰는 path는 건드리지 않는다(같은 설정을 공유).
+      const next = { repo: GH_REPO, path: cfg.path || "life-data.json", token: token };
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify(next));
+      if (inp) inp.value = "";
+      ghSyncFb().then(function (ok) {
+        if (ok) refreshFbModal();
+      });
+    }
+
+    function disconnectFbToken() {
+      const cfg = fbConfig();
+      if (cfg) {
+        const next = { repo: cfg.repo || GH_REPO, path: cfg.path || "life-data.json" };
+        localStorage.setItem(GH_CFG_KEY, JSON.stringify(next));
+      }
+      setFbSyncState("이 브라우저에만 저장 중 · GitHub 미연결", "warn");
+    }
+
+    async function copyFb() {
+      const txt = JSON.stringify(fbPayload(), null, 2);
+      const ta = document.getElementById("fbText");
+      if (ta) { ta.value = txt; ta.classList.add("show"); }
+      let ok = false;
+      try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+      if (!ok && ta) {
+        try { ta.focus(); ta.select(); ok = document.execCommand("copy"); } catch (e) {}
+      }
+      if (ok) setFbSyncState(fbCounts().total + "건 복사했어요. 채팅에 붙여넣으면 됩니다.", "ok");
+      else setFbSyncState("아래 칸에 전체가 들어 있어요. 길게 눌러 직접 복사해 주세요.", "warn");
+    }
+
+    function downloadFb() {
+      try {
+        const blob = new Blob([JSON.stringify(fbPayload(), null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.getElementById("fbDownload");
+        a.href = url;
+        a.download = "radar_feedback.json";
+        setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      } catch (e) {}
+      return true;
+    }
+
+    function setupFbUI() {
+      const grid = document.getElementById("listGrid");
+      if (!grid || grid.dataset.fbBound === "1") return;
+      grid.dataset.fbBound = "1";
+      grid.addEventListener("click", function (e) {
+        const btn = e.target.closest ? e.target.closest(".fb-btn[data-fb]") : null;
+        if (!btn) return;
+        const id = btn.getAttribute("data-id") || "";
+        const act = btn.getAttribute("data-fb");
+        if (!id || (act !== "up" && act !== "down")) return;
+        voteOn(id, act);
+        const card = btn.closest(".card");
+        const inp = card && card.querySelector(".fb-reason");
+        if (inp) inp.focus();
+      });
+      grid.addEventListener("input", function (e) {
+        const t = e.target;
+        if (!t || !t.getAttribute || t.getAttribute("data-fb") !== "reason") return;
+        reasonChanged(t.getAttribute("data-id") || "", t.value);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeModal("crit"); closeModal("fb"); }
+      });
+    }
+
     function getCombinedItems() {
       const map = new Map();
       for (const key of SOURCE_KEYS) {
@@ -1264,6 +1970,15 @@
       document.getElementById("metaText").textContent = buildMetaText(days);
 
       const raw = getCombinedItems();
+      raw.forEach(x => {
+        ITEM_INDEX[x.id] = {
+          title: x.title || "",
+          channel: x.channel || "",
+          url: x.url || ("https://www.youtube.com/watch?v=" + x.id),
+          source: (x._badges || []).map(b => b.label).join(" / ")
+        };
+      });
+      updateFbCount();
       const creatorCount = raw.filter(x => !isBranded(x)).length;
       const newCount = raw.filter(x => x.isNew).length;
       document.getElementById("statTotal").textContent = raw.length.toLocaleString();
@@ -1314,6 +2029,7 @@
       const slice = filtered.slice(0, limit);
       grid.innerHTML = slice.map((x, idx) => {
         const promptMsg = encodeURIComponent(`플레이보드 레이더에서 본 '${x.title}' (${x.url}) 스타일로 내 채널용 첫 영상 콘셉트 짜줘`);
+        const fb = loadFb(x.id) || {};
         const catsHtml = (x.cats || []).filter(c => !NON_FILTER_CATS.has(c)).slice(0, 4).map(c => `<span class="cat-tag">${escapeHtml(c)}</span>`).join("");
         const srcBadgesHtml = mixedSources
           ? (x._badges || []).map(b => `<span class="src-badge ${escapeHtml(b.cls)}">${escapeHtml(b.label)}</span>`).join("")
@@ -1372,6 +2088,14 @@
               <a class="btn" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">유튜브 열기</a>
               <a class="btn btn-primary" href="prompt:${promptMsg}">콘셉트 짜기</a>
             </div>
+            <div class="fb">
+              <div class="fb-row">
+                <button type="button" class="fb-btn up${fb.vote === 'up' ? ' on' : ''}" data-fb="up" data-id="${escapeHtml(x.id)}" aria-pressed="${fb.vote === 'up' ? 'true' : 'false'}">👍 좋다</button>
+                <button type="button" class="fb-btn down${fb.vote === 'down' ? ' on' : ''}" data-fb="down" data-id="${escapeHtml(x.id)}" aria-pressed="${fb.vote === 'down' ? 'true' : 'false'}">👎 별로다</button>
+              </div>
+              <input class="fb-reason" type="text" data-fb="reason" data-id="${escapeHtml(x.id)}" value="${escapeHtml(fb.reason || '')}" placeholder="이유 메모 (선택) — 왜 끌리는지 한 줄" maxlength="200" />
+              <div class="fb-status${(fb.vote || fb.reason) ? ' ok' : ''}" data-id="${escapeHtml(x.id)}">${escapeHtml(fbStatusText(fb))}</div>
+            </div>
           </div>
         `;
       }).join("");
@@ -1386,6 +2110,10 @@
 
     buildDateOptions();
     restoreRange();
+    setupFbUI();
+    updateFbCount();
+    if (fbToken()) ghSyncFb(true);
   </script>
+<style>.btn-primary{display:none!important}</style>
 </body>
 </html>
