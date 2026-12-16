@@ -1440,6 +1440,21 @@
 
     function fbKey(id) { return "pb_fb_" + id; }
 
+    // 이번 세션에서 지운 항목은 원격의 오래된 값으로 되살아나지 않게 한다.
+    function fbDeletedMap() {
+      try { return JSON.parse(sessionStorage.getItem("pb_fb_deleted") || "{}") || {}; } catch (e) { return {}; }
+    }
+    function markFbDeleted(id) {
+      const m = fbDeletedMap();
+      m[id] = new Date().toISOString();
+      try { sessionStorage.setItem("pb_fb_deleted", JSON.stringify(m)); } catch (e) {}
+    }
+    function isFbDeleted(id, remoteIso) {
+      const m = fbDeletedMap();
+      if (!m[id]) return false;
+      return String(remoteIso || "") <= String(m[id]);
+    }
+
     function loadFb(id) {
       try { return JSON.parse(localStorage.getItem(fbKey(id)) || "null"); } catch (e) { return null; }
     }
@@ -1493,6 +1508,9 @@
     function writeFb(id, patch) {
       const cur = loadFb(id) || {};
       const it = ITEM_INDEX[id] || {};
+      // 다시 평가하면 지움 표시를 해지한다.
+      const del = fbDeletedMap();
+      if (del[id]) { delete del[id]; try { sessionStorage.setItem("pb_fb_deleted", JSON.stringify(del)); } catch (e) {} }
       const rec = {
         id: id,
         title: it.title || cur.title || "",
@@ -1543,10 +1561,12 @@
 
     function deleteFb(id) {
       try { localStorage.removeItem(fbKey(id)); } catch (e) {}
+      markFbDeleted(id);
       updateCardFb(id);
       updateFbCount();
       refreshFbModal();
-      scheduleFbSync();
+      clearTimeout(fbSyncTimer);
+      if (fbToken()) ghSyncFb();
     }
 
     function fbPayload() {
@@ -1610,8 +1630,9 @@
           const l = local[id], r = merged[id];
           if (!r || String(l.updatedAt || "") >= String(r.updatedAt || "")) merged[id] = l;
         });
-        // 원격에만 있거나 더 최신인 항목은 로컬에도 반영한다.
+        // 원격에만 있거나 더 최신인 항목은 로컬에도 반영한다. (이번 세션에서 지운 것은 제외)
         Object.keys(merged).forEach(function (id) {
+          if (isFbDeleted(id, merged[id].updatedAt)) return;
           const l = local[id], r = merged[id];
           if (!l || String(l.updatedAt || "") < String(r.updatedAt || "")) {
             try { localStorage.setItem(fbKey(id), JSON.stringify(r)); } catch (e) {}
@@ -1679,7 +1700,7 @@
       if (ta) ta.value = JSON.stringify(fbPayload(), null, 2);
       const inp = document.getElementById("fbToken");
       if (inp && cfg && cfg.token && !inp.value) inp.placeholder = "저장된 토큰 사용 중 (바꾸려면 새로 붙여넣기)";
-      if (cfg && cfg.token) ghSyncFb(true);
+      if (cfg && cfg.token) setFbSyncState("GitHub 연결됨 · " + GH_REPO, "ok");
       else setFbSyncState("이 브라우저에만 저장 중 · GitHub 미연결", "warn");
     }
 
