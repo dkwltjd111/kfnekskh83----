@@ -317,18 +317,22 @@
   <header>
     <div class="title-box">
       <h1>🎯 AI 데일리 허브</h1>
-      <div class="meta">기준일: 2026-12-16 · 실전형 AI 경연 · 해커톤 · 빌더 허브</div>
+      <div class="meta">기준일: 2026-12-16 · AI 실전 경연·빌더 · 일반 공모전 허브</div>
     </div>
   </header>
 
-  <div class="stats" id="stats" style="grid-template-columns: repeat(2, 1fr);">
+  <div class="stats" id="stats" style="grid-template-columns: repeat(3, 1fr);">
     <button class="stat active" data-tab="all">
       <div class="num" id="cnt-all">0</div>
-      <div class="lbl">🏆 전체 참여 가능</div>
+      <div class="lbl">🏆 전체</div>
     </button>
-    <button class="stat" data-tab="contest">
-      <div class="num" id="cnt-contest">0</div>
-      <div class="lbl">✨ 신규/진행</div>
+    <button class="stat" data-tab="practical">
+      <div class="num" id="cnt-practical">0</div>
+      <div class="lbl">🔥 실전 경연·빌더</div>
+    </button>
+    <button class="stat" data-tab="general">
+      <div class="num" id="cnt-general">0</div>
+      <div class="lbl">🎬 콘텐츠·일반 공모전</div>
     </button>
   </div>
 
@@ -352,137 +356,137 @@
 <script>
 const ITEMS = [
   // ===== 🏆 경진대회 (2026-12-15 기준 25건) =====
-  { id: "c-adobaro", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-adobaro", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[아도바] 2027 Beyond Your Imagination AI 숏폼 콘테스트",
     sub: "누구나 · 온라인·무료 · ~2027.01.10",
     desc: "adobaRo AIGC Studio로 '2027' 주제 16:9 AI 영상 제작·출품. 총상금 500만 원(1위 200만)+크레딧+글로벌 채널 유통 지원.",
     url: "https://aigc.adobaro.com/events" },
-  { id: "c-china-video", cat: "contest", isNew: false, urgent: true, cond: false,
+  { id: "c-china-video", cat: "general", isNew: false, urgent: true, cond: false,
     title: "[서울공자아카데미] 제1회 AI 영상 공모전 「AI가 상상하는 중국」",
     sub: "누구나 · 개인/4인 팀 · ~12.16 16:00 (오늘 마감)",
     desc: "생성형 AI로 2~5분 16:9 영상(한국어·중국어 자막 필수) 제작, 이메일 접수. 대상 상품권 50만 원+주한중국대사관 상장.",
     url: "https://www.gongmoin.co.kr/bbs/board.php?bo_table=m01_01&sca=%EA%B3%B5%EB%AA%A8%EC%A0%84&wr_id=1889" },
-  { id: "c-ax-hackathon-1", cat: "contest", isNew: true, urgent: true, cond: false,
+  { id: "c-ax-hackathon-1", cat: "practical", isNew: true, urgent: true, cond: false,
     title: "[홈그라운드247] ax해커톤 1기 (기업 실무 AI 사무 자동화)",
     sub: "만 15세↑ · 3~4인 팀 · ~12.17 23:59 (내일 마감)",
     desc: "12.19(토) 용인 E사 본사(서울역 왕복 버스). 협력사 실무 AI 사무 자동화 서비스 개발·발표. 상금 100만 원+상용화·수료증.",
     url: "https://homeground247.co.kr/programs/21" },
-  { id: "c-jindo-song", cat: "contest", isNew: true, urgent: false, cond: false,
+  { id: "c-jindo-song", cat: "general", isNew: true, urgent: false, cond: false,
     title: "[진도군] 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전",
     sub: "누구나 · 개인/팀 · ~2027.02.28",
     desc: "진도신비의바닷길축제 주제 AI 창작 노래 영상(유튜브 URL+원본) 이메일 접수. 총상금 500만 원.",
     url: "https://scholar.yshme.com/c/board:ce0759b1a5d0b50d" },
-  { id: "c-coscientist-t1", cat: "contest", isNew: false, urgent: false, cond: true,
+  { id: "c-coscientist-t1", cat: "practical", isNew: false, urgent: false, cond: true,
     title: "[과기정통부·KIST] AI Co-Scientist Challenge 2027 — Track 1",
     sub: "대표: 신진연구자(박사7년↓)·이공계 재학생(팀원 무관) · ~2027.01.07",
     desc: "6대 분야(기반바이오·반도체·산업공학·소재·수학·신약) AI 활용 문제해결. 총상금 1,200만 원(대상 500만), 본선 ~02.22.",
     url: "https://aifactory.space/ko/competitions/9332" },
-  { id: "c-coscientist-t2", cat: "contest", isNew: false, urgent: false, cond: true,
+  { id: "c-coscientist-t2", cat: "practical", isNew: false, urgent: false, cond: true,
     title: "[과기정통부·KIST] AI Co-Scientist Challenge 2027 — Track 2",
     sub: "도메인 연구자(이공계)·AI 전문가 팀빌딩 · ~2027.01.07",
     desc: "과학기술 도메인 특화 AI Agent 개발(자유주제). 총상금 2,000만 원+크레딧 $1,000+대상·최우수상 연 3억×3년 R&D 연계, 본선 ~03.05.",
     url: "https://aifactory.space/ko/competitions/9333" },
-  { id: "c-jeju-ax", cat: "contest", isNew: false, urgent: true, cond: true,
+  { id: "c-jeju-ax", cat: "practical", isNew: false, urgent: true, cond: true,
     title: "[제주한라대 앵커] 2026 제주 AX 해커톤 추가모집",
     sub: "청년·재직자(도내·외) · 개인/4~5인 팀 · ~12.16 23:59 (오늘 마감)",
     desc: "12.18~20 2박3일 제주 호텔휘슬락. 제주 5극3특 산업 현안 AI 서비스 개발, 참가비·숙박·식사 무료. 총상금 300만 원(대상 100만).",
     url: "https://jejuyouth.com/m/bbs/board.php?bo_table=1_2_2_1&wr_id=1326" },
-  { id: "c-jeju-music", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-jeju-music", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[WASMA] 제1회 제주어 AI 음악 경진대회",
     sub: "누구나 · ~12.20 24:00",
     desc: "제주 신화·설화 소재 제주어 AI 가창 3~5분 음원 1곡 제출(서류 없음). 총상금 600만 원(대상 300만).",
     url: "https://aimusicstudio.store/contest.html" },
-  { id: "c-bomnaln", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-bomnaln", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[봄날엔] 봄날엔, Ai런 맛 어때? 공모전",
     sub: "누구나(만 14세↑) · ~12.31",
     desc: "미출시 디저트를 AI 이미지·영상(20~40초)으로 표현해 인스타 게시+구글폼 접수. 총상금 400만 원(대상 200만).",
     url: "https://scholar.yshme.com/c/board:39d1cbee1fdfcca3" },
-  { id: "c-communiversity", cat: "contest", isNew: false, urgent: false, cond: true,
+  { id: "c-communiversity", cat: "practical", isNew: false, urgent: false, cond: true,
     title: "[전남대] 커뮤니버시티 AI 공모전",
     sub: "전남대·광주 거주자/졸업생 · ~12.22",
     desc: "전남대 캠퍼스 주제 AI 숏폼 영상. 대학/일반 부문 각 대상 100만 원(총 400만 원).",
     url: "https://www.code-c.kr/newsroom/1804" },
-  { id: "c-saaskr", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-saaskr", cat: "practical", isNew: false, urgent: false, cond: false,
     title: "[saaskr] 2026 saaskr 게임 어워드",
     sub: "누구나 · ~12.20 (상금 없음·배너/확인서)",
     desc: "AI·바이브코딩으로 만든 HTML 웹게임 공개 시 자동 후보. 나이·학교·사업자 제한 없음.",
     url: "https://game.saaskr.com/submit" },
-  { id: "c-nexmuse", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-nexmuse", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[NEXMUSE] AI Music Video Contest 2027",
     sub: "만 19세↑ 일반부 · ~12.28 23:59",
     desc: "MUSE 캐릭터 활용 2~4분 생성형 AI 뮤직비디오. 총상금 2,100만 원(일반부 대상 1,000만)+음원 발매.",
     url: "https://nexmuse.kr/about" },
-  { id: "c-bageljam", cat: "contest", isNew: false, urgent: false, cond: true,
+  { id: "c-bageljam", cat: "practical", isNew: false, urgent: false, cond: true,
     title: "[베이글코드] 채용 연계형 AI 게임잼 '베이글잼: 캠퍼스'",
     sub: "채용연계 · 서울대 학생 전용 · ~12.20",
     desc: "AI 활용 게임 제작·UA 유저 테스트. 총상금 1,100만 원 + 주요 수상자 채용 연계형 인턴십.",
     url: "https://zdnet.co.kr/view/?no=20261208142402" },
-  { id: "c-aladdinx", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-aladdinx", cat: "practical", isNew: false, urgent: false, cond: false,
     title: "[매일경제·고투엑스] 매경 AladdinX AI 창업경진대회",
     sub: "채용연계 · 누구나 · 선착순 1,000명 · ~12.20 23:59",
     desc: "AladdinX로 앱 개발·출시. 총상금 1,700만 원(1위 1,000만) + GotoX 인턴 입사·투자 피칭 기회·크레딧 지원.",
     url: "https://challenge.aladdinx.app/abouts" },
-  { id: "c-sejong-spark", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-sejong-spark", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[세종사이버대] 전 국민 AI 공모전 「AI 불씨」",
     sub: "누구나 · ~12.20 24:00",
     desc: "AI 창작(영상·음악·웹툰) 및 AI 활용(자동화·웹앱 개선 사례) 공모. 총상금 1,500만 원.",
     url: "https://www.ldsca.com/webzine/post/ec88f9e8-dad4-4698-9fa5-c99375d00b46" },
-  { id: "c-cube2027", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-cube2027", cat: "practical", isNew: false, urgent: false, cond: false,
     title: "[커넥츠] CUBE 2027 AI 신약 설계 공모전",
     sub: "누구나 · 개인/최대 3인 · ~12.31",
     desc: "AI 신약 설계 공모전(12.16 문제 공개). 총상금 500만 원(챌린지 300만·루키 200만).",
     url: "https://aihighgrade.com/contest/ck_202612040054" },
-  { id: "c-gwangju-media", cat: "contest", isNew: false, urgent: true, cond: false,
+  { id: "c-gwangju-media", cat: "general", isNew: false, urgent: true, cond: false,
     title: "[전남광주 동구] 2026 미디어아트 영상 공모전",
     sub: "누구나 · ~12.18 18:00",
     desc: "생성형 AI 기반 영상 포함 30초~3분 창작 영상. 총상금 300만 원(대상 2편 각 100만 원).",
     url: "https://scholar.yshme.com/c/board:9e239fef23af9dda" },
-  { id: "c-langchain", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-langchain", cat: "practical", isNew: false, urgent: false, cond: false,
     title: "[랭체인코리아·AIF] 2026 LangChain Personal Agent Hackathon",
     sub: "누구나 · ~12.21 20:00",
     desc: "랭체인 Deep Agents로 업무·학습·생활 퍼스널 에이전트 구현. 인공지능팩토리 + Luma 동시 신청 필수.",
     url: "https://aifactory.space/ko/competitions/9326" },
-  { id: "c-kvic", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-kvic", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[한국벤처투자] 스타트업에 날개를! 대국민 AI 영상 공모전",
     sub: "누구나 · ~12.29",
     desc: "생성형 AI 활용 1분 세로형 숏폼 영상, 총상금 500만 원(온누리상품권).",
     url: "https://www.kvic.or.kr/notice/kvic-notice/other-notice?id=5251&pageNo=1&searchType=all&searchWord=" },
-  { id: "c-dacon-hitl", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-dacon-hitl", cat: "practical", isNew: false, urgent: false, cond: false,
     title: "[데이콘] 월간 해커톤: HUMAN IN THE LOOP",
     sub: "채용연계 · 누구나 · ~2027.01.04 10:00",
     desc: "AI 활용 대회 서비스·운영 개선(기획·디자인·구현). 총상금 100만 원 + 데이콘 기획·운영·UX/UI·개발 채용 전형 기회.",
     url: "https://discuss.pytorch.kr/t/human-in-the-loop-01-04/12712" },
-  { id: "c-jeju-aws", cat: "contest", isNew: false, urgent: false, cond: true,
+  { id: "c-jeju-aws", cat: "practical", isNew: false, urgent: false, cond: true,
     title: "[제주·인천·AWS] 글로벌 AI × SPACE 챌린지",
     sub: "대학생·대학원생 전용(졸업생 불가) · ~12.18 (연장)",
     desc: "제주 숙박 및 AWS 교육 + 해커톤.",
     url: "https://hackable.co.kr/project/ai-hackathon/1669-jeju-incheon-aws-geulrobeol-ai-space-chaelrinji-chamgaja-mojip-2026" },
-  { id: "c-hecto", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-hecto", cat: "practical", isNew: false, urgent: false, cond: false,
     title: "[헥토·데이콘] 2026 HAI! - Hecto AI x Wallet Challenge",
     sub: "채용연계 · 누구나 · ~12.21 10:00",
     desc: "총 2,600만 원, 입상자 1차 면접 패스권 제공.",
     url: "https://daker.ai/public/hackathons/2026-hai-hecto-ai-challenge" },
-  { id: "c-aimers", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-aimers", cat: "practical", isNew: false, urgent: false, cond: false,
     title: "[LG AI연구원] LG Aimers AI 교육 및 해커톤",
     sub: "채용연계 · 일반/학생 · ~12.22",
     desc: "AI 교육 수료 후 해커톤 및 LG 계열사 채용 연계.",
     url: "https://scholar.yshme.com/lists/ai-coding-contests" },
-  { id: "c-heritage", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-heritage", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[국가유산청] 2027 국가유산 재난안전 공모전",
     sub: "누구나 · ~12.28",
     desc: "총 1,000만 원 규모 공모전.",
     url: "https://scholar.yshme.com/lists/ai-coding-contests" },
-  { id: "c-newtake", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-newtake", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[Newtake·AI-Kive] 뉴테이크 AI 영상 공모전",
     sub: "누구나 · ~2027.01.05",
     desc: "총 5,024만 원 상당(현금+크레딧·플랜).",
     url: "https://scholar.yshme.com/lists/ai-coding-contests" },
-  { id: "c-superb", cat: "contest", isNew: false, urgent: false, cond: true,
+  { id: "c-superb", cat: "practical", isNew: false, urgent: false, cond: true,
     title: "[Superb AI × BDAI] 제2회 Vision AI 해커톤",
     sub: "채용연계 · 학생/개발자 · ~2027.01.10",
     desc: "총상금 100만 원 + Superb AI 인재풀 등록.",
     url: "https://www.ai-lounge.co.kr/support/c/competition" },
-  { id: "c-cheongju", cat: "contest", isNew: false, urgent: false, cond: false,
+  { id: "c-cheongju", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[청주시문화산업진흥재단] AI 게임 개발 공모전",
     sub: "누구나 · 마감일 원문 확인",
     desc: "누구나 참여 가능.",
@@ -515,13 +519,13 @@ function toggleStatus(id, val) {
 function updateCounts() {
   const visible = ITEMS.filter(x => getStatus(x.id) !== "hidden");
   document.getElementById("cnt-all").textContent = visible.length;
-  document.getElementById("cnt-contest").textContent = visible.filter(x => x.cat === "contest").length;
+  document.getElementById("cnt-practical").textContent = visible.filter(x => x.cat === "practical").length;
+  document.getElementById("cnt-general").textContent = visible.filter(x => x.cat === "general").length;
 }
 
 function catBadge(cat) {
-  if (cat === "deal") return '<span class="badge b-deal">🏷️ 할인</span>';
-  if (cat === "job") return '<span class="badge b-job">💼 채용</span>';
-  return '<span class="badge b-contest">🏆 대회</span>';
+  if (cat === "practical") return '<span class="badge b-job">🔥 실전 경연·빌더</span>';
+  return '<span class="badge b-contest">🎬 콘텐츠·일반 공모전</span>';
 }
 
 function render() {
