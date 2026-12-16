@@ -915,7 +915,7 @@ function refreshCritCheck() {
   const over = visible.filter(x => { const d = ddayOf(x); return d.known && d.days < 0; }).length;
   const undated = visible.filter(x => !ddayOf(x).known).length;
   const t = TODAY.getFullYear() + "-" + String(TODAY.getMonth() + 1).padStart(2, "0") + "-" + String(TODAY.getDate()).padStart(2, "0");
-  el.innerHTML = `지금 이 화면 <b>${visible.length}건</b> · 🙋 누구나 참여 <b>${openCnt}건</b> · 조건부 ${condCnt}건<br>`
+  el.innerHTML = `허브 전체(숨김 제외) <b>${visible.length}건</b> · 🙋 누구나 참여 <b>${openCnt}건</b> · 조건부 ${condCnt}건<br>`
     + `3일 안에 마감 <b>${soon}건</b>${over ? ` · 이미 지난 마감 ${over}건` : ""} · 마감일 미정 ${undated}건<br>`
     + `D-day는 <b>${t}</b> 기준으로 자동 계산합니다.`;
 }
