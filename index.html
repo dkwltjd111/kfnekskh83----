@@ -819,6 +819,98 @@
       font-size: 12px;
       line-height: 1.55;
     }
+    /* 수집 흐름도 */
+    .flow-head {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      margin: 0 0 8px;
+    }
+    .flow {
+      display: flex;
+      flex-direction: column;
+      margin: 0 0 16px;
+    }
+    .flow-step {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+    .flow-no {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--text);
+      color: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flow-h {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 2px 0 5px;
+    }
+    .flow-h span {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .flow-chip {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      padding: 7px 9px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+    .flow-chip b {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 1px;
+    }
+    .flow-chip small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .flow-chip.pb { border-left: 3px solid var(--amber); }
+    .flow-chip.yt { border-left: 3px solid var(--green); }
+    .flow-chip.pre { border-left: 3px solid var(--accent); }
+    .flow-list {
+      margin: 3px 0 0;
+      padding-left: 15px;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .flow-list li { margin: 1px 0; }
+    .flow-arrow {
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1;
+    }
+    .flow-loop {
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: var(--accent);
+      font-weight: 800;
+    }
     .fb-sync {
       font-size: 12.5px;
       font-weight: 700;
@@ -981,6 +1073,45 @@
         <button type="button" class="modal-x" onclick="closeModal('crit')" aria-label="닫기">✕</button>
       </div>
       <div class="modal-body">
+        <p class="flow-head">한눈에 보는 흐름 · 수집 → 필터 → 검수 → 피드백</p>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-no">1</div>
+            <div>
+              <div class="flow-h">어디서 수집하나? <span>· 두 갈래 소스</span></div>
+              <div class="flow-chip pb"><b>① 플레이보드 일간 차트</b><small>한국 12개 목록 + 미국 2개 목록 · 매일 05:30 사람 속도로 수집(비로그인)</small></div>
+              <div class="flow-chip yt"><b>② 유튜브 비로그인 시크릿(한국)</b><small>홈 전체 → 최근에 업로드된 동영상 → 주제 칩, 그다음 배수 1,000배↑ 떡상 영상의 관련 추천 꼬리 물기 · 최근 7일 이내 우선 · 하루 200편 상한</small></div>
+            </div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">▼</div>
+          <div class="flow-step">
+            <div class="flow-no">2</div>
+            <div>
+              <div class="flow-h">어떤 기준으로 거르나? <span>· 필터 + 안전장치</span></div>
+              <ul class="flow-list">
+                <li><b>기본 컷</b> — 구독자 8만 명 미만 · 조회수 10만 회 이상 · 롱폼 라이브(실시간·다시보기) 제외 · 이미 보고한 영상 중복 제외</li>
+              </ul>
+              <div class="flow-chip pre"><b>오탐 방지 3대 안전장치 (목록 단계 사전 제외)</b><small>① 조회수가 <b>‘10만회 미만’으로 명확히</b> 적힌 카드 ② <b>LIVE·생방송 배지</b>가 붙은 카드 ③ 채널명이 <b>공식 방송사명과 정확히 일치</b>할 때만 제외. 영화·애니 리뷰처럼 애매하면 자르지 않고 <b>후순위로 미룸</b>.</small></div>
+            </div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">▼</div>
+          <div class="flow-step">
+            <div class="flow-no">3</div>
+            <div>
+              <div class="flow-h">어떻게 잘못을 막나? <span>· 배포 전 자동 검수</span></div>
+              <div class="flow-chip"><b>check_radar.py 실행 → PASS 전까지 배포 차단</b><small>비로그인 세션 확인 · 임의 검색 대체 금지 · <b>8만 이상 / 10만 미만 / 라이브 / 중복 0건</b>이 아니면 배포하지 않음</small></div>
+            </div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">▼</div>
+          <div class="flow-step">
+            <div class="flow-no">4</div>
+            <div>
+              <div class="flow-h">게시 &amp; 피드백 순환</div>
+              <div class="flow-chip"><b>레이더 게시(배수 순 정렬)</b><small>카드마다 <b>👍 좋다 / 👎 별로다 + 이유 메모</b> → 다음 날 <b>05:30</b> 수집 전에 읽어 필터·추천에 반영</small></div>
+              <div class="flow-loop">↺ 이 피드백이 다시 1단계 수집 기준을 다듬습니다</div>
+            </div>
+          </div>
+        </div>
         <div class="crit-sec">
           <h3>① 플레이보드 일간 차트 (매일 06:00 KST 갱신)</h3>
           <p><span class="pill-note">한국 12개 목록</span>롱폼 6 — 전체 · 인물/블로그 · 노하우/스타일 · 과학기술 · 교육 · 엔터테인먼트</p>
@@ -1019,12 +1150,13 @@
           </ul>
         </div>
         <div class="crit-sec">
-          <h3>⑤ 자동 검수 (수집·배포 전)</h3>
+          <h3>⑤ 자동 검수 (배포 전 · PASS 전에는 배포 금지)</h3>
           <ul>
-            <li>수집 시작 전 브라우저가 <b>비로그인</b>(상단에 '로그인' 버튼 노출)인지 확인</li>
+            <li>수집 시작 전 브라우저가 <b>비로그인</b>(상단 '로그인' 버튼 노출)인지 확인</li>
             <li>피드 수집 실패 시 <b>키워드 검색 대체 금지</b> · 실패 사유 그대로 보고</li>
-            <li>배포 전 <code>data.js</code> 검사 — 플레이보드 항목 중 <b>구독자 8만 이상 0건</b>, 롱폼 중 <b>라이브 방송 0건</b>이어야 통과</li>
+            <li><code>work/pb-archive/check_radar.py</code>를 배포 직전에 돌려 <b>PASS(exit 0)</b>일 때만 게시</li>
           </ul>
+          <p class="fb-hint" style="margin-top:5px;">스크립트가 확인하는 것 — ① 플레이보드 4개 목록 <b>구독자 8만 이상 0건</b> ② 6개 목록 전체 <b>조회수 10만 미만 0건 · 중복 0건</b> ③ 롱폼 <b>라이브 0건</b> · 라이브 미검증 0건 ④ 시크릿 <b>한글 제목 0건 · 비로그인(false) · 검색 대체 금지</b> ⑤ <code>dates.js</code> 최신일 = <code>data.js</code> 기준일이고 그날 <b>아카이브가 존재·일치</b></p>
         </div>
         <div class="crit-sec">
           <h3>⑥ 피드백 반영</h3>
