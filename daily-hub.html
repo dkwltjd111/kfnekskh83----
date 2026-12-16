@@ -317,9 +317,9 @@
   <header>
     <div class="title-box">
       <h1>🎯 AI 데일리 허브</h1>
-      <div class="meta">기준일: 2026-12-16 (경진대회·할인 12/16 최신 · 채용 12/15 기준)</div>
+      <div class="meta">기준일: 2026-12-16 (경진대회·할인·채용 12/16 최신)</div>
     </div>
-</header>
+  </header>
 
   <div class="stats" id="stats">
     <button class="stat active" data-tab="all">
@@ -531,13 +531,23 @@ const ITEMS = [
     desc: "가격 할인 대신 Pro(+$40), Max(+$350) Computer 크레딧 추가 제공.",
     url: "https://dimeradar.com/deals/black-friday-ai-2026" },
 
-  // ===== 💼 채용 (2026-12-15 18:00 기준 유효 50건) =====
-  { id: "j-tisys-ai", cat: "job", isNew: true, urgent: false, cond: false,
+  // ===== 💼 채용 (2026-12-16 18:00 기준 유효 52건) =====
+  { id: "j-hanwha-life-ai-pm", cat: "job", isNew: true, urgent: false, cond: false,
+    title: "한화생명 — TechInfra실 'AI Project Manager' (대리~과장급)",
+    sub: "대기업(한화그룹) · 정규직/계약직 · 경력 5년↑ · 12.14~12.28 23:59 · 서울 여의도",
+    desc: "AI 프로젝트 PoC~상용화 출시 E2E 리딩, 현업 요구사항을 기술 사양으로 구체화, 마일스톤·리스크 관리, 인프라·보안·개발팀 조율, AI 모델 성능 평가 검토. IT 직무 5년↑ + PM 2년↑, AI 서빙 구조·MCP·Agent 트렌드 이해, 전자금융감독규정·금융권 AI 가이드라인 지식 요구. 8월 공고가 12.14 재게시.",
+    url: "https://www.catch.co.kr/NCS/RecruitInfoDetails/587258" },
+  { id: "j-doosan-di-strategy", cat: "job", isNew: true, urgent: false, cond: false,
+    title: "두산 — 디지털이노베이션BU 전략기획",
+    sub: "대기업(㈜두산) · 정규직 · 경력 7년↑ · 12.14~12.27 · 서울 두산타워",
+    desc: "전사 중장기 사업·신사업 전략, AX 사업 전략 기반 사업 포트폴리오 재편, 전사 AI 전략·로드맵 수립, 전략 KPI 설계·평가, 해외법인 포함 경영성과 관리. 전공 무관, 전략/경영기획 7년↑, IT·AI 신기술 동향 이해. 커리어두산 온라인 접수(DCAT 등).",
+    url: "https://career.doosan.com/dsp/sa/RecList.jsp?REC_ID=1000368235&REC_MGT_CD=C_REC_MGT_04&REC_TYPE_CD=C_REC_TYPE_02&mode=goDetail&q_COMP_CD=01000012" },
+  { id: "j-tisys-ai", cat: "job", isNew: false, urgent: false, cond: false,
     title: "티시스(태광그룹 IT) — AI서비스 기획",
     sub: "중견그룹 계열 IT · 정규직 · 경력 5년↑ · ~12.31 18:00 · 서울 중구/종로",
     desc: "LLM 기반 신사업 발굴·기획, LLM·GenAI·AI Agent BM 발굴과 타당성 분석, 서비스 기획·PoC 리드, RAG·Fine-tuning 중심 UX 설계. LLM 서비스 E2E 기획 1건 이상 요구. 기존 블라인드 '금융그룹 ICT — LLM AI 서비스 기획'과 JD가 거의 같아 같은 자리로 보임.",
     url: "http://ctelab.kr/job/corporate-mrs-taekwang-c43726bd0d7d83da9be913e8/" },
-  { id: "j-coupang-eats-tpm", cat: "job", isNew: true, urgent: false, cond: false,
+  { id: "j-coupang-eats-tpm", cat: "job", isNew: false, urgent: false, cond: false,
     title: "쿠팡이츠서비스 — 자동화 Tech Program Manager",
     sub: "대기업(쿠팡) · 정규직 · 경력 10년↑ · 상시 · 서울",
     desc: "CX 품질 실시간 모니터링 체계 구축, 주문 퍼널 지표 관리·이상 탐지 로직 설계, 운영 대시보드·비즈니스 자동화 솔루션 기획, AI 기반 운영 도구·Workflow Automation으로 운영 프로세스 개선. 비즈니스 수준 영어 요구, SQL·Python·Tableau 우대.",
@@ -609,8 +619,8 @@ const ITEMS = [
     url: "https://recruit.navercorp.com/rcrt/view.do?annoId=30005775&lang=ko" },
   { id: "j-tossbank-dpm", cat: "job", isNew: false, urgent: false, cond: false,
     title: "토스뱅크 — Data Product Manager (AI)",
-    sub: "유니콘 · 정규직 · 상시 · 서울",
-    desc: "ML Service Team에서 AI·ML 기반 제품 기획과 개선 사이클 E2E 리딩, 지표 설계·A/B 테스트. ML 제품 운영 경험 우대.",
+    sub: "유니콘 · 정규직 · ~12.27 23:59 · 서울",
+    desc: "ML Service Team에서 AI·ML 기반 제품 기획과 개선 사이클 E2E 리딩, 지표 설계·A/B 테스트. ML 제품 운영 경험 우대. 공식 페이지 기준 12.27(일) 마감(2026년 토스뱅크 마지막 채용).",
     url: "https://toss.im/career/job-detail?job_id=6675539003" },
   { id: "j-krafton-axpo", cat: "job", isNew: false, urgent: false, cond: false,
     title: "크래프톤 — [AI Transformation] AX Product builder (PO Lead)",
