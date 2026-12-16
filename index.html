@@ -267,6 +267,30 @@
       flex-direction: column;
       gap: 8px;
       min-width: 0;
+      overflow: hidden;
+    }
+    .thumb {
+      display: block;
+      position: relative;
+      margin: -14px -14px 12px;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 42%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0));
+      pointer-events: none;
     }
     .card-top {
       display: flex;
@@ -442,8 +466,8 @@
       font-size: 14px;
     }
   </style>
-</head>
 <style>.btn-primary{display:none!important}</style>
+</head>
 <body>
   <div class="wrap">
     <div class="header">
@@ -774,8 +798,14 @@
             </div>
           `;
         }
+        const thumbSrc = x.thumbnail || (x.id ? `https://i.ytimg.com/vi/${x.id}/mqdefault.jpg` : "");
+        const thumbHtml = thumbSrc ? `
+            <a class="thumb" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(x.title || "영상")} 유튜브에서 열기">
+              <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(x.title || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var t=this.closest('.thumb'); if(t){t.style.display='none';}" />
+            </a>` : "";
         return `
           <div class="card">
+            ${thumbHtml}
             <div class="card-top">
               <div class="badges">
                 <span class="rank-num">#${idx + 1}</span>
@@ -784,7 +814,7 @@
                 ${isBranded(x) ? '<span class="ad-badge">브랜드/광고</span>' : ''}
               </div>
             </div>
-            <a class="title" href="${escapeHtml(x.url)}">${escapeHtml(x.title || "(제목 없음)")}</a>
+            <a class="title" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.title || "(제목 없음)")}</a>
             <div class="channel-row">
               <span>${escapeHtml(x.channel || "-")}</span>
               ${x.publishedAt ? `<span>· 📅 ${escapeHtml(x.publishedAt)} 업로드</span>` : ""}
@@ -796,7 +826,7 @@
             <div class="cats">${catsHtml}</div>
             ${insightHtml}
             <div class="card-actions">
-              <a class="btn" href="${escapeHtml(x.url)}">유튜브 열기</a>
+              <a class="btn" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">유튜브 열기</a>
               <a class="btn btn-primary" href="prompt:${promptMsg}">콘셉트 짜기</a>
             </div>
           </div>
