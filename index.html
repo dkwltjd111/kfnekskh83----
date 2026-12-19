@@ -618,11 +618,6 @@
       background: var(--surface);
       cursor: pointer;
     }
-    .btn-primary {
-      background: var(--text);
-      color: var(--surface);
-      border-color: var(--text);
-    }
     .load-more {
       width: 100%;
       margin-top: 14px;
@@ -986,8 +981,7 @@
       .src-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .date-select { font-size: 12px; padding: 0 5px; }
     }
-  .btn-primary{display:none!important}
-</style>
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -2195,7 +2189,6 @@
       const mixedSources = selectedSources.length > 1;
       const slice = filtered.slice(0, limit);
       grid.innerHTML = slice.map((x, idx) => {
-        const promptMsg = encodeURIComponent(`플레이보드 레이더에서 본 '${x.title}' (${x.url}) 스타일로 내 채널용 첫 영상 콘셉트 짜줘`);
         const fb = loadFb(x.id) || {};
         const catsHtml = (x.cats || []).filter(c => !NON_FILTER_CATS.has(c)).slice(0, 4).map(c => `<span class="cat-tag">${escapeHtml(c)}</span>`).join("");
         const srcBadgesHtml = mixedSources
@@ -2253,7 +2246,6 @@
             ${insightHtml}
             <div class="card-actions">
               <a class="btn" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">유튜브 열기</a>
-              <a class="btn btn-primary" href="prompt:${promptMsg}">콘셉트 짜기</a>
             </div>
             <div class="fb">
               <div class="fb-row">
