@@ -462,7 +462,7 @@
   <header>
     <div class="title-box">
       <h1>🎯 AI 데일리 허브</h1>
-      <div class="meta">기준일: 2026-12-21 · AI 실전 경연·빌더 · 일반 공모전 허브</div>
+      <div class="meta">기준일: 2026-12-22 · AI 실전 경연·빌더 · 일반 공모전 허브</div>
     </div>
     <div class="header-actions">
       <button class="btn-crit" id="btnCrit" type="button" aria-haspopup="dialog" aria-controls="critModal" aria-expanded="false">📋 수집 기준</button>
@@ -556,26 +556,14 @@
 
 <script>
 const ITEMS = [
-  // ===== 🏆 경진대회 (2026-12-21 기준 44건) =====
-  { id: "c-bageljam", cat: "practical", isNew: true, urgent: false, cond: true,
+  // ===== 🏆 경진대회 (2026-12-22 기준 43건) =====
+  { id: "c-bageljam", cat: "practical", isNew: false, urgent: false, cond: true,
     title: "[베이글코드] 채용 연계형 AI 게임잼 '베이글잼: 캠퍼스'",
     sub: "채용연계 · 서울대 학생 전용 · 추가모집 ~12.27",
     desc: "AI 활용 게임 제작·UA 유저 테스트. 총상금 1,100만 원(대상 500만) + 주요 수상자 채용 연계형 인턴십. 1차(12.07~20) 마감 후 추가모집 12.21~27 진행, 본선 2027.02.02~04.",
     url: "https://bageljam-campus.bagelcode.ai/snu-2027",
     source: "베이글잼" },
-  { id: "c-sejong-shorts", cat: "general", isNew: false, urgent: false, cond: false,
-    title: "[세종사이버대 유튜버학과] AI숏폼 공모전",
-    sub: "누구나 · AI 숏폼 1편 · ~12.21",
-    desc: "AI로 만든 숏폼 영상(12.07 이후 업로드·미출품)을 유튜브·틱톡·인스타 링크로 이메일 제출. 대상 50만·최우수 30만·우수 10만 원+장려 상장.",
-    url: "https://scholar.yshme.com/c/board:2f35df395e04eb7c",
-    source: "마감전에" },
-  { id: "c-hecto", cat: "practical", isNew: false, urgent: false, cond: false,
-    title: "[헥토·데이콘] 2026 HAI! - Hecto AI x Wallet Challenge",
-    sub: "채용연계 · 누구나 · ~12.21 10:00",
-    desc: "총 2,600만 원, 입상자 1차 면접 패스권 제공. ※ DAKER 공개 목록에서 내려가고 초대 전용으로 전환(11.02 데이콘 '모집 일시 중단' 공지) — 신청 페이지 접근이 막혀 있을 수 있음.",
-    url: "https://daker.ai/public/hackathons/2026-hai-hecto-ai-challenge",
-    source: "DAKER" },
-  { id: "c-langchain", cat: "practical", isNew: true, urgent: false, cond: false,
+  { id: "c-langchain", cat: "practical", isNew: false, urgent: false, cond: false,
     title: "[랭체인코리아·AIF] 2026 LangChain Personal Agent Hackathon",
     sub: "누구나 · ~12.22 20:00 (12.21→연장)",
     desc: "랭체인 Deep Agents로 업무·학습·생활 퍼스널 에이전트 구현. 공식 페이지에서 제출 마감이 12.21→12.22 20:00으로 연장됨. 인공지능팩토리 + Luma 동시 신청 필수.",
@@ -749,6 +737,12 @@ const ITEMS = [
     desc: "HIDDEN KOREA 주제 4개 부문(광고 39초·숏폼드라마 59초·단편영화·단편애니 3분). 총상금 160만 원(대상 100만)·시상식 2027.01.08.",
     url: "https://www.siadaff.com/",
     source: "SIADAFF" },
+  { id: "c-aistlabs-hustle", cat: "general", isNew: true, urgent: false, cond: false,
+    title: "[AISTLabs] AI Hustle Challenge — AI 인플루언서 영상 챌린지",
+    sub: "만 13세↑ 글로벌 · 20~45초 세로 AI 호스트 영상 · ~2027.01.08 08:59",
+    desc: "AI Hustle로 만든 AI 진행자가 'AI Hustle이 사업에 무엇을 하는지'를 소개하는 9:16·20~45초 영상을 인스타 릴스·틱톡·유튜브 쇼츠에 공개 후 링크 제출. 자막 필수·언어 자유·#AIHustleContest·AI 라벨·계정당 1편. 1등 5만·2등 3만·3등 1만 AISTLabs 크레딧(현금 아님). 마감은 2027.01.07 23:59 UTC(=한국 01.08 08:59), 발표 01.15.",
+    url: "https://aistlabs.ai/challenges/ai-hustle",
+    source: "AISTLabs" },
   { id: "c-adobaro", cat: "general", isNew: false, urgent: false, cond: false,
     title: "[아도바] 2027 Beyond Your Imagination AI 숏폼 콘테스트",
     sub: "누구나 · 온라인·무료 · ~2027.01.10",
@@ -779,7 +773,7 @@ const ITEMS = [
     desc: "왕건카레 로고 포함 AI 홍보 영상(세로 1분·가로 30초 이내)을 SNS 공개 후 신청서 제출. 대상 100만·최우수 50만·우수 20만×2.",
     url: "https://contest.486studio.com/contests/2027/%EC%99%95%EA%B1%B4%EC%B9%B4%EB%A0%88-%EC%A0%84%EA%B5%AD-ai-%EC%88%8F%ED%8F%BC-%EA%B3%B5%EB%AA%A8%EC%A0%84",
     source: "486 STUDIO" },
-  { id: "c-genrank", cat: "practical", isNew: true, urgent: false, cond: false,
+  { id: "c-genrank", cat: "practical", isNew: false, urgent: false, cond: false,
     title: "[어크로스] GenRank.com 개발·영상 공모전 2027",
     sub: "만 14세↑ 국내 거주자 · 개인/2~4인 팀 · 접수 시작 12.21 · ~2027.01.11 23:59",
     desc: "GenRank.com API로 앱·서비스·게임·봇 제작(개발 트랙) 또는 GenRank이 나오는 영상(영상 트랙). 트랙별 1위 300만·2위 100만·3위 50만·인기 50만, 총 1,000만 원. 접수 12.21 00:00 시작(공식 페이지 확인).",
