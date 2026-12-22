@@ -1016,7 +1016,7 @@
       '<p><b>v1 의 한계</b> — v1 은 제목·요약 키워드 규칙만 썼고 롱폼 463편의 대부분(요약 없는 332편)은 제목 추정·불확실이었어요. 자막을 보니 제목만으로는 가를 수 없는 영상이 많았어요.</p>'+
       '<ul>'+
       '<li><b>자막으로 기타/미분류 해소</b>: 순수 롱폼 주제 기타/미분류 30편 → '+(function(){var n=0;pure.forEach(function(v){if(A.topics[v.top]==='기타/미분류')n++;});return n;})()+'편, 동기 기타 18편 → '+(function(){var n=0;pure.forEach(function(v){if(A.motives[v.mot]==='기타/미분류')n++;});return n;})()+'편, 형식 기타 48편 → '+(function(){var n=0;pure.forEach(function(v){if(A.genres[v.gen]==='기타/미분류')n++;});return n;})()+'편.</li>'+
-      '<li><b>광고·CF·단편 분리</b>: A 스트림에 섞여 있던 6~60초 브랜드 광고·TV CF·단편 클립·뮤직비디오·비공개/삭제 '+R.longform-R.pure+'편을 contentKind 로 분리. v1 은 이걸 롱폼으로 세면서 주제·형식 분포를 흐렸어요.</li>'+
+      '<li><b>광고·CF·단편 분리</b>: A 스트림에 섞여 있던 6~60초 브랜드 광고·TV CF·단편 클립·뮤직비디오·비공개/삭제 '+(R.longform-R.pure)+'편을 contentKind 로 분리. v1 은 이걸 롱폼으로 세면서 주제·형식 분포를 흐렸어요.</li>'+
       '<li><b>제작 가능성 재판정</b>: AI·자료만으로 가능 '+R.ai.v1pure+' → '+R.ai.v2pure+'편(순수 롱폼). 유튜브 “AI로 생성된 콘텐츠” 라벨이 붙은 영상(자막 note 에 표기) 90편을 긍정 신호로 반영.</li>'+
       '<li><b>수동 검수</b>: 게이트 통과 변경 후보 45건 · 기타 잔여 롱폼(주제 29 · 동기 18 · 형식 48)의 제목+자막 발췌를 실제로 읽고 수락·기각·교정 → <span class="mono">v2_decisions.json</span>.</li>'+
       '</ul>'+
