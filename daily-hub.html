@@ -2027,12 +2027,14 @@ function fmtDeadline(dt) {
 // sub 문자열(~12.17, ~12.21 20:00, ~2027.01.04, 오늘 마감 등)에서 마감일을 꺼낸다.
 function parseDeadline(sub) {
   const s = String(sub || "");
-  let mt = s.match(/~\s*(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
+  // 첫 번째 '~' 뒤의 날짜를 마감일로 본다(뒤에 '(제출 ~2027.01.13)'이 붙어도 신청 마감 ~12.31을 읽도록).
+  const seg = s.indexOf("~") >= 0 ? s.slice(s.indexOf("~")) : s;
+  let mt = seg.match(/^~\s*(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
   if (mt) {
     const y = +mt[1], m = +mt[2], d = +mt[3];
     return (m >= 1 && m <= 12 && d >= 1 && d <= 31) ? new Date(y, m - 1, d) : null;
   }
-  mt = s.match(/~\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?!\d)/);
+  mt = seg.match(/^~\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?!\d)/);
   if (mt) {
     const m = +mt[1], d = +mt[2];
     if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
