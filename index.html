@@ -2219,7 +2219,7 @@
         }
         const thumbSrc = x.thumbnail || (x.id ? `https://i.ytimg.com/vi/${x.id}/mqdefault.jpg` : "");
         const thumbHtml = thumbSrc ? `
-            <a class="thumb" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(x.title || "영상")} 유튜브에서 열기">
+            <a class="thumb" href="${escapeHtml(x.url)}" rel="noopener noreferrer" aria-label="${escapeHtml(x.title || "영상")} 유튜브에서 열기">
               <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(x.title || "")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var t=this.closest('.thumb'); if(t){t.style.display='none';}" />
             </a>` : "";
         return `
@@ -2234,7 +2234,7 @@
                 ${isBranded(x) ? '<span class="ad-badge">브랜드/광고</span>' : ''}
               </div>
             </div>
-            <a class="title" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.title || "(제목 없음)")}</a>
+            <a class="title" href="${escapeHtml(x.url)}" rel="noopener noreferrer">${escapeHtml(x.title || "(제목 없음)")}</a>
             <div class="channel-row">
               <span>${escapeHtml(x.channel || "-")}</span>
               ${x.publishedAt ? `<span>· 📅 ${escapeHtml(x.publishedAt)} 업로드</span>` : ""}
@@ -2247,7 +2247,7 @@
             <div class="cats">${catsHtml}</div>
             ${insightHtml}
             <div class="card-actions">
-              <a class="btn" href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer">유튜브 열기</a>
+              <a class="btn" href="${escapeHtml(x.url)}" rel="noopener noreferrer">유튜브 열기</a>
             </div>
             <div class="fb">
               <div class="fb-row">
