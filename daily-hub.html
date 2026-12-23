@@ -2213,7 +2213,8 @@ document.getElementById("stats").addEventListener("click", e => {
 document.getElementById("filter-tabs").addEventListener("click", e => {
   const btn = e.target.closest(".tab");
   if (!btn) return;
-  curFilter = btn.dataset.filter;
+  const f = btn.dataset.filter;
+  curFilter = (f !== "all" && curFilter === f) ? "all" : f;
   sessionStorage.setItem("filter", curFilter);
   render();
 });
