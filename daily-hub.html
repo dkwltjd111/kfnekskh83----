@@ -302,6 +302,14 @@
     line-height: 1.35;
     letter-spacing: -0.01em;
   }
+  a.card-title {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.card-title:active {
+    opacity: 0.65;
+  }
   .card-sub {
     font-size: 12.5px;
     color: var(--text-sub);
@@ -1010,7 +1018,7 @@ function render() {
           </div>
           <button class="star-btn ${starred ? "starred" : ""}" onclick="toggleStar('${x.id}')" aria-label="찜하기">${starred ? "★" : "☆"}</button>
         </div>
-        <div class="card-title">${x.title}</div>
+        <a class="card-title" href="${x.url}">${x.title}</a>
         <div class="card-sub">${x.sub}</div>
         <div class="card-desc">${x.desc}</div>
         <div class="card-foot">
@@ -1018,7 +1026,7 @@ function render() {
             <button class="pill ${appliedCls}" onclick="toggleStatus('${x.id}','applied')">${st === "applied" ? "✅ 완료됨" : "체크"}</button>
             <button class="pill ${hideCls}" onclick="toggleStatus('${x.id}','hidden')">${st === "hidden" ? "숨김해제" : "숨김"}</button>
           </div>
-          <a class="src-link" href="${x.url}" target="_blank" rel="noopener">출처 보기 ↗</a>
+          <a class="src-link" href="${x.url}">출처 보기 ↗</a>
         </div>
       </article>
     `;
