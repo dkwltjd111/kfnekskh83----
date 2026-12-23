@@ -2024,20 +2024,26 @@ function fmtDeadline(dt) {
   return dt.getFullYear() + "." + String(m).padStart(2, "0") + "." + String(d).padStart(2, "0");
 }
 
-// sub 문자열(~12.17, ~12.21 20:00, ~2027.01.04, 오늘 마감 등)에서 마감일을 꺼낸다.
+  // sub 문자열(~12.17, ~12.21 20:00, ~2027.01.04, 오늘 마감 등)에서 마감일을 꺼낸다.
 function parseDeadline(sub) {
   const s = String(sub || "");
-  // 첫 번째 '~' 뒤의 날짜를 마감일로 본다(뒤에 '(제출 ~2027.01.13)'이 붙어도 신청 마감 ~12.31을 읽도록).
-  const seg = s.indexOf("~") >= 0 ? s.slice(s.indexOf("~")) : s;
-  let mt = seg.match(/^~\s*(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
-  if (mt) {
-    const y = +mt[1], m = +mt[2], d = +mt[3];
-    return (m >= 1 && m <= 12 && d >= 1 && d <= 31) ? new Date(y, m - 1, d) : null;
+  // '~' 뒤 날짜를 모두 모아, '(제출 ~2027.01.13)' 같은 2차 일정을 빼고 가장 앞의 것을 마감일로 본다.
+  const cands = [];
+  let mt;
+  const reY = /~\s*(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
+  while ((mt = reY.exec(s))) {
+    cands.push({ i: mt.index, y: +mt[1], m: +mt[2], d: +mt[3] });
   }
-  mt = seg.match(/^~\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?!\d)/);
-  if (mt) {
-    const m = +mt[1], d = +mt[2];
-    if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+  const reS = /~\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?!\d)/g;
+  while ((mt = reS.exec(s))) {
+    cands.push({ i: mt.index, m: +mt[1], d: +mt[2] });
+  }
+  cands.sort((a, b) => a.i - b.i);
+  for (const c of cands) {
+    if (/제출\s*$/.test(s.slice(Math.max(0, c.i - 4), c.i))) continue;
+    const m = c.m, d = c.d;
+    if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) continue;
+    if (c.y) return new Date(c.y, m - 1, d);
     let dt = new Date(TODAY.getFullYear(), m - 1, d);
     // 두 달 넘게 지난 날짜면 내년 마감으로 본다(~01.10 → 2027.01.10)
     if (dt.getTime() < TODAY.getTime() - 45 * DAY_MS) dt = new Date(TODAY.getFullYear() + 1, m - 1, d);
